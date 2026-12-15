@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1: Beyond the Outer Rim — Pages 5–6 (Atilla Teacher)</title>
+  <script src="tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --navy-ink: #1D3347;
+      --slate-blue: #294863;
+      --gold-accent: #C8922A;
+      --gold-bright: #E8AE38;
+      --terracotta: #C84B24;
+      --sage-green: #3B6248;
+      --paper-white: #FDFCF9;
+      --paper-tint: #F7F3EA;
+      --cool-tint: #F3F6F9;
+      --charcoal: #1E2328;
+      --muted-grey: #52606D;
+      --line-grey: #CFD8E0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper-white);
+      color: var(--charcoal);
+      font-family: Cambria, Georgia, "Times New Roman", serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-oxford-sans {
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    }
+
+    .paper-grain {
+      background-image: radial-gradient(rgba(29, 51, 71, 0.035) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+
+    .zbook-shell {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 22px;
+      background-color: var(--paper-white);
+    }
+
+    @media (min-width: 1024px) {
+      .zbook-shell {
+        height: 100vh;
+      }
+    }
+
+    .ox-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background-color: #E8EDF1;
+      border: 1px solid #CFD8E0;
+      color: #1D3347;
+      flex-shrink: 0;
+    }
+
+    .smart-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px dotted #4A5A6A;
+      font-family: Cambria, Georgia, serif;
+      font-size: 12.5px;
+      color: #1D3347;
+      font-weight: 700;
+      padding: 0 4px;
+      outline: none;
+    }
+    .smart-input:focus {
+      border-bottom: 1.5px solid #C84B24;
+      background-color: rgba(200, 146, 42, 0.08);
+    }
+
+    .tf-btn {
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid #CFD8E0;
+      background-color: #F3F6F9;
+      color: #1D3347;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tf-btn:hover { background-color: #E8EDF1; }
+    .tf-btn.selected {
+      background-color: #1D3347;
+      border-color: #1D3347;
+      color: #FDFCF9;
+      font-weight: 700;
+    }
+    .tf-btn.quiz-ok {
+      background-color: #3B6248 !important;
+      border-color: #3B6248 !important;
+      color: #FFFFFF !important;
+      font-weight: 700;
+    }
+    .tf-btn.quiz-err {
+      background-color: #C84B24 !important;
+      border-color: #C84B24 !important;
+      color: #FFFFFF !important;
+      font-weight: 700;
+    }
+    .tf-btn.key-answer {
+      background-color: #3B6248 !important;
+      color: #FFFFFF !important;
+      border-color: #3B6248 !important;
+      font-weight: 700;
+      box-shadow: 0 0 0 2px rgba(59, 98, 72, 0.25);
+    }
+
+    /* Per-item answer reveal button & highlights */
+    .btn-reveal-one {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 4px;
+      border: 1px solid #CFD8E0;
+      background-color: #F3F6F9;
+      color: #294863;
+      font-size: 10px;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: all 0.15s ease;
+    }
+    .btn-reveal-one:hover,
+    .btn-reveal-one.active {
+      opacity: 1;
+      background-color: #3B6248;
+      border-color: #3B6248;
+      color: #FFFFFF;
+    }
+
+    .smart-input.key-filled {
+      color: #2A4B35 !important;
+      border-bottom: 2px solid #3B6248 !important;
+      background-color: rgba(59, 98, 72, 0.14) !important;
+    }
+
+    /* Tap-to-Match Activity Styles */
+    .match-card {
+      border: 1.5px solid #CFD8E0;
+      background-color: #FFFFFF;
+      border-radius: 6px;
+      padding: 4px 8px;
+      min-height: 29px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+      transition: all 0.15s ease;
+    }
+    .match-card:hover { border-color: #C8922A; }
+    .match-card.selected-match {
+      border-color: #C8922A !important;
+      background-color: #FDF6E2 !important;
+      box-shadow: 0 0 0 2px rgba(200, 146, 42, 0.35);
+    }
+    .match-card.paired-row {
+      border-color: #1D3347;
+      background-color: #F3F6F9;
+    }
+    .match-card.match-ok {
+      border-color: #3B6248 !important;
+      background-color: rgba(59, 98, 72, 0.12) !important;
+    }
+    .match-card.match-err {
+      border-color: #C84B24 !important;
+      background-color: rgba(200, 75, 36, 0.10) !important;
+    }
+    .match-card.key-filled {
+      border-color: #3B6248 !important;
+      background-color: rgba(59, 98, 72, 0.14) !important;
+    }
+
+    /* Evidence Highlighter inside Sector 7 Logs */
+    .ev-span {
+      border-radius: 3px;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ev-span.ev-active {
+      background-color: #FDE68A;
+      color: #14181B;
+      box-shadow: 0 0 0 2px rgba(200, 146, 42, 0.35);
+      font-weight: 700;
+      padding: 0 2px;
+    }
+
+    /* Fullscreen Modal Explicit Display & Layering Guarantees */
+    #zoom-modal.hidden, #teach-vocab-modal.hidden, #teach-grammar-modal.hidden {
+      display: none !important;
+    }
+    #zoom-modal:not(.hidden), #teach-vocab-modal:not(.hidden), #teach-grammar-modal:not(.hidden) {
+      display: flex !important;
+      position: fixed !important;
+      inset: 0 !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 9999 !important;
+    }
+
+    /* Smartboard IR touchscreen reliability */
+    button, [onclick], .ox-badge, h2, .btn-fs-trigger, .btn-reveal-one, .tf-btn, .match-card, label {
+      touch-action: none;
+      -webkit-tap-highlight-color: rgba(200, 146, 42, 0.22);
+    }
+
+    #main-spread section[id^="sec-"], #galactic-records-strip, #sector7-logs {
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(200, 146, 42, 0.22);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    #main-spread section[id^="sec-"]:hover, #galactic-records-strip:hover, #sector7-logs:hover {
+      background-color: rgba(232, 174, 56, 0.045);
+      box-shadow: inset 0 0 0 1px rgba(200, 146, 42, 0.35);
+    }
+    #main-spread input, #main-spread textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* Fullscreen Modal Stage Canvas Scaling */
+    #zoom-body > section, #zoom-body > .zoom-logs-wrap {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    #zoom-body > section {
+      background: #FDFCF9;
+      border: 1.5px solid #CFD8E0;
+      border-radius: 12px;
+      padding: 20px 28px;
+      box-shadow: 0 12px 36px rgba(29, 51, 71, 0.10);
+    }
+    #zoom-body section h2 { font-size: 22px !important; margin-bottom: 3px !important; }
+    #zoom-body .sec-instruction { font-size: 14.5px !important; }
+    #zoom-body .ox-badge { width: 48px; height: 48px; }
+    #zoom-body .ox-badge svg { width: 22px; height: 22px; }
+    #zoom-body .match-card { padding: 9px 12px !important; font-size: 15px !important; }
+    #zoom-body .builder-list { font-size: 16.5px !important; gap: 10px !important; padding: 16px 20px !important; }
+    #zoom-body .smart-input { font-size: 16px; height: 28px; min-width: 120px; }
+    #zoom-body .tf-btn { font-size: 15px; padding: 3px 11px; }
+    #zoom-body .duel-quiz-card { font-size: 16px !important; padding: 14px 18px !important; }
+    #zoom-body .timeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px 24px !important; font-size: 16px !important; }
+    #zoom-body .btn-reveal-one { height: 25px; padding: 0 7px; font-size: 12px; }
+    #zoom-body .zoom-logs-wrap { margin-bottom: 12px; }
+    #zoom-body .zoom-logs-wrap p { font-size: 14px !important; line-height: 1.45 !important; }
+
+    /* Smart Checker Input States */
+    .input-ok {
+      border-bottom: 2px solid #3B6248 !important;
+      background-color: rgba(59, 98, 72, 0.08) !important;
+      color: #2A4B35 !important;
+    }
+    .input-warn {
+      border-bottom: 2px solid #C8922A !important;
+      background-color: rgba(232, 174, 56, 0.14) !important;
+      color: #7D560B !important;
+    }
+    .input-err {
+      border-bottom: 2px solid #C84B24 !important;
+      background-color: rgba(200, 75, 36, 0.10) !important;
+      color: #9A3314 !important;
+    }
+
+    /* =================================================================== */
+    /* OPEN PRINTED OXFORD BOOK SPREAD (TWO PAGES SIDE-BY-SIDE SPINE)       */
+    /* =================================================================== */
+    @media (min-width: 1024px) {
+      body:not(.view-single-mode) .spread-grid {
+        position: relative;
+        gap: 0 !important;
+      }
+      body:not(.view-single-mode) .spread-grid::after {
+        content: "";
+        position: absolute;
+        top: 6px;
+        bottom: 6px;
+        left: 50%;
+        width: 34px;
+        transform: translateX(-50%);
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(29, 51, 71, 0.055) 38%,
+          rgba(20, 24, 27, 0.14) 50%,
+          rgba(29, 51, 71, 0.055) 62%,
+          transparent 100%
+        );
+        pointer-events: none;
+        z-index: 5;
+      }
+      body:not(.view-single-mode) .left-spread {
+        padding-right: 26px !important;
+        border-right: 1px solid rgba(29, 51, 71, 0.18) !important;
+      }
+      body:not(.view-single-mode) .right-spread {
+        padding-left: 26px !important;
+      }
+    }
+
+    /* =================================================================== */
+    /* NATIVE LOSSLESS SINGLE-PAGE BOOK-LEAF VIEW MODE                     */
+    /* =================================================================== */
+    @keyframes singlePageIn {
+      from { opacity: 0.35; transform: translateX(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    body.view-single-mode .zbook-shell {
+      background-color: #162432;
+      padding: 0 !important;
+    }
+    body.view-single-mode .zbook-shell > header {
+      background-color: var(--paper-white);
+      padding: 8px 22px 6px;
+      border-bottom: 1.5px solid #1D3347;
+    }
+    body.view-single-mode .zbook-shell > footer {
+      background-color: var(--paper-white);
+      padding: 6px 22px 8px;
+      border-top: 1.5px solid #1D3347;
+    }
+    body.view-single-mode .spread-grid {
+      display: flex !important;
+      justify-content: center;
+      align-items: stretch;
+      position: relative;
+      padding: 12px 56px;
+      overflow: hidden;
+    }
+    body.view-single-left .right-spread,
+    body.view-single-right .left-spread {
+      display: none !important;
+    }
+    body.view-single-mode .left-spread,
+    body.view-single-mode .right-spread {
+      width: 100%;
+      max-width: 860px;
+      height: 100%;
+      background-color: var(--paper-white);
+      border: 1px solid #C8D1DA;
+      border-left: 3px solid #D6CBB4;
+      border-radius: 2px 7px 7px 2px;
+      box-shadow: -8px 0 0 #0F1821, -11px 0 0 #D6CBB4, 0 14px 36px rgba(0, 0, 0, 0.42);
+      padding: 14px 26px !important;
+      border-right: 1px solid #C8D1DA !important;
+      overflow-y: auto;
+      justify-content: flex-start !important;
+      gap: 11px !important;
+      animation: singlePageIn 0.2s ease;
+    }
+
+    body.view-single-mode h1,
+    body.view-single-mode .page-title {
+      font-size: 21px !important;
+      line-height: 1.2 !important;
+    }
+    body.view-single-mode section h2 { font-size: 15.5px !important; }
+    body.view-single-mode .sec-instruction { font-size: 13px !important; }
+    body.view-single-mode .ox-badge { width: 40px; height: 40px; }
+    body.view-single-mode .ox-badge svg { width: 18px; height: 18px; }
+    body.view-single-mode .record-photo-box { height: 84px !important; }
+    body.view-single-mode .sector-hero-box { height: 88px !important; }
+    body.view-single-mode .smart-input { font-size: 13.5px; height: 23px; }
+    body.view-single-mode .btn-reveal-one { height: 20px; padding: 0 5px; font-size: 10.5px; }
+
+    .single-side-btn { display: none; }
+    body.view-single-mode .single-side-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background-color: #1D3347;
+      color: #E8AE38;
+      border: 1.5px solid #C8922A;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      transition: all 0.15s ease;
+      z-index: 20;
+    }
+    body.view-single-mode .single-side-btn:hover { background-color: #294863; }
+    body.view-single-mode #btn-single-prev { left: 10px; }
+    body.view-single-mode #btn-single-next { right: 10px; }
+    body.view-single-left #btn-single-prev { opacity: 0.32; pointer-events: none; }
+    body.view-single-right #btn-single-next { opacity: 0.32; pointer-events: none; }
+
+    @media print {
+      .no-print, .single-side-btn, .btn-reveal-one { display: none !important; }
+      body.view-single-left .right-spread,
+      body.view-single-right .left-spread { display: block !important; }
+      body.view-single-mode .left-spread,
+      body.view-single-mode .right-spread {
+        max-width: none !important;
+        height: auto !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+      html, body {
+        height: auto !important;
+        overflow: visible !important;
+        background: #FFFFFF !important;
+      }
+      .zbook-shell {
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        background-color: #FFFFFF !important;
+        display: block !important;
+      }
+      .spread-grid { display: block !important; }
+      .spread-grid::after { display: none !important; }
+      #folio-page-num-right { display: none !important; }
+      .left-spread, .right-spread {
+        border: none !important;
+        padding: 0 !important;
+        margin-bottom: 10px !important;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+    }
+  </style>
+</head>
+<body class="paper-grain antialiased">
+
+  <div class="zbook-shell">
+
+    <!-- ================================================================= -->
+    <!-- 1. INTEGRATED OXFORD RUNNING HEADER + Z-KİTAP CONTROLS            -->
+    <!-- ================================================================= -->
+    <header class="shrink-0 pb-1.5 border-b border-[#1D3347] relative flex flex-wrap items-center justify-between gap-2">
+      <div class="font-oxford-sans flex flex-wrap items-center gap-2 text-[12px] xl:text-[13px]">
+        <span class="font-bold text-[#1D3347]">Unit 1: Beyond the Outer Rim</span>
+        <span class="text-[#CFD8E0]">|</span>
+        <span class="font-semibold text-[#C84B24]">Pages 5–6: Superlatives &amp; Sector 7</span>
+        <span class="text-[#CFD8E0] hidden sm:inline">&bull;</span>
+        <span class="text-[#52606D] font-medium hidden sm:inline">Atilla Teacher &bull; Grade 7 (CEFR A2)</span>
+      </div>
+
+      <!-- Compact Z-Kitap Teacher Pills (Hidden in Print) -->
+      <div class="no-print font-oxford-sans flex flex-wrap items-center gap-1.5 text-[11px]">
+        <div class="inline-flex items-center rounded border border-[#1D3347] overflow-hidden bg-[#E8EDF1]">
+          <button id="btn-view-double" onclick="setPageViewMode('double')" class="px-2 py-1 font-bold cursor-pointer bg-[#1D3347] text-[#E8AE38] transition" title="Show two pages side by side">📖 Two Pages</button>
+          <button id="btn-view-single" onclick="setPageViewMode('left')" class="px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#DCE4EC] transition" title="Show single page in full clarity">📄 Single Page</button>
+        </div>
+        <div id="single-page-switcher" class="hidden inline-flex items-center rounded border border-[#C8922A] overflow-hidden bg-[#FDF6E2]">
+          <button id="btn-subpage-left" onclick="setPageViewMode('left')" class="px-2 py-1 font-bold cursor-pointer bg-[#C8922A] text-[#14181B] transition">◀ Page 5 (1E)</button>
+          <button id="btn-subpage-right" onclick="setPageViewMode('right')" class="px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#F5E7C4] transition">Page 6 (1F) ▶</button>
+        </div>
+        <button onclick="openTeachGrammar(0)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] font-bold hover:opacity-90 cursor-pointer transition" title="Interactive Superlatives mini-lesson">
+          🎓 Teach Grammar
+        </button>
+        <button onclick="openTeachVocab(0)" class="px-2.5 py-1 rounded bg-[#C84B24] text-white font-bold hover:opacity-90 cursor-pointer transition" title="Sector 7 vocabulary flashcards">
+          🎓 Teach Words
+        </button>
+        <button onclick="toggleAudio13()" id="btn-audio-main" class="px-2.5 py-1 rounded bg-[#3B6248] text-white font-bold hover:opacity-90 cursor-pointer transition">
+          🔊 Listen 1.3
+        </button>
+        <button onclick="toggleAnswerKeys()" class="px-2.5 py-1 rounded bg-[#1D3347] text-[#E8AE38] font-bold border border-[#C8922A] hover:opacity-90 cursor-pointer transition">
+          👁 Answer Key: <span id="keys-state">Off</span>
+        </button>
+        <button onclick="window.print()" class="px-2.5 py-1 rounded bg-[#C8922A] text-[#14181B] font-bold hover:opacity-90 cursor-pointer transition">
+          🖨️ Print A4
+        </button>
+      </div>
+
+      <span class="absolute bottom-[-1.5px] left-0 w-20 h-[2.5px] bg-[#C8922A]"></span>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- 2. FULL-HEIGHT 16:9 TWO-COLUMN OPEN-BOOK SPREAD                   -->
+    <!-- ================================================================= -->
+    <main id="main-spread" class="spread-grid flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 py-2">
+      <button id="btn-single-prev" onclick="stepSinglePage(-1)" class="single-side-btn no-print" title="Page 5 (1E)">‹</button>
+      <button id="btn-single-next" onclick="stepSinglePage(1)" class="single-side-btn no-print" title="Page 6 (1F)">›</button>
+
+      <!-- =============================================================== -->
+      <!-- LEFT PAGE SPREAD (PAGE 05): GRAMMAR 2 — GALACTIC RECORDS        -->
+      <!-- =============================================================== -->
+      <div class="left-spread lg:col-span-6 flex flex-col justify-between min-h-0 lg:pr-5 lg:border-r lg:border-[#CFD8E0] gap-2.5">
+
+        <!-- Lesson 1E Title & Grammar Tip Row -->
+        <div class="grid grid-cols-12 gap-3 items-center shrink-0">
+          <div class="col-span-6">
+            <div class="font-oxford-sans text-[9.5px] font-bold tracking-[0.08em] uppercase text-[#C84B24]">
+              Lesson 1E &bull; Grammar 2: Superlatives
+            </div>
+            <h1 class="text-lg xl:text-xl font-bold tracking-tight text-[#1D3347] m-0 leading-tight">
+              Galactic Records
+            </h1>
+          </div>
+          <div class="col-span-6 pl-2.5 border-l-2 border-[#C8922A]">
+            <div class="font-oxford-sans text-[9.5px] font-bold tracking-[0.08em] uppercase text-[#294863]">
+              Grammar Tip
+            </div>
+            <p class="text-[11.5px] italic text-[#1D3347] leading-tight m-0">
+              Use <strong>-er</strong> for <strong>2</strong> things. Use <strong>the + -est / the most</strong> for <strong>3 or more</strong>!
+            </p>
+          </div>
+        </div>
+
+        <!-- 3-Column Galactic Record Visual Strip + 3-Column Superlative Rule Strip -->
+        <div class="shrink-0 space-y-1.5">
+          <div id="galactic-records-strip" onclick="openZoom('sec-super-match')" class="grid grid-cols-3 gap-2" title="Tap to open Activity 1 fullscreen">
+            <figure class="m-0 border border-[#C8922A]/60 bg-[#14181B] rounded overflow-hidden shadow-sm">
+              <div class="record-photo-box relative h-[82px] overflow-hidden">
+                <img src="p5_jupiter_giant.jpg" alt="Jupiter giant planet" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+                <span class="font-oxford-sans absolute top-1 left-1 px-1.5 py-0.5 rounded bg-[#C8922A] text-[#14181B] text-[8.5px] font-bold">JUPITER</span>
+                <div class="font-oxford-sans absolute bottom-1 left-1.5 right-1.5 text-[9.5px] text-[#FDFCF9] leading-tight">
+                  <div class="font-bold text-[#E8AE38]">THE BIGGEST</div>
+                  <div class="opacity-90">142,984 km wide</div>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="m-0 border border-[#294863]/60 bg-[#14181B] rounded overflow-hidden shadow-sm">
+              <div class="record-photo-box relative h-[82px] overflow-hidden">
+                <img src="p4_planet_ice.jpg" alt="Neptune frozen planet" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+                <span class="font-oxford-sans absolute top-1 left-1 px-1.5 py-0.5 rounded bg-[#294863] text-white text-[8.5px] font-bold">NEPTUNE</span>
+                <div class="font-oxford-sans absolute bottom-1 left-1.5 right-1.5 text-[9.5px] text-[#FDFCF9] leading-tight">
+                  <div class="font-bold text-[#38BDF8]">THE COLDEST</div>
+                  <div class="opacity-90">-200°C &bull; 4.5B km</div>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="m-0 border border-[#C84B24]/60 bg-[#14181B] rounded overflow-hidden shadow-sm">
+              <div class="record-photo-box relative h-[82px] overflow-hidden">
+                <img src="vocab_4_starship.jpg" alt="Falcon-9 Starship" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+                <span class="font-oxford-sans absolute top-1 left-1 px-1.5 py-0.5 rounded bg-[#C84B24] text-white text-[8.5px] font-bold">FALCON-9</span>
+                <div class="font-oxford-sans absolute bottom-1 left-1.5 right-1.5 text-[9.5px] text-[#FDFCF9] leading-tight">
+                  <div class="font-bold text-[#E8AE38]">THE FASTEST</div>
+                  <div class="opacity-90">Warp 9.8 Cruiser</div>
+                </div>
+              </div>
+            </figure>
+          </div>
+
+          <div onclick="openTeachGrammar(0)" class="grammar-focus-box bg-[#F7F3EA] border border-[#E5DEC9] border-l-[3px] border-l-[#C84B24] rounded-r px-2.5 py-1.5 font-oxford-sans text-[10.5px] text-[#1D3347] grid grid-cols-3 gap-2 leading-tight cursor-pointer hover:border-[#C8922A] transition" title="Tap to open Superlatives mini-lesson">
+            <div>
+              <div class="font-bold text-[#C84B24] uppercase text-[9px] tracking-wider">1. Short (the + -est)</div>
+              <div>cold ➔ <strong>the coldest</strong> &bull; big ➔ <strong>the biggest</strong></div>
+            </div>
+            <div class="border-l border-[#E5DEC9] pl-2">
+              <div class="font-bold text-[#294863] uppercase text-[9px] tracking-wider">2. Long (the most)</div>
+              <div>dangerous ➔ <strong>the most dangerous</strong></div>
+            </div>
+            <div class="border-l border-[#E5DEC9] pl-2">
+              <div class="font-bold text-[#3B6248] uppercase text-[9px] tracking-wider">3. Irregular Forms</div>
+              <div>good ➔ <strong>the best</strong> &bull; far ➔ <strong>the farthest</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. GALACTIC RECORDS: TAP-TO-MATCH -->
+        <section id="sec-super-match" data-activity-idx="0" class="match-activity space-y-1.5 shrink-0">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div onclick="openZoom('sec-super-match')" class="ox-badge font-oxford-sans cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+                <span class="text-[8px] font-bold">Match</span>
+              </div>
+              <div>
+                <h2 onclick="openZoom('sec-super-match')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
+                  1. Galactic Records: Tap-to-Match
+                </h2>
+                <p class="sec-instruction font-oxford-sans text-[11px] text-[#52606D] italic m-0">
+                  Tap a world/ship (1–4), then tap its matching superlative fact (a–d).
+                </p>
+              </div>
+            </div>
+            <div class="no-print font-oxford-sans flex items-center gap-1 shrink-0">
+              <button onclick="openTeachGrammar(0)" class="px-2 py-0.5 rounded bg-[#294863] text-white text-[10px] font-bold cursor-pointer hover:opacity-90">🎓 Teach</button>
+              <button onclick="checkMatch(this)" class="px-2 py-0.5 rounded bg-[#3B6248] text-white text-[10px] font-bold cursor-pointer">✓ Check</button>
+              <button onclick="resetMatch(this)" class="px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">↺ Reset</button>
+              <button onclick="toggleSectionKeys(this)" class="btn-sec-keys px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">👁 Answers</button>
+              <button onclick="openZoom('sec-super-match')" class="btn-fs-trigger px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold border border-[#C8922A] cursor-pointer hover:opacity-90">⛶ Fullscreen</button>
+              <span class="match-score hidden px-1.5 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold"></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-2 text-[11.5px] font-oxford-sans">
+            <!-- Left column: 1-4 Subjects -->
+            <div class="col-span-5 space-y-1.5">
+              <div onclick="selectMatchLeft(this)" class="match-card match-left qa-item flex items-center justify-between gap-1" data-id="1" data-answer="b" data-paired="">
+                <span class="font-bold text-[#1D3347]"><strong>1.</strong> 🪐 Jupiter</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="match-badge px-1.5 py-0.5 rounded bg-[#E8EDF1] text-[#1D3347] font-bold text-[10px]">—</span>
+                  <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print" title="Show / hide answer">👁</button>
+                </div>
+              </div>
+              <div onclick="selectMatchLeft(this)" class="match-card match-left qa-item flex items-center justify-between gap-1" data-id="2" data-answer="d" data-paired="">
+                <span class="font-bold text-[#1D3347]"><strong>2.</strong> ❄️ Neptune</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="match-badge px-1.5 py-0.5 rounded bg-[#E8EDF1] text-[#1D3347] font-bold text-[10px]">—</span>
+                  <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print" title="Show / hide answer">👁</button>
+                </div>
+              </div>
+              <div onclick="selectMatchLeft(this)" class="match-card match-left qa-item flex items-center justify-between gap-1" data-id="3" data-answer="a" data-paired="">
+                <span class="font-bold text-[#1D3347]"><strong>3.</strong> 🚀 Falcon-9 Cruiser</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="match-badge px-1.5 py-0.5 rounded bg-[#E8EDF1] text-[#1D3347] font-bold text-[10px]">—</span>
+                  <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print" title="Show / hide answer">👁</button>
+                </div>
+              </div>
+              <div onclick="selectMatchLeft(this)" class="match-card match-left qa-item flex items-center justify-between gap-1" data-id="4" data-answer="c" data-paired="">
+                <span class="font-bold text-[#1D3347]"><strong>4.</strong> 🌋 Mustafar-7</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="match-badge px-1.5 py-0.5 rounded bg-[#E8EDF1] text-[#1D3347] font-bold text-[10px]">—</span>
+                  <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print" title="Show / hide answer">👁</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right column: a-d Record Facts -->
+            <div class="col-span-7 space-y-1.5">
+              <div onclick="selectMatchRight(this)" class="match-card match-right" data-letter="a">
+                <span><strong class="text-[#C84B24]">a)</strong> is <strong>the fastest</strong> starship in Starfleet.</span>
+              </div>
+              <div onclick="selectMatchRight(this)" class="match-card match-right" data-letter="b">
+                <span><strong class="text-[#C84B24]">b)</strong> is <strong>the biggest</strong> planet in our Solar System.</span>
+              </div>
+              <div onclick="selectMatchRight(this)" class="match-card match-right" data-letter="c">
+                <span><strong class="text-[#C84B24]">c)</strong> is <strong>the most dangerous</strong> volcanic world.</span>
+              </div>
+              <div onclick="selectMatchRight(this)" class="match-card match-right" data-letter="d">
+                <span><strong class="text-[#C84B24]">d)</strong> is <strong>the coldest</strong> and farthest major planet.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. RECORD BOOK: COMPLETE THE SUPERLATIVES -->
+        <section id="sec-super-builder" data-activity-idx="1" class="space-y-1.5 pt-1.5 border-t border-[#CFD8E0] shrink-0">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div onclick="openZoom('sec-super-builder')" class="ox-badge font-oxford-sans cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7z"/>
+                </svg>
+                <span class="text-[8px] font-bold">Write</span>
+              </div>
+              <div>
+                <h2 onclick="openZoom('sec-super-builder')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
+                  2. Record Book: Complete the Superlatives
+                </h2>
+                <p class="sec-instruction font-oxford-sans text-[11px] text-[#52606D] italic m-0">
+                  Write the superlative form of each adjective in brackets (remember <strong>the</strong>!).
+                </p>
+              </div>
+            </div>
+            <div class="no-print font-oxford-sans flex items-center gap-1 shrink-0">
+              <button onclick="checkSuperBuilder(this)" class="px-2 py-0.5 rounded bg-[#3B6248] text-white text-[10px] font-bold cursor-pointer">✓ Check</button>
+              <button onclick="clearSuperBuilder(this)" class="px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">↺ Clear</button>
+              <button onclick="toggleSectionKeys(this)" class="btn-sec-keys px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">👁 Answers</button>
+              <button onclick="openZoom('sec-super-builder')" class="btn-fs-trigger px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold border border-[#C8922A] cursor-pointer hover:opacity-90">⛶ Fullscreen</button>
+            </div>
+          </div>
+
+          <div class="builder-list bg-[#F3F6F9] border-l-[3px] border-[#1D3347] p-2.5 text-[12px] space-y-1">
+            <div class="qa-item flex items-center justify-between gap-2">
+              <span><strong>a)</strong> Mercury is <input type="text" lang="en" spellcheck="true" data-expected="the closest" data-fix="the closest" data-adj="close" data-label="Item a)" class="smart-input w-24 text-center" aria-label="Superlative of close" /> <em class="text-[#52606D] text-[11px]">(close)</em> planet to the Sun.</span>
+              <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+            </div>
+            <div class="qa-item flex items-center justify-between gap-2">
+              <span><strong>b)</strong> Venus is <input type="text" lang="en" spellcheck="true" data-expected="the hottest" data-fix="the hottest" data-adj="hot" data-label="Item b)" class="smart-input w-24 text-center" aria-label="Superlative of hot" /> <em class="text-[#52606D] text-[11px]">(hot)</em> planet in our Solar System.</span>
+              <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+            </div>
+            <div class="qa-item flex items-center justify-between gap-2">
+              <span><strong>c)</strong> Jupiter is <input type="text" lang="en" spellcheck="true" data-expected="the biggest|the largest" data-fix="the biggest" data-adj="big" data-label="Item c)" class="smart-input w-24 text-center" aria-label="Superlative of big" /> <em class="text-[#52606D] text-[11px]">(big)</em> planet of all eight worlds.</span>
+              <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+            </div>
+            <div class="qa-item flex items-center justify-between gap-2">
+              <span><strong>d)</strong> Sector 7 is <input type="text" lang="en" spellcheck="true" data-expected="the most mysterious" data-fix="the most mysterious" data-adj="mysterious" data-label="Item d)" class="smart-input w-32 text-center" aria-label="Superlative of mysterious" /> <em class="text-[#52606D] text-[11px]">(mysterious)</em> region in the galaxy.</span>
+              <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+            </div>
+            <div class="qa-item flex items-center justify-between gap-2">
+              <span><strong>e)</strong> Captain Vance is <input type="text" lang="en" spellcheck="true" data-expected="the best" data-fix="the best" data-adj="good" data-label="Item e)" class="smart-input w-24 text-center" aria-label="Superlative of good" /> <em class="text-[#52606D] text-[11px]">(good)</em> commander at Starfleet Academy.</span>
+              <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+            </div>
+            <div class="builder-feedback no-print hidden pt-1 border-t border-[#CFD8E0] text-[11px] font-oxford-sans space-y-1 max-h-24 overflow-y-auto"></div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- RIGHT PAGE SPREAD (PAGE 06): READING LOGS + PAST SIMPLE         -->
+      <!-- =============================================================== -->
+      <div class="right-spread lg:col-span-6 flex flex-col justify-between min-h-0 gap-2">
+
+        <!-- Lesson 1F Sub-Header -->
+        <div class="flex items-center justify-between gap-3 shrink-0 pb-1 border-b border-[#CFD8E0]">
+          <div>
+            <div class="font-oxford-sans text-[9.5px] font-bold tracking-[0.08em] uppercase text-[#C84B24]">
+              Lesson 1F &bull; Reading &amp; Past Simple
+            </div>
+            <div class="page-title text-lg xl:text-xl font-bold tracking-tight text-[#1D3347] m-0 leading-tight">
+              Lost in Sector 7
+            </div>
+          </div>
+          <span class="font-oxford-sans px-2 py-0.5 rounded bg-[#F3F6F9] border border-[#CFD8E0] text-[10px] font-bold text-[#294863]">
+            PAGE 06
+          </span>
+        </div>
+
+        <!-- Hero Image + Both Reading Logs -->
+        <div id="sector7-logs" onclick="openZoom('sec-sector-read')" class="shrink-0 space-y-1.5" title="Tap to open Reading &amp; Logs fullscreen">
+          <figure class="m-0 border border-[#1D3347]/40 bg-[#14181B] rounded overflow-hidden shadow-sm">
+            <div class="sector-hero-box relative h-[104px] overflow-hidden">
+              <img src="p6_sector7_signal.jpg" alt="Distress relay in Sector 7" class="w-full h-full object-cover object-center" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+              <figcaption class="font-oxford-sans absolute bottom-1 left-2 right-2 flex items-center justify-between text-[10px] text-[#FDFCF9]">
+                <span class="font-bold text-[#E8AE38]">Fig. 1.3 &bull; Sector 7 Distress Relay (Moon K-9)</span>
+                <span class="opacity-85">Track 1.3 &bull; Double Log</span>
+              </figcaption>
+            </div>
+          </figure>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="bg-[#F3F6F9] border border-[#CFD8E0] border-l-[3px] border-l-[#1D3347] rounded-r p-2 text-[11.5px] leading-snug">
+              <div class="font-oxford-sans text-[9.5px] font-bold uppercase tracking-wider text-[#1D3347] mb-0.5">
+                🚀 Starfleet Captain’s Log
+              </div>
+              <p class="m-0 text-[#1E2328]">
+                “Yesterday at 06:00, our exploration cruiser <strong>entered</strong> Sector 7 — <span class="ev-span" data-ev="1">the darkest and most mysterious sector on our star map.</span> Suddenly, <span class="ev-span" data-ev="2">our subspace scanner detected a weak distress signal from an icy moon.</span> We <strong>landed</strong> near a giant crater and <strong>followed</strong> the blinking light.”
+              </p>
+            </div>
+
+            <div class="bg-[#F7F3EA] border border-[#E5DEC9] border-l-[3px] border-l-[#C84B24] rounded-r p-2 text-[11.5px] leading-snug">
+              <div class="font-oxford-sans text-[9.5px] font-bold uppercase tracking-wider text-[#C84B24] mb-0.5">
+                📡 Rebel Distress Signal #09
+              </div>
+              <p class="m-0 text-[#1E2328]">
+                “Mayday! This is Pilot Kaya aboard the <em>Star Runner</em>. <span class="ev-span" data-ev="3">Last night, an asteroid damaged our left ion engine, so we landed on Moon K-9.</span> Our crew is safe inside the cockpit, and <span class="ev-span" data-ev="4">our droid fixed the radio antenna.</span> Please hurry — this moon is <strong>the coldest</strong> place we have ever seen!”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. READING CHECK: TRUE, FALSE, OR DOESN'T SAY -->
+        <section id="sec-sector-read" data-activity-idx="2" class="space-y-1.5 shrink-0">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div onclick="openZoom('sec-sector-read')" class="ox-badge font-oxford-sans cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+                </svg>
+                <span class="text-[8px] font-bold">Read</span>
+              </div>
+              <div>
+                <h2 onclick="openZoom('sec-sector-read')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
+                  3. Reading Check: True, False, or Doesn’t Say
+                </h2>
+                <p class="sec-instruction font-oxford-sans text-[11px] text-[#52606D] italic m-0">
+                  Tap <strong>T</strong> (True), <strong>F</strong> (False), or <strong>DS</strong> (Doesn’t Say). Use Evidence to highlight proof.
+                </p>
+              </div>
+            </div>
+            <div class="no-print font-oxford-sans flex items-center gap-1 shrink-0">
+              <button onclick="openTeachVocab(0)" class="px-2 py-0.5 rounded bg-[#C84B24] text-white text-[10px] font-bold cursor-pointer hover:opacity-90">🎓 Teach</button>
+              <button onclick="toggleAudio13()" class="btn-play-13 px-2 py-0.5 rounded bg-[#3B6248] text-white text-[10px] font-bold cursor-pointer">▶ Play 1.3</button>
+              <button onclick="toggleEvidence()" class="btn-evidence px-2 py-0.5 rounded bg-[#FDF6E2] text-[#1D3347] border border-[#C8922A] text-[10px] font-bold cursor-pointer">🔍 Evidence</button>
+              <button onclick="checkReadingTFDS(this)" class="px-2 py-0.5 rounded bg-[#1D3347] text-white text-[10px] font-bold cursor-pointer">✓ Check</button>
+              <button onclick="toggleSectionKeys(this)" class="btn-sec-keys px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">👁 Answers</button>
+              <button onclick="openZoom('sec-sector-read')" class="btn-fs-trigger px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold border border-[#C8922A] cursor-pointer hover:opacity-90">⛶ Fullscreen</button>
+            </div>
+          </div>
+
+          <div class="duel-quiz-card border border-[#1D3347] bg-white p-2 text-[12px] space-y-1">
+            <div class="qa-item flex items-center justify-between gap-2 pb-1 border-b border-[#CFD8E0]/60" data-tf-answer="F">
+              <span><strong>a)</strong> Sector 7 is the brightest sector on the star map.</span>
+              <div class="flex items-center gap-1 shrink-0 font-oxford-sans text-[11px]">
+                <button onclick="pickChoice(this)" class="tf-btn">T</button>
+                <button onclick="pickChoice(this)" class="tf-btn">F</button>
+                <button onclick="pickChoice(this)" class="tf-btn">DS</button>
+                <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print" title="Show / hide answer">👁</button>
+              </div>
+            </div>
+
+            <div class="qa-item flex items-center justify-between gap-2 pb-1 border-b border-[#CFD8E0]/60" data-tf-answer="T">
+              <span><strong>b)</strong> Starfleet’s scanner detected a distress signal from an icy moon.</span>
+              <div class="flex items-center gap-1 shrink-0 font-oxford-sans text-[11px]">
+                <button onclick="pickChoice(this)" class="tf-btn">T</button>
+                <button onclick="pickChoice(this)" class="tf-btn">F</button>
+                <button onclick="pickChoice(this)" class="tf-btn">DS</button>
+                <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print" title="Show / hide answer">👁</button>
+              </div>
+            </div>
+
+            <div class="qa-item flex items-center justify-between gap-2 pb-1 border-b border-[#CFD8E0]/60" data-tf-answer="T">
+              <span><strong>c)</strong> An asteroid damaged the <em>Star Runner’s</em> left ion engine.</span>
+              <div class="flex items-center gap-1 shrink-0 font-oxford-sans text-[11px]">
+                <button onclick="pickChoice(this)" class="tf-btn">T</button>
+                <button onclick="pickChoice(this)" class="tf-btn">F</button>
+                <button onclick="pickChoice(this)" class="tf-btn">DS</button>
+                <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print" title="Show / hide answer">👁</button>
+              </div>
+            </div>
+
+            <div class="qa-item flex items-center justify-between gap-2 pt-0.5" data-tf-answer="DS">
+              <span><strong>d)</strong> Pilot Kaya has ten astronauts on her crew.</span>
+              <div class="flex items-center gap-1 shrink-0 font-oxford-sans text-[11px]">
+                <button onclick="pickChoice(this)" class="tf-btn">T</button>
+                <button onclick="pickChoice(this)" class="tf-btn">F</button>
+                <button onclick="pickChoice(this)" class="tf-btn">DS</button>
+                <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print" title="Show / hide answer">👁</button>
+              </div>
+            </div>
+
+            <div class="read-feedback no-print hidden pt-1 border-t border-[#CFD8E0] text-[11px] font-oxford-sans font-bold"></div>
+          </div>
+        </section>
+
+        <!-- 4. PAST SIMPLE RESCUE TIMELINE -->
+        <section id="sec-past-hunt" data-activity-idx="3" class="space-y-1.5 pt-1.5 border-t border-[#CFD8E0] shrink-0">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div onclick="openZoom('sec-past-hunt')" class="ox-badge font-oxford-sans cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                </svg>
+                <span class="text-[8px] font-bold">Past</span>
+              </div>
+              <div>
+                <h2 onclick="openZoom('sec-past-hunt')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
+                  4. Past Simple Rescue Timeline
+                </h2>
+                <p class="sec-instruction font-oxford-sans text-[11px] text-[#52606D] italic m-0">
+                  Find the Past Simple (<strong>-ed</strong>) verbs in the logs to complete steps 1–4.
+                </p>
+              </div>
+            </div>
+            <div class="no-print font-oxford-sans flex items-center gap-1 shrink-0">
+              <button onclick="checkPastHunt(this)" class="px-2 py-0.5 rounded bg-[#3B6248] text-white text-[10px] font-bold cursor-pointer">✓ Check</button>
+              <button onclick="clearPastHunt(this)" class="px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">↺ Clear</button>
+              <button onclick="toggleSectionKeys(this)" class="btn-sec-keys px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">👁 Answers</button>
+              <button onclick="openZoom('sec-past-hunt')" class="btn-fs-trigger px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold border border-[#C8922A] cursor-pointer hover:opacity-90">⛶ Fullscreen</button>
+            </div>
+          </div>
+
+          <div class="bg-[#F3F6F9] border-l-[3px] border-[#C84B24] p-2 text-[12px] space-y-1">
+            <div class="timeline-grid grid grid-cols-1 md:grid-cols-2 gap-x-3 gap-y-1">
+              <div class="qa-item flex items-center justify-between gap-1">
+                <span><strong>1.</strong> Asteroid <input type="text" lang="en" spellcheck="true" data-expected="damaged" data-fix="damaged" data-base="damage" data-label="Step 1" class="smart-input w-16 text-center" aria-label="Past of damage" /> <em class="text-[#52606D] text-[10.5px]">(damage)</em> engine.</span>
+                <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+              </div>
+              <div class="qa-item flex items-center justify-between gap-1">
+                <span><strong>2.</strong> Droid <input type="text" lang="en" spellcheck="true" data-expected="fixed" data-fix="fixed" data-base="fix" data-label="Step 2" class="smart-input w-16 text-center" aria-label="Past of fix" /> <em class="text-[#52606D] text-[10.5px]">(fix)</em> antenna.</span>
+                <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+              </div>
+              <div class="qa-item flex items-center justify-between gap-1">
+                <span><strong>3.</strong> Scanner <input type="text" lang="en" spellcheck="true" data-expected="detected" data-fix="detected" data-base="detect" data-label="Step 3" class="smart-input w-16 text-center" aria-label="Past of detect" /> <em class="text-[#52606D] text-[10.5px]">(detect)</em> signal.</span>
+                <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+              </div>
+              <div class="qa-item flex items-center justify-between gap-1">
+                <span><strong>4.</strong> Crew <input type="text" lang="en" spellcheck="true" data-expected="followed" data-fix="followed" data-base="follow" data-label="Step 4" class="smart-input w-16 text-center" aria-label="Past of follow" /> <em class="text-[#52606D] text-[10.5px]">(follow)</em> light.</span>
+                <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+              </div>
+            </div>
+            <div class="past-feedback no-print hidden pt-1 border-t border-[#CFD8E0] text-[11px] font-oxford-sans space-y-1 max-h-20 overflow-y-auto"></div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- ================================================================= -->
+    <!-- 3. BOTTOM OXFORD TEXTBOOK FOLIO                                   -->
+    <!-- ================================================================= -->
+    <footer class="font-oxford-sans shrink-0 pt-1.5 pl-10 border-t border-[#1D3347] flex items-center justify-between text-[11px] text-[#52606D]">
+      <div class="flex items-center gap-2">
+        <span id="folio-page-num" class="px-1.5 py-0.5 bg-[#1D3347] text-[#FDFCF9] font-bold tracking-wider">05</span>
+        <span id="folio-page-label" class="font-bold text-[#1D3347]">Unit 1: Beyond the Outer Rim &bull; Pages 5–6</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <span>Atilla Teacher &mdash; Grade 7 Student’s Book</span>
+        <span id="folio-page-num-right" class="px-1.5 py-0.5 bg-[#1D3347] text-[#FDFCF9] font-bold tracking-wider">06</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- TEACH WORDS PRESENTATION STAGE (LESSON 1F SECTOR 7 VOCABULARY)      -->
+  <!-- =================================================================== -->
+  <div id="teach-vocab-modal" class="no-print hidden fixed inset-0 z-50 w-full h-full bg-[#FDFCF9] paper-grain flex flex-col justify-between" style="display: none;">
+    <div class="font-oxford-sans shrink-0 bg-[#1D3347] text-[#FDFCF9] px-5 py-2.5 border-b-2 border-[#C8922A] flex flex-wrap items-center justify-between gap-2 shadow-md">
+      <div class="flex items-center gap-2.5">
+        <span id="tv-step-badge" class="px-2.5 py-0.5 rounded bg-[#C84B24] text-white text-[11px] font-bold tracking-wider">WORD 1 / 6</span>
+        <span class="font-bold text-sm sm:text-base text-[#E8AE38]">Lesson 1F: Sector 7 Reading Vocabulary</span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="stepTeachVocab(-1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">◀ Prev</button>
+        <div class="hidden sm:flex items-center gap-1">
+          <button onclick="openTeachVocab(0)" id="tv-pill-0" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">1</button>
+          <button onclick="openTeachVocab(1)" id="tv-pill-1" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">2</button>
+          <button onclick="openTeachVocab(2)" id="tv-pill-2" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">3</button>
+          <button onclick="openTeachVocab(3)" id="tv-pill-3" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">4</button>
+          <button onclick="openTeachVocab(4)" id="tv-pill-4" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">5</button>
+          <button onclick="openTeachVocab(5)" id="tv-pill-5" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">6</button>
+        </div>
+        <button onclick="stepTeachVocab(1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">Next ▶</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTeachTrHint()" class="btn-tr-hint px-2.5 py-1 rounded bg-[#14181B] text-[#E8AE38] border border-[#C8922A] text-xs font-bold cursor-pointer">TR Hint: Off</button>
+        <button onclick="closeTeachVocab()" class="px-3 py-1 rounded bg-[#C84B24] text-white text-xs font-bold hover:opacity-90 cursor-pointer">✕ Back to Page</button>
+      </div>
+    </div>
+
+    <div class="flex-1 min-h-0 overflow-y-auto px-6 sm:px-10 py-6 flex items-center justify-center">
+      <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-5 space-y-3">
+          <div class="aspect-square rounded-xl overflow-hidden border-2 border-[#C8922A] bg-[#0B1219] shadow-md">
+            <img id="tv-img" src="p6_sector7_signal.jpg" alt="Vocabulary flashcard" class="w-full h-full object-cover block" />
+          </div>
+          <button onclick="playCurrentTeachWord()" class="font-oxford-sans w-full py-2.5 rounded-lg bg-[#3B6248] text-white font-bold text-sm hover:opacity-90 cursor-pointer shadow">
+            🔊 Listen &amp; Repeat
+          </button>
+        </div>
+
+        <div class="md:col-span-7 space-y-3.5">
+          <div id="tv-cat" class="font-oxford-sans inline-block px-2.5 py-0.5 rounded bg-[#E8EDF1] border border-[#CFD8E0] text-[#294863] text-xs font-bold uppercase tracking-wider"></div>
+          <div>
+            <h2 id="tv-word" class="text-4xl sm:text-5xl font-bold text-[#1D3347] tracking-tight m-0"></h2>
+            <div id="tv-stress" class="font-oxford-sans text-sm sm:text-base font-bold text-[#C84B24] mt-1"></div>
+          </div>
+          <p id="tv-def" class="text-lg sm:text-xl text-[#1E2328] leading-snug m-0"></p>
+          <div class="bg-[#F7F3EA] border-l-4 border-[#C8922A] p-3.5 rounded-r-lg">
+            <div class="font-oxford-sans text-[10px] font-bold uppercase tracking-wider text-[#294863] mb-0.5">Example in Sector 7 Logs</div>
+            <div id="tv-ex" class="text-base sm:text-lg italic text-[#1D3347] font-semibold"></div>
+          </div>
+          <div id="tv-tr-box" class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans space-y-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[#C84B24]">Turkish Teacher Hint</div>
+            <div id="tv-tr-meaning" class="text-sm font-bold text-[#1D3347]"></div>
+            <div id="tv-tr-ex" class="text-xs italic text-[#52606D]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="font-oxford-sans shrink-0 px-5 py-1.5 border-t border-[#CFD8E0] bg-[#F3F6F9] flex items-center justify-between text-[11px] text-[#52606D]">
+      <span>Lesson 1F &bull; Reading Vocabulary Presentation (Atilla Teacher)</span>
+      <span>Tip: Use <strong>← / →</strong> to move between flashcards, or press <strong>ESC</strong> to return to the page.</span>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- TEACH GRAMMAR PRESENTATION STAGE (5-STEP SUPERLATIVES MINI-LESSON)  -->
+  <!-- =================================================================== -->
+  <div id="teach-grammar-modal" class="no-print hidden fixed inset-0 z-50 w-full h-full bg-[#FDFCF9] paper-grain flex flex-col justify-between" style="display: none;">
+    <div class="font-oxford-sans shrink-0 bg-[#1D3347] text-[#FDFCF9] px-5 py-2.5 border-b-2 border-[#C8922A] flex flex-wrap items-center justify-between gap-2 shadow-md">
+      <div class="flex items-center gap-2.5">
+        <span id="tg-step-badge" class="px-2.5 py-0.5 rounded bg-[#294863] border border-[#E8AE38] text-[#E8AE38] text-[11px] font-bold tracking-wider">STEP 1 / 5</span>
+        <span class="font-bold text-sm sm:text-base text-[#E8AE38]">Lesson 1E: Superlatives Mini-Lesson</span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="stepTeachGrammar(-1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">◀ Prev</button>
+        <div class="hidden sm:flex items-center gap-1">
+          <button onclick="openTeachGrammar(0)" id="tg-pill-0" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">1</button>
+          <button onclick="openTeachGrammar(1)" id="tg-pill-1" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">2</button>
+          <button onclick="openTeachGrammar(2)" id="tg-pill-2" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">3</button>
+          <button onclick="openTeachGrammar(3)" id="tg-pill-3" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">4</button>
+          <button onclick="openTeachGrammar(4)" id="tg-pill-4" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">5</button>
+        </div>
+        <button onclick="stepTeachGrammar(1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">Next ▶</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTeachTrHint()" class="btn-tr-hint px-2.5 py-1 rounded bg-[#14181B] text-[#E8AE38] border border-[#C8922A] text-xs font-bold cursor-pointer">TR Hint: Off</button>
+        <button onclick="closeTeachGrammar()" class="px-3 py-1 rounded bg-[#C84B24] text-white text-xs font-bold hover:opacity-90 cursor-pointer">✕ Start Practice</button>
+      </div>
+    </div>
+
+    <div id="tg-body" class="flex-1 min-h-0 overflow-y-auto px-6 sm:px-10 py-6 flex items-center justify-center"></div>
+
+    <div class="font-oxford-sans shrink-0 px-5 py-1.5 border-t border-[#CFD8E0] bg-[#F3F6F9] flex items-center justify-between text-[11px] text-[#52606D]">
+      <span>Lesson 1E &bull; Superlatives Step-by-Step Guide (Atilla Teacher)</span>
+      <span>Tip: Use <strong>← / →</strong> to step through slides, or press <strong>ESC</strong> to start practice.</span>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- TRUE FULLSCREEN INTERACTIVE SMARTBOARD ACTIVITY STAGE               -->
+  <!-- =================================================================== -->
+  <div id="zoom-modal" class="no-print hidden fixed inset-0 z-50 w-full h-full bg-[#FDFCF9] paper-grain flex flex-col justify-between">
+    <div class="font-oxford-sans shrink-0 bg-[#1D3347] text-[#FDFCF9] px-5 py-2.5 border-b-2 border-[#C8922A] flex flex-wrap items-center justify-between gap-2 shadow-md">
+      <div class="flex items-center gap-2.5">
+        <span id="zoom-step-badge" class="px-2.5 py-0.5 rounded bg-[#C84B24] text-white text-[11px] font-bold tracking-wider">ACTIVITY 1 / 4</span>
+        <span id="zoom-title" class="font-bold text-sm sm:text-base text-[#E8AE38]"></span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="stepZoom(-1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">◀ Prev</button>
+        <div class="hidden sm:flex items-center gap-1">
+          <button onclick="openZoomByIndex(0)" id="zpill-0" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">1</button>
+          <button onclick="openZoomByIndex(1)" id="zpill-1" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">2</button>
+          <button onclick="openZoomByIndex(2)" id="zpill-2" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">3</button>
+          <button onclick="openZoomByIndex(3)" id="zpill-3" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">4</button>
+        </div>
+        <button onclick="stepZoom(1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">Next ▶</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleAnswerKeys()" class="px-2.5 py-1 rounded bg-[#14181B] text-[#E8AE38] border border-[#C8922A] text-xs font-bold cursor-pointer">
+          👁 Answer Key: <span id="zoom-keys-state">Off</span>
+        </button>
+        <button onclick="closeZoom()" class="px-3 py-1 rounded bg-[#C84B24] text-white text-xs font-bold hover:opacity-90 cursor-pointer">
+          ✕ Back to Page
+        </button>
+      </div>
+    </div>
+
+    <div id="zoom-body" class="flex-1 min-h-0 overflow-y-auto px-6 sm:px-10 py-4 flex flex-col justify-center"></div>
+
+    <div class="font-oxford-sans shrink-0 px-5 py-1.5 border-t border-[#CFD8E0] bg-[#F3F6F9] flex items-center justify-between text-[11px] text-[#52606D]">
+      <span>Unit 1: Beyond the Outer Rim &bull; Pages 5–6 (Atilla Teacher)</span>
+      <span>Tip: Use <strong>← / →</strong> arrow keys to switch activities, or press <strong>ESC</strong> to return to the page.</span>
+    </div>
+  </div>
+
+  <script>
+    const audio13Text = "Track 1.3. Starfleet Captain's Log. Yesterday at 06:00, our exploration cruiser entered Sector 7, the darkest and most mysterious sector on our star map. Suddenly, our subspace scanner detected a weak distress signal from an icy moon. We landed near a giant crater and followed the blinking light. Rebel Distress Signal 09. Mayday! This is Pilot Kaya aboard the Star Runner. Last night, an asteroid damaged our left ion engine, so we landed on Moon K-9. Our crew is safe inside the cockpit, and our droid fixed the radio antenna. Please hurry! This moon is the coldest place we have ever seen!";
+
+    let isPlaying13 = false;
+    let activeZoomSecId = null;
+    let activeAudio = null;
+
+    function updateAudioUi(playing13) {
+      isPlaying13 = !!playing13;
+      const mainBtn = document.getElementById('btn-audio-main');
+      if (mainBtn) mainBtn.textContent = isPlaying13 ? '⏹ Stop (1.3)' : '🔊 Listen 1.3';
+      document.querySelectorAll('.btn-play-13').forEach(b => {
+        b.textContent = isPlaying13 ? '⏹ Stop' : '▶ Play 1.3';
+      });
+    }
+
+    function stopAllAudio() {
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+        } catch (_) {}
+        activeAudio = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      updateAudioUi(false);
+    }
+
+    function pickBestEnglishVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => /Natural|Neural|Online/i.test(v.name) && /^en-(GB|US)/i.test(v.lang))
+        || voices.find(v => /Google/i.test(v.name) && /^en/i.test(v.lang))
+        || voices.find(v => /^en-(GB|US)/i.test(v.lang))
+        || voices.find(v => /^en/i.test(v.lang))
+        || null;
+    }
+
+    function speakText(text, onEndCallback) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const best = pickBestEnglishVoice();
+      if (best) u.voice = best;
+      u.lang = best ? best.lang : 'en-GB';
+      u.rate = 0.9;
+      if (onEndCallback) u.onend = onEndCallback;
+      window.speechSynthesis.speak(u);
+    }
+
+    function playAudioClip(filePath, fallbackText, onEndCallback) {
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+        } catch (_) {}
+        activeAudio = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      if (filePath) {
+        try {
+          const audio = new Audio(filePath);
+          activeAudio = audio;
+          let fellBack = false;
+          const fallbackOnce = () => {
+            if (fellBack) return;
+            fellBack = true;
+            if (activeAudio === audio) activeAudio = null;
+            speakText(fallbackText, onEndCallback);
+          };
+          audio.onerror = fallbackOnce;
+          audio.onended = () => {
+            if (activeAudio === audio) activeAudio = null;
+            if (onEndCallback) onEndCallback();
+          };
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') p.catch(fallbackOnce);
+          return;
+        } catch (_) {}
+      }
+      speakText(fallbackText, onEndCallback);
+    }
+
+    function toggleAudio13() {
+      if (isPlaying13) { stopAllAudio(); return; }
+      updateAudioUi(true);
+      playAudioClip('audio/track_1_3_sector7.mp3', audio13Text, () => updateAudioUi(false));
+    }
+
+    function speakWord(w) {
+      updateAudioUi(false);
+      const slug = String(w || '').trim().toLowerCase();
+      playAudioClip('audio/p5_vocab_' + slug + '.mp3', w);
+    }
+
+    /* =================================================================== */
+    /* HELPER: KEY MARKERS & SPELLING TOOLS                                */
+    /* =================================================================== */
+    function clearItemKeyMarker(el) {
+      const item = el ? el.closest('.qa-item') : null;
+      if (!item) return;
+      const revBtn = item.querySelector('.btn-reveal-one');
+      if (revBtn) revBtn.classList.remove('active');
+      const sec = item.closest('section');
+      if (sec) updateSectionKeysBtn(sec);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function editDistance(a, b) {
+      a = a.toLowerCase(); b = b.toLowerCase();
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function setInputState(inp, state) {
+      inp.classList.remove('input-ok', 'input-warn', 'input-err', 'key-filled');
+      if (state) inp.classList.add('input-' + state);
+    }
+
+    /* =================================================================== */
+    /* ACTIVITY 1: GALACTIC RECORDS TAP-TO-MATCH                           */
+    /* =================================================================== */
+    function clearMatchGrades(sec) {
+      sec.querySelectorAll('.match-left, .match-right').forEach(c => c.classList.remove('match-ok', 'match-err'));
+      const sc = sec.querySelector('.match-score');
+      if (sc) sc.classList.add('hidden');
+    }
+
+    function selectMatchLeft(card) {
+      const sec = card.closest('.match-activity');
+      if (!sec) return;
+      clearMatchGrades(sec);
+      if (card.classList.contains('key-filled')) {
+        setItemKeyState(card, false);
+        updateSectionKeysBtn(sec);
+        return;
+      }
+      const wasSelected = card.classList.contains('selected-match');
+      sec.querySelectorAll('.match-left').forEach(c => c.classList.remove('selected-match'));
+      if (wasSelected) {
+        // Second tap on already-selected paired card clears its pair
+        if (card.getAttribute('data-paired')) {
+          card.setAttribute('data-paired', '');
+          card.classList.remove('paired-row');
+          const b = card.querySelector('.match-badge');
+          if (b) b.textContent = '—';
+        }
+        return;
+      }
+      card.classList.add('selected-match');
+    }
+
+    function selectMatchRight(rightCard) {
+      const sec = rightCard.closest('.match-activity');
+      if (!sec) return;
+      const selLeft = sec.querySelector('.match-left.selected-match');
+      if (!selLeft) {
+        if (!rightCard.closest('#zoom-modal')) {
+          openZoom('sec-super-match');
+        }
+        return;
+      }
+      const letter = rightCard.getAttribute('data-letter');
+      // Ensure 1-to-1 pairing: clear if another left card held this letter
+      sec.querySelectorAll('.match-left').forEach(l => {
+        if (l !== selLeft && l.getAttribute('data-paired') === letter) {
+          l.setAttribute('data-paired', '');
+          l.classList.remove('paired-row');
+          const b = l.querySelector('.match-badge');
+          if (b) b.textContent = '—';
+        }
+      });
+      selLeft.setAttribute('data-paired', letter);
+      selLeft.classList.remove('selected-match');
+      selLeft.classList.add('paired-row');
+      const badge = selLeft.querySelector('.match-badge');
+      if (badge) badge.textContent = '➔ ' + letter;
+      clearMatchGrades(sec);
+      clearItemKeyMarker(selLeft);
+    }
+
+    function checkMatch(btn) {
+      const sec = btn.closest('.match-activity');
+      if (!sec) return;
+      let score = 0;
+      const lefts = sec.querySelectorAll('.match-left');
+      lefts.forEach(l => {
+        if (l.classList.contains('key-filled')) setItemKeyState(l, false);
+        l.classList.remove('selected-match', 'match-ok', 'match-err');
+        const paired = l.getAttribute('data-paired');
+        const ans = l.getAttribute('data-answer');
+        if (!paired) return;
+        if (paired === ans) {
+          l.classList.add('match-ok');
+          score++;
+        } else {
+          l.classList.add('match-err');
+        }
+      });
+      updateSectionKeysBtn(sec);
+      const sc = sec.querySelector('.match-score');
+      if (sc) {
+        sc.textContent = score + ' / ' + lefts.length;
+        sc.classList.remove('hidden');
+      }
+    }
+
+    function resetMatch(btn) {
+      const sec = btn.closest('.match-activity');
+      if (!sec) return;
+      sec.querySelectorAll('.match-left').forEach(l => {
+        l.setAttribute('data-paired', '');
+        l.classList.remove('selected-match', 'paired-row', 'match-ok', 'match-err', 'key-filled');
+        l.removeAttribute('data-prev-paired');
+        const b = l.querySelector('.match-badge');
+        if (b) b.textContent = '—';
+      });
+      sec.querySelectorAll('.btn-reveal-one.active').forEach(b => b.classList.remove('active'));
+      clearMatchGrades(sec);
+      updateSectionKeysBtn(sec);
+    }
+
+    /* =================================================================== */
+    /* ACTIVITY 2: SUPERLATIVE RECORD BUILDER                              */
+    /* =================================================================== */
+    function checkSuperBuilder(btn) {
+      const sec = btn.closest('section');
+      if (!sec) return;
+      const fb = sec.querySelector('.builder-feedback');
+      const inputs = sec.querySelectorAll('input[data-expected]');
+      const issues = [];
+      let score = 0;
+
+      const supTips = {
+        close: { closest: 'Remember "<strong>the</strong>" before superlatives: <strong>the closest</strong>.', 'the closeest': 'Just add "-st" after "-e": <strong>the closest</strong>.', 'the closer': 'For 3 or more planets, use Superlative: <strong>the closest</strong>.' },
+        hot: { hottest: 'Remember "<strong>the</strong>": <strong>the hottest</strong>.', 'the hotest': 'Double the final "t" (CVC): <strong>the hottest</strong>.', 'the hotter': 'Use Superlative for all worlds: <strong>the hottest</strong>.', 'the most hot': 'Short 1-syllable adjectives use <strong>the -est</strong>: <strong>the hottest</strong>.' },
+        big: { biggest: 'Remember "<strong>the</strong>": <strong>the biggest</strong>.', 'the bigest': 'Double the final "g" (CVC): <strong>the biggest</strong>.', 'the bigger': 'Use Superlative: <strong>the biggest</strong>.', 'the most big': 'Use <strong>the biggest</strong>, not "the most big".' },
+        mysterious: { 'most mysterious': 'Remember "<strong>the</strong>": <strong>the most mysterious</strong>.', 'the mysterioust': 'Long adjectives use <strong>the most</strong> + adj: <strong>the most mysterious</strong>.', 'the more mysterious': 'Use <strong>the most mysterious</strong> for superlative.' },
+        good: { best: 'Remember "<strong>the</strong>": <strong>the best</strong>.', 'the goodest': '"good" is irregular: use <strong>the best</strong>.', 'the better': 'Superlative of "good" is <strong>the best</strong>.' }
+      };
+
+      inputs.forEach(inp => {
+        inp.classList.remove('key-filled');
+        clearItemKeyMarker(inp);
+        const expectedList = inp.getAttribute('data-expected').split('|');
+        const primaryFix = inp.getAttribute('data-fix');
+        const adj = inp.getAttribute('data-adj') || '';
+        const label = inp.getAttribute('data-label') || 'Item';
+        const raw = inp.value.trim();
+
+        if (!raw) {
+          setInputState(inp, 'err');
+          issues.push({ inp, label, msg: `Blank — write <strong>${primaryFix}</strong>.`, fix: primaryFix });
+          return;
+        }
+
+        const norm = raw.toLowerCase().replace(/\s+/g, ' ').trim();
+        if (expectedList.includes(norm)) {
+          setInputState(inp, 'ok');
+          score++;
+        } else {
+          const adjTips = supTips[adj] || {};
+          if (adjTips[norm]) {
+            setInputState(inp, 'warn');
+            issues.push({ inp, label, msg: adjTips[norm], fix: primaryFix });
+          } else {
+            const dist = Math.min(...expectedList.map(e => editDistance(norm, e)));
+            setInputState(inp, dist <= 2 ? 'warn' : 'err');
+            issues.push({ inp, label, msg: `Check superlative form: "${escapeHtml(raw)}" ➔ <strong>${primaryFix}</strong>.`, fix: primaryFix });
+          }
+        }
+      });
+
+      fb.classList.remove('hidden');
+      if (issues.length === 0) {
+        fb.innerHTML = `<div class="text-[#3B6248] font-bold">✓ Perfect! ${score} / ${inputs.length} superlatives are completely accurate!</div>`;
+        return;
+      }
+
+      sec._pendingFixes = issues;
+      fb.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="font-bold text-[#C84B24]">Score: ${score} / ${inputs.length} &bull; ${issues.length} suggestion(s):</span>
+          <button onclick="applyAllRowFixes(this)" class="px-2 py-0.5 rounded bg-[#3B6248] text-white font-bold text-[10px] cursor-pointer">✨ Fix All</button>
+        </div>
+        ${issues.map((it, idx) => `
+          <div class="flex items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-[#CFD8E0]">
+            <span><strong class="text-[#1D3347]">${it.label}:</strong> ${it.msg}</span>
+            <button onclick="applyRowFix(this, ${idx})" class="shrink-0 px-2 py-0.5 rounded bg-[#E8AE38] text-[#14181B] font-bold text-[10px] cursor-pointer">✨ Fix: ${escapeHtml(it.fix)}</button>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function clearSuperBuilder(btn) {
+      const sec = btn.closest('section');
+      if (!sec) return;
+      sec.querySelectorAll('input').forEach(inp => {
+        inp.value = '';
+        setInputState(inp, '');
+        inp.removeAttribute('data-prev-val');
+        inp.removeAttribute('data-prev-state');
+      });
+      sec.querySelectorAll('.btn-reveal-one.active').forEach(b => b.classList.remove('active'));
+      const fb = sec.querySelector('.builder-feedback');
+      if (fb) { fb.innerHTML = ''; fb.classList.add('hidden'); }
+      updateSectionKeysBtn(sec);
+    }
+
+    /* =================================================================== */
+    /* ACTIVITY 3: READING T / F / DS + EVIDENCE HIGHLIGHTER               */
+    /* =================================================================== */
+    let evidenceActive = false;
+
+    function toggleEvidence() {
+      evidenceActive = !evidenceActive;
+      document.querySelectorAll('.ev-span').forEach(sp => sp.classList.toggle('ev-active', evidenceActive));
+      document.querySelectorAll('.btn-evidence').forEach(b => {
+        b.classList.toggle('bg-[#E8AE38]', evidenceActive);
+        b.classList.toggle('text-[#14181B]', evidenceActive);
+        b.classList.toggle('bg-[#FDF6E2]', !evidenceActive);
+        b.textContent = evidenceActive ? '✨ Proof Shown' : '🔍 Evidence';
+      });
+    }
+
+    function pickChoice(btn) {
+      const item = btn.closest('.qa-item');
+      if (item) {
+        item.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('key-answer', 'quiz-ok', 'quiz-err'));
+        item.removeAttribute('data-prev-tf');
+        clearItemKeyMarker(btn);
+      }
+      const wasSelected = btn.classList.contains('selected');
+      btn.parentElement.querySelectorAll('.tf-btn').forEach(s => s.classList.remove('selected'));
+      if (!wasSelected) btn.classList.add('selected');
+    }
+
+    function checkReadingTFDS(btn) {
+      const sec = btn.closest('section');
+      if (!sec) return;
+      const items = sec.querySelectorAll('.qa-item[data-tf-answer]');
+      let score = 0;
+      let answered = 0;
+      items.forEach(item => {
+        const expected = item.getAttribute('data-tf-answer');
+        item.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('key-answer', 'quiz-ok', 'quiz-err'));
+        clearItemKeyMarker(item);
+        const sel = item.querySelector('.tf-btn.selected');
+        if (sel) {
+          answered++;
+          if (sel.textContent.trim() === expected) {
+            sel.classList.add('quiz-ok');
+            score++;
+          } else {
+            sel.classList.add('quiz-err');
+          }
+        }
+      });
+      const fb = sec.querySelector('.read-feedback');
+      if (!fb) return;
+      fb.classList.remove('hidden');
+      if (answered === 0) {
+        fb.className = 'read-feedback no-print pt-1 border-t border-[#CFD8E0] text-[11px] font-oxford-sans font-bold text-[#7D560B]';
+        fb.textContent = 'Tap T, F, or DS on items a–d first. Click "🔍 Evidence" if you need a clue!';
+      } else if (score === items.length) {
+        fb.className = 'read-feedback no-print pt-1 border-t border-[#CFD8E0] text-[11px] font-oxford-sans font-bold text-[#3B6248]';
+        fb.textContent = '✓ Excellent! 4 / 4 reading answers are correct!';
+      } else {
+        fb.className = 'read-feedback no-print pt-1 border-t border-[#CFD8E0] text-[11px] font-oxford-sans font-bold text-[#C84B24]';
+        fb.textContent = `Score: ${score} / ${items.length}. Tap "🔍 Evidence" to check the clues in the logs!`;
+      }
+    }
+
+    /* =================================================================== */
+    /* ACTIVITY 4: PAST SIMPLE RESCUE TIMELINE                             */
+    /* =================================================================== */
+    function checkPastHunt(btn) {
+      const sec = btn.closest('section');
+      if (!sec) return;
+      const fb = sec.querySelector('.past-feedback');
+      const inputs = sec.querySelectorAll('input[data-expected]');
+      const issues = [];
+      let score = 0;
+
+      const pastTypos = {
+        damageed: 'damaged', damagd: 'damaged',
+        fixd: 'fixed', fixxed: 'fixed',
+        detectd: 'detected', deteceted: 'detected',
+        followd: 'followed', folowed: 'followed'
+      };
+
+      inputs.forEach(inp => {
+        inp.classList.remove('key-filled');
+        clearItemKeyMarker(inp);
+        const expected = inp.getAttribute('data-expected');
+        const base = inp.getAttribute('data-base');
+        const label = inp.getAttribute('data-label') || 'Step';
+        const raw = inp.value.trim();
+
+        if (!raw) {
+          setInputState(inp, 'err');
+          issues.push({ inp, label, msg: `Blank — write Past Simple of "${base}": <strong>${expected}</strong>.`, fix: expected });
+          return;
+        }
+        const norm = raw.toLowerCase().trim();
+        if (norm === expected) {
+          setInputState(inp, 'ok');
+          score++;
+        } else if (norm === base) {
+          setInputState(inp, 'err');
+          issues.push({ inp, label, msg: `Use Past Simple (-ed), not base verb "${base}": <strong>${expected}</strong>.`, fix: expected });
+        } else if (pastTypos[norm] || editDistance(norm, expected) <= 2) {
+          setInputState(inp, 'warn');
+          issues.push({ inp, label, msg: `Check spelling: "${escapeHtml(raw)}" ➔ <strong>${expected}</strong>.`, fix: expected });
+        } else {
+          setInputState(inp, 'err');
+          issues.push({ inp, label, msg: `Find Past Simple (-ed) of "${base}" in the logs: <strong>${expected}</strong>.`, fix: expected });
+        }
+      });
+
+      fb.classList.remove('hidden');
+      if (issues.length === 0) {
+        fb.innerHTML = `<div class="text-[#3B6248] font-bold">✓ Great job! 4 / 4 Past Simple verbs are correct!</div>`;
+        return;
+      }
+      sec._pendingFixes = issues;
+      fb.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <span class="font-bold text-[#C84B24]">Score: ${score} / ${inputs.length}:</span>
+          <button onclick="applyAllRowFixes(this)" class="px-2 py-0.5 rounded bg-[#3B6248] text-white font-bold text-[10px] cursor-pointer">✨ Fix All</button>
+        </div>
+        ${issues.map((it, idx) => `
+          <div class="flex items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-[#CFD8E0]">
+            <span><strong class="text-[#1D3347]">${it.label}:</strong> ${it.msg}</span>
+            <button onclick="applyRowFix(this, ${idx})" class="shrink-0 px-2 py-0.5 rounded bg-[#E8AE38] text-[#14181B] font-bold text-[10px] cursor-pointer">✨ Fix: ${escapeHtml(it.fix)}</button>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function clearPastHunt(btn) {
+      const sec = btn.closest('section');
+      if (!sec) return;
+      sec.querySelectorAll('input').forEach(inp => {
+        inp.value = '';
+        setInputState(inp, '');
+        inp.removeAttribute('data-prev-val');
+        inp.removeAttribute('data-prev-state');
+      });
+      sec.querySelectorAll('.btn-reveal-one.active').forEach(b => b.classList.remove('active'));
+      const fb = sec.querySelector('.past-feedback');
+      if (fb) { fb.innerHTML = ''; fb.classList.add('hidden'); }
+      updateSectionKeysBtn(sec);
+    }
+
+    function applyRowFix(btn, idx) {
+      const sec = btn.closest('section');
+      const issue = sec && sec._pendingFixes ? sec._pendingFixes[idx] : null;
+      if (!issue || !issue.inp) return;
+      issue.inp.value = issue.fix;
+      setInputState(issue.inp, 'ok');
+      const row = btn.closest('div');
+      if (row) row.remove();
+    }
+
+    function applyAllRowFixes(btn) {
+      const sec = btn.closest('section');
+      if (!sec || !sec._pendingFixes) return;
+      sec._pendingFixes.forEach(issue => {
+        if (issue.inp) {
+          issue.inp.value = issue.fix;
+          setInputState(issue.inp, 'ok');
+        }
+      });
+      const fb = sec.querySelector('.builder-feedback, .past-feedback');
+      if (fb) fb.innerHTML = `<div class="text-[#3B6248] font-bold">✓ All suggestions applied! Great work.</div>`;
+    }
+
+    /* =================================================================== */
+    /* PER-ITEM & SECTION ANSWER REVEAL                                    */
+    /* =================================================================== */
+    function setItemKeyState(item, reveal) {
+      if (!item) return;
+
+      // 1. Tap-to-Match Left Row
+      if (item.classList.contains('match-left')) {
+        const ans = item.getAttribute('data-answer');
+        const badge = item.querySelector('.match-badge');
+        if (reveal) {
+          if (!item.classList.contains('key-filled')) {
+            item.setAttribute('data-prev-paired', item.getAttribute('data-paired') || '');
+          }
+          item.classList.remove('selected-match', 'match-ok', 'match-err', 'paired-row');
+          item.classList.add('key-filled');
+          if (badge) badge.textContent = '➔ ' + ans;
+        } else if (item.classList.contains('key-filled')) {
+          const prev = item.getAttribute('data-prev-paired') || '';
+          item.setAttribute('data-paired', prev);
+          item.classList.remove('key-filled');
+          item.classList.toggle('paired-row', !!prev);
+          if (badge) badge.textContent = prev ? '➔ ' + prev : '—';
+          item.removeAttribute('data-prev-paired');
+        }
+      }
+
+      // 2. Text inputs with data-fix (Activity 2 & Activity 4)
+      const fixInput = item.querySelector('input[data-fix]');
+      if (fixInput) {
+        if (reveal) {
+          if (!fixInput.classList.contains('key-filled')) {
+            fixInput.setAttribute('data-prev-val', fixInput.value);
+            const prevState = fixInput.classList.contains('input-ok') ? 'ok'
+              : fixInput.classList.contains('input-warn') ? 'warn'
+              : fixInput.classList.contains('input-err') ? 'err' : '';
+            fixInput.setAttribute('data-prev-state', prevState);
+          }
+          fixInput.value = fixInput.getAttribute('data-fix');
+          fixInput.classList.remove('input-ok', 'input-warn', 'input-err');
+          fixInput.classList.add('key-filled');
+        } else if (fixInput.classList.contains('key-filled')) {
+          fixInput.value = fixInput.getAttribute('data-prev-val') || '';
+          fixInput.classList.remove('key-filled', 'input-ok', 'input-warn', 'input-err');
+          const prevState = fixInput.getAttribute('data-prev-state');
+          if (prevState) fixInput.classList.add('input-' + prevState);
+          fixInput.removeAttribute('data-prev-val');
+          fixInput.removeAttribute('data-prev-state');
+        }
+      }
+
+      // 3. T / F / DS choice buttons in Activity 3
+      const tfAns = item.getAttribute('data-tf-answer');
+      if (tfAns) {
+        const tfBtns = item.querySelectorAll('.tf-btn');
+        if (reveal) {
+          if (!item.querySelector('.tf-btn.key-answer')) {
+            const selBtn = item.querySelector('.tf-btn.selected');
+            item.setAttribute('data-prev-tf', selBtn ? selBtn.textContent.trim() : '');
+          }
+          tfBtns.forEach(b => {
+            b.classList.remove('selected', 'key-answer', 'quiz-ok', 'quiz-err');
+            if (b.textContent.trim() === tfAns) b.classList.add('key-answer');
+          });
+        } else if (item.querySelector('.tf-btn.key-answer')) {
+          const prevTf = item.getAttribute('data-prev-tf') || '';
+          tfBtns.forEach(b => {
+            b.classList.remove('key-answer', 'selected', 'quiz-ok', 'quiz-err');
+            if (prevTf && b.textContent.trim() === prevTf) b.classList.add('selected');
+          });
+          item.removeAttribute('data-prev-tf');
+        }
+      }
+
+      const btn = item.querySelector('.btn-reveal-one');
+      if (btn) btn.classList.toggle('active', !!reveal);
+    }
+
+    function updateSectionKeysBtn(sec) {
+      if (!sec) return;
+      const items = sec.querySelectorAll('.qa-item');
+      const secBtn = sec.querySelector('.btn-sec-keys');
+      if (!secBtn || items.length === 0) return;
+      const allActive = Array.from(items).every(it => {
+        const b = it.querySelector('.btn-reveal-one');
+        return b && b.classList.contains('active');
+      });
+      sec.classList.toggle('show-sec-keys', allActive);
+      secBtn.textContent = allActive ? '🙈 Hide Answers' : '👁 Answers';
+      secBtn.classList.toggle('bg-[#3B6248]', allActive);
+      secBtn.classList.toggle('text-white', allActive);
+      secBtn.classList.toggle('border-[#3B6248]', allActive);
+      secBtn.classList.toggle('bg-[#EEF2F6]', !allActive);
+      secBtn.classList.toggle('text-[#1D3347]', !allActive);
+      secBtn.classList.toggle('border-[#CFD8E0]', !allActive);
+    }
+
+    function toggleOneKey(btn) {
+      const item = btn.closest('.qa-item');
+      if (!item) return;
+      const shouldReveal = !btn.classList.contains('active');
+      setItemKeyState(item, shouldReveal);
+      updateSectionKeysBtn(btn.closest('section'));
+    }
+
+    function toggleSectionKeys(btn) {
+      const sec = btn.closest('section');
+      if (!sec) return;
+      const nextShow = !sec.classList.contains('show-sec-keys');
+      sec.querySelectorAll('.qa-item').forEach(item => setItemKeyState(item, nextShow));
+      updateSectionKeysBtn(sec);
+    }
+
+    document.addEventListener('input', (e) => {
+      const inp = e.target;
+      if (inp && inp.classList && inp.classList.contains('key-filled')) {
+        inp.classList.remove('key-filled');
+        inp.removeAttribute('data-prev-val');
+        inp.removeAttribute('data-prev-state');
+        clearItemKeyMarker(inp);
+      }
+    });
+
+    function toggleAnswerKeys() {
+      document.body.classList.toggle('show-keys');
+      const active = document.body.classList.contains('show-keys');
+      const label = active ? 'On' : 'Off';
+      document.getElementById('keys-state').textContent = label;
+      const zState = document.getElementById('zoom-keys-state');
+      if (zState) zState.textContent = label;
+
+      document.querySelectorAll('#main-spread section, #zoom-body > section').forEach(sec => {
+        sec.querySelectorAll('.qa-item').forEach(item => setItemKeyState(item, active));
+        updateSectionKeysBtn(sec);
+      });
+    }
+
+    /* =================================================================== */
+    /* CLASSROOM TEACH MODALS (SUPERLATIVES GRAMMAR + SECTOR 7 VOCAB)      */
+    /* =================================================================== */
+    let teachTrOn = false;
+    let currentTeachVocabIdx = 0;
+    let currentTeachGrammarIdx = 0;
+
+    const teachVocabDeck = [
+      {
+        word: 'signal',
+        img: 'p6_sector7_signal.jpg',
+        cat: '📡 Subspace Comms',
+        stress: 'SIG-nal  •  /ˈsɪɡ.nəl/',
+        def: 'A sound, light, or radio wave sent to share information or warn someone.',
+        ex: '“Our subspace scanner detected a weak distress signal.”',
+        trMeaning: 'Sinyal / İşaret',
+        trEx: '“Alt-uzay tarayıcımız zayıf bir imdat sinyali algıladı.”'
+      },
+      {
+        word: 'distress',
+        img: 'p6_sector7_signal.jpg',
+        cat: '🚨 Emergency Call',
+        stress: 'dis-TRESS  •  /dɪˈstres/',
+        def: 'Great danger or trouble when a crew urgently needs help.',
+        ex: '“Rebel Distress Signal #09 asked Starfleet for help.”',
+        trMeaning: 'Tehlike / Acil durum (imdat)',
+        trEx: '“09 numaralı Asi İmdat Çağrısı Yıldız Filosu’ndan yardım istedi.”'
+      },
+      {
+        word: 'detected',
+        img: 'vocab_4_starship.jpg',
+        cat: '🔎 Past Simple (-ed Verb)',
+        stress: 'de-TEC-ted  •  /dɪˈtek.tɪd/',
+        def: 'Past tense of "detect": noticed or found something hidden or faint.',
+        ex: '“The scanner detected a blinking light on the icy moon.”',
+        trMeaning: 'Tespit etti / Algıladı',
+        trEx: '“Tarayıcı buzlu ayda yanıp sönen bir ışık tespit etti.”'
+      },
+      {
+        word: 'damaged',
+        img: 'p3_vocab_4_engine.jpg',
+        cat: '💥 Past Simple (-ed Verb)',
+        stress: 'DAM-aged  •  /ˈdæm.ɪdʒd/',
+        def: 'Past tense of "damage": broke or harmed a machine or object.',
+        ex: '“Last night, an asteroid damaged our left ion engine.”',
+        trMeaning: 'Hasar verdi / Bozdu',
+        trEx: '“Dün gece bir asteroit sol iyon motorumuza hasar verdi.”'
+      },
+      {
+        word: 'fixed',
+        img: 'vocab_5_droid.jpg',
+        cat: '🔧 Past Simple (-ed Verb)',
+        stress: 'fixed  •  /fɪkst/',
+        def: 'Past tense of "fix": repaired something so it works again.',
+        ex: '“Our friendly droid fixed the broken radio antenna.”',
+        trMeaning: 'Tamir etti / Onardı',
+        trEx: '“Dost canlısı droidimiz bozuk radyo antenini tamir etti.”'
+      },
+      {
+        word: 'rescue',
+        img: 'cover_3_expedition.jpg',
+        cat: '🛟 Mission Action',
+        stress: 'RES-cue  •  /ˈres.kjuː/',
+        def: 'To save someone from a dangerous place or situation.',
+        ex: '“Captain Vance launched a mission to rescue Pilot Kaya.”',
+        trMeaning: 'Kurtarmak / Kurtarma görevi',
+        trEx: '“Kaptan Vance Pilot Kaya’yı kurtarmak için bir görev başlattı.”'
+      }
+    ];
+
+    function syncTrHintUi() {
+      document.querySelectorAll('.btn-tr-hint').forEach(b => {
+        b.textContent = teachTrOn ? 'TR Hint: On' : 'TR Hint: Off';
+        b.classList.toggle('bg-[#E8AE38]', teachTrOn);
+        b.classList.toggle('text-[#14181B]', teachTrOn);
+        b.classList.toggle('bg-[#14181B]', !teachTrOn);
+        b.classList.toggle('text-[#E8AE38]', !teachTrOn);
+      });
+      document.querySelectorAll('.tr-hint-box').forEach(box => {
+        box.classList.toggle('hidden', !teachTrOn);
+      });
+    }
+
+    function toggleTeachTrHint() {
+      teachTrOn = !teachTrOn;
+      syncTrHintUi();
+    }
+
+    function openTeachVocab(idx) {
+      currentTeachVocabIdx = ((idx || 0) + teachVocabDeck.length) % teachVocabDeck.length;
+      const item = teachVocabDeck[currentTeachVocabIdx];
+      document.getElementById('tv-step-badge').textContent = 'WORD ' + (currentTeachVocabIdx + 1) + ' / ' + teachVocabDeck.length;
+      document.getElementById('tv-img').src = item.img;
+      document.getElementById('tv-img').alt = item.word;
+      document.getElementById('tv-cat').textContent = item.cat;
+      document.getElementById('tv-word').textContent = item.word;
+      document.getElementById('tv-stress').textContent = item.stress;
+      document.getElementById('tv-def').textContent = item.def;
+      document.getElementById('tv-ex').textContent = item.ex;
+      document.getElementById('tv-tr-meaning').textContent = item.trMeaning;
+      document.getElementById('tv-tr-ex').textContent = item.trEx;
+      teachVocabDeck.forEach((_, i) => {
+        const pill = document.getElementById('tv-pill-' + i);
+        if (pill) pill.className = i === currentTeachVocabIdx
+          ? 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#E8AE38] text-[#14181B]'
+          : 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#294863] text-[#FDFCF9] hover:bg-[#365D7D]';
+      });
+      syncTrHintUi();
+      const modal = document.getElementById('teach-vocab-modal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+
+    function stepTeachVocab(delta) { openTeachVocab(currentTeachVocabIdx + delta); }
+    function playCurrentTeachWord() { const item = teachVocabDeck[currentTeachVocabIdx]; if (item) speakWord(item.word); }
+    function closeTeachVocab() {
+      stopAllAudio();
+      const modal = document.getElementById('teach-vocab-modal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+
+    function renderGrammarSlide(idx) {
+      const slides = [
+        `
+          <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-3">
+              <div>
+                <div class="font-oxford-sans text-xs font-bold uppercase tracking-wider text-[#C84B24]">Step 1 &bull; Comparative vs. Superlative</div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-[#1D3347] m-0">2 Worlds ➔ <span class="text-[#294863]">-er</span> &nbsp;|&nbsp; 3+ Worlds ➔ <span class="text-[#C84B24]">the -est</span></h3>
+              </div>
+              <span class="font-oxford-sans px-3 py-1 rounded-lg bg-[#FDF6E2] border border-[#C8922A] text-sm font-bold text-[#1D3347]">Always use THE!</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-[#F3F6F9] border-l-4 border-[#294863] space-y-1.5">
+                <div class="font-oxford-sans text-xs font-bold text-[#294863] uppercase">Comparative (2 items)</div>
+                <div class="text-xl font-bold text-[#1D3347]">Saturn is <strong>bigger than</strong> Earth.</div>
+                <p class="text-xs italic text-[#52606D] m-0">Comparing only 2 planets.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#FDF6E2] border-l-4 border-[#C84B24] space-y-1.5">
+                <div class="font-oxford-sans text-xs font-bold text-[#C84B24] uppercase">Superlative (3 or more / All)</div>
+                <div class="text-xl font-bold text-[#1D3347]">Jupiter is <strong>the biggest</strong> planet in the Solar System!</div>
+                <p class="text-xs italic text-[#52606D] m-0">#1 record holder among 8 planets.</p>
+              </div>
+            </div>
+            <div class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans text-sm text-[#1D3347]">
+              <strong class="text-[#C84B24]">Turkish Hint:</strong> İki şeyi kıyaslarken <em>-er / more</em> kullanırız. Üç veya daha fazla şey içinden <strong>"en ..."</strong> (en büyük, en soğuk, en hızlı) diye rekor söylerken mutlaka başına <strong>the</strong> getiririz.
+            </div>
+          </div>`,
+        `
+          <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-3">
+              <div>
+                <div class="font-oxford-sans text-xs font-bold uppercase tracking-wider text-[#C84B24]">Step 2 &bull; Short Adjectives</div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-[#1D3347] m-0">Use <span class="text-[#C84B24]">the</span> + adj + <span class="text-[#C84B24]">-est</span> (watch CVC!)</h3>
+              </div>
+              <span class="font-oxford-sans px-3 py-1 rounded-lg bg-[#C84B24] text-white text-sm font-bold">the + -est</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-oxford-sans text-center">
+              <div class="p-3 rounded-xl bg-[#F3F6F9] border border-[#CFD8E0]"><div class="text-xs text-[#52606D]">cold</div><div class="text-lg font-bold text-[#3B6248]">the cold<strong>est</strong></div></div>
+              <div class="p-3 rounded-xl bg-[#F3F6F9] border border-[#CFD8E0]"><div class="text-xs text-[#52606D]">close (-e)</div><div class="text-lg font-bold text-[#3B6248]">the clos<strong>est</strong></div></div>
+              <div class="p-3 rounded-xl bg-[#FDF6E2] border border-[#C8922A]"><div class="text-xs text-[#C84B24] font-bold">hot (CVC)</div><div class="text-lg font-bold text-[#C84B24]">the ho<strong>tt</strong>est</div></div>
+              <div class="p-3 rounded-xl bg-[#FDF6E2] border border-[#C8922A]"><div class="text-xs text-[#C84B24] font-bold">big (CVC)</div><div class="text-lg font-bold text-[#C84B24]">the bi<strong>gg</strong>est</div></div>
+            </div>
+            <div class="p-3 rounded-lg bg-[#F3F6F9] border border-[#CFD8E0] font-oxford-sans flex flex-wrap justify-center gap-6 text-base font-bold">
+              <span class="text-[#C84B24]">❌ the bigest / hottest planet (missing "the")</span>
+              <span class="text-[#3B6248]">✅ the biggest / the hottest</span>
+            </div>
+            <div class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans text-sm text-[#1D3347]">
+              <strong class="text-[#C84B24]">Turkish Hint:</strong> Tek heceli sıfatlar <strong>the ...-est</strong> alır. <em>hot, big</em> gibi son 3 harfi sessiz+sesli+sessiz olanlarda son harf çift yazılır: <strong>the hottest, the biggest</strong>.
+            </div>
+          </div>`,
+        `
+          <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-3">
+              <div>
+                <div class="font-oxford-sans text-xs font-bold uppercase tracking-wider text-[#294863]">Step 3 &bull; Long Adjectives (2+ Syllables)</div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-[#1D3347] m-0">Use <span class="text-[#294863]">the most</span> + adjective</h3>
+              </div>
+              <span class="font-oxford-sans px-3 py-1 rounded-lg bg-[#294863] text-[#E8AE38] text-sm font-bold">the most + adj</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-[#F3F6F9] border-l-4 border-[#294863] space-y-1.5">
+                <div class="font-oxford-sans text-xs font-bold text-[#52606D] uppercase">mys-te-ri-ous (4 syllables)</div>
+                <div class="text-2xl font-bold text-[#1D3347]"><span class="text-[#C84B24]">the most</span> mysterious</div>
+                <p class="text-sm italic text-[#52606D] m-0">“Sector 7 is <strong>the most mysterious</strong> sector on the map.”</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#F3F6F9] border-l-4 border-[#294863] space-y-1.5">
+                <div class="font-oxford-sans text-xs font-bold text-[#52606D] uppercase">dan-ger-ous (3 syllables)</div>
+                <div class="text-2xl font-bold text-[#1D3347]"><span class="text-[#C84B24]">the most</span> dangerous</div>
+                <p class="text-sm italic text-[#52606D] m-0">“Mustafar-7 is <strong>the most dangerous</strong> volcanic world.”</p>
+              </div>
+            </div>
+            <div class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans text-sm text-[#1D3347]">
+              <strong class="text-[#C84B24]">Turkish Hint:</strong> Uzun sıfatların sonuna <em>-est</em> getirmeyiz; başlarına <strong>the most</strong> ekleriz: <em>the most mysterious, the most dangerous</em>.
+            </div>
+          </div>`,
+        `
+          <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-3">
+              <div>
+                <div class="font-oxford-sans text-xs font-bold uppercase tracking-wider text-[#3B6248]">Step 4 &bull; Special Irregular Superlatives</div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-[#1D3347] m-0">Memorize these 3 irregular records!</h3>
+              </div>
+              <span class="font-oxford-sans px-3 py-1 rounded-lg bg-[#3B6248] text-white text-sm font-bold">Irregular</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+              <div class="p-4 rounded-xl bg-[#FDF6E2] border-2 border-[#C8922A] space-y-1.5">
+                <div class="font-oxford-sans text-sm font-bold text-[#52606D]">good</div>
+                <div class="text-2xl font-bold text-[#3B6248]">the best</div>
+                <div class="text-xs italic text-[#52606D]">“Captain Vance is <strong>the best</strong> commander.”</div>
+              </div>
+              <div class="p-4 rounded-xl bg-[#F3F6F9] border border-[#CFD8E0] space-y-1.5">
+                <div class="font-oxford-sans text-sm font-bold text-[#52606D]">bad</div>
+                <div class="text-2xl font-bold text-[#C84B24]">the worst</div>
+                <div class="text-xs italic text-[#52606D]">“That storm was <strong>the worst</strong> disaster.”</div>
+              </div>
+              <div class="p-4 rounded-xl bg-[#F3F6F9] border border-[#CFD8E0] space-y-1.5">
+                <div class="font-oxford-sans text-sm font-bold text-[#52606D]">far</div>
+                <div class="text-2xl font-bold text-[#1D3347]">the farthest</div>
+                <div class="text-xs italic text-[#52606D]">“Neptune is <strong>the farthest</strong> planet.”</div>
+              </div>
+            </div>
+            <div class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans text-sm text-[#1D3347]">
+              <strong class="text-[#C84B24]">Turkish Hint:</strong> Düzensiz sıfatlar: <strong>good ➔ the best</strong> (en iyi), <strong>bad ➔ the worst</strong> (en kötü), <strong>far ➔ the farthest</strong> (en uzak).
+            </div>
+          </div>`,
+        `
+          <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-3">
+              <div>
+                <div class="font-oxford-sans text-xs font-bold uppercase tracking-wider text-[#C84B24]">Step 5 &bull; Class Oral Warm-Up</div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-[#1D3347] m-0">Tap each card to reveal the Galactic Record answer!</h3>
+              </div>
+              <span class="font-oxford-sans px-3 py-1 rounded-lg bg-[#E8AE38] text-[#14181B] text-sm font-bold">Tap to Reveal</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button onclick="flipWarmupCard(this)" class="p-4 rounded-xl border-2 border-[#1D3347] bg-[#F3F6F9] text-left cursor-pointer hover:border-[#C8922A] transition space-y-1">
+                <div class="font-oxford-sans text-xs font-bold text-[#294863] uppercase">1. Short (-e)</div>
+                <div class="text-lg font-bold text-[#1D3347]">Mercury is (close) _____ to the Sun.</div>
+                <div class="warmup-ans hidden font-oxford-sans text-base font-bold text-[#3B6248] pt-1">✓ Answer: the closest</div>
+              </button>
+              <button onclick="flipWarmupCard(this)" class="p-4 rounded-xl border-2 border-[#1D3347] bg-[#F3F6F9] text-left cursor-pointer hover:border-[#C8922A] transition space-y-1">
+                <div class="font-oxford-sans text-xs font-bold text-[#C84B24] uppercase">2. CVC Double Letter</div>
+                <div class="text-lg font-bold text-[#1D3347]">Jupiter is (big) _____ planet of all.</div>
+                <div class="warmup-ans hidden font-oxford-sans text-base font-bold text-[#3B6248] pt-1">✓ Answer: the biggest</div>
+              </button>
+              <button onclick="flipWarmupCard(this)" class="p-4 rounded-xl border-2 border-[#1D3347] bg-[#F3F6F9] text-left cursor-pointer hover:border-[#C8922A] transition space-y-1">
+                <div class="font-oxford-sans text-xs font-bold text-[#294863] uppercase">3. Long Adjective</div>
+                <div class="text-lg font-bold text-[#1D3347]">Sector 7 is (mysterious) _____ place.</div>
+                <div class="warmup-ans hidden font-oxford-sans text-base font-bold text-[#3B6248] pt-1">✓ Answer: the most mysterious</div>
+              </button>
+              <button onclick="flipWarmupCard(this)" class="p-4 rounded-xl border-2 border-[#1D3347] bg-[#F3F6F9] text-left cursor-pointer hover:border-[#C8922A] transition space-y-1">
+                <div class="font-oxford-sans text-xs font-bold text-[#3B6248] uppercase">4. Irregular</div>
+                <div class="text-lg font-bold text-[#1D3347]">Captain Vance is (good) _____ leader!</div>
+                <div class="warmup-ans hidden font-oxford-sans text-base font-bold text-[#3B6248] pt-1">✓ Answer: the best</div>
+              </button>
+            </div>
+            <div class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans text-sm text-[#1D3347]">
+              <strong class="text-[#C84B24]">Turkish Hint:</strong> Öğrencilerden önce sözlü tahmin alın, ardından her karta dokunarak doğru cevabı gösterin.
+            </div>
+          </div>`
+      ];
+      document.getElementById('tg-body').innerHTML = slides[idx];
+      syncTrHintUi();
+    }
+
+    function flipWarmupCard(btn) {
+      const ans = btn.querySelector('.warmup-ans');
+      if (!ans) return;
+      const revealed = !ans.classList.contains('hidden');
+      ans.classList.toggle('hidden', revealed);
+      btn.classList.toggle('bg-[#3B6248]/10', !revealed);
+      btn.classList.toggle('border-[#3B6248]', !revealed);
+    }
+
+    function openTeachGrammar(idx) {
+      currentTeachGrammarIdx = ((idx || 0) + 5) % 5;
+      document.getElementById('tg-step-badge').textContent = 'STEP ' + (currentTeachGrammarIdx + 1) + ' / 5';
+      for (let i = 0; i < 5; i++) {
+        const pill = document.getElementById('tg-pill-' + i);
+        if (pill) pill.className = i === currentTeachGrammarIdx
+          ? 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#E8AE38] text-[#14181B]'
+          : 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#294863] text-[#FDFCF9] hover:bg-[#365D7D]';
+      }
+      renderGrammarSlide(currentTeachGrammarIdx);
+      const modal = document.getElementById('teach-grammar-modal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+    function stepTeachGrammar(delta) { openTeachGrammar(currentTeachGrammarIdx + delta); }
+    function closeTeachGrammar() {
+      stopAllAudio();
+      const modal = document.getElementById('teach-grammar-modal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+
+    /* =================================================================== */
+    /* TRUE FULLSCREEN ACTIVITY ZOOM STAGE                                 */
+    /* =================================================================== */
+    const activityOrder = [
+      { id: 'sec-super-match', title: '1. Galactic Records: Tap-to-Match' },
+      { id: 'sec-super-builder', title: '2. Record Book: Complete the Superlatives' },
+      { id: 'sec-sector-read', title: '3. Reading Check: True, False, or Doesn’t Say' },
+      { id: 'sec-past-hunt', title: '4. Past Simple Rescue Timeline' }
+    ];
+
+    function syncZoomStateBack() {
+      if (!activeZoomSecId) return;
+      const origSec = document.getElementById(activeZoomSecId);
+      const modalSec = document.querySelector('#zoom-body > section');
+      if (!origSec || !modalSec) return;
+
+      if (activeZoomSecId === 'sec-super-match') {
+        const origLefts = origSec.querySelectorAll('.match-left');
+        const modalLefts = modalSec.querySelectorAll('.match-left');
+        modalLefts.forEach((ml, i) => {
+          const ol = origLefts[i];
+          if (!ol) return;
+          ol.className = ml.className;
+          ol.setAttribute('data-paired', ml.getAttribute('data-paired') || '');
+          if (ml.hasAttribute('data-prev-paired')) ol.setAttribute('data-prev-paired', ml.getAttribute('data-prev-paired'));
+          else ol.removeAttribute('data-prev-paired');
+          const ob = ol.querySelector('.match-badge');
+          const mb = ml.querySelector('.match-badge');
+          if (ob && mb) ob.textContent = mb.textContent;
+        });
+        const mScore = modalSec.querySelector('.match-score');
+        const oScore = origSec.querySelector('.match-score');
+        if (mScore && oScore) { oScore.textContent = mScore.textContent; oScore.className = mScore.className; }
+      }
+
+      const origInputs = origSec.querySelectorAll('input');
+      const modalInputs = modalSec.querySelectorAll('input');
+      modalInputs.forEach((mi, idx) => {
+        if (!origInputs[idx]) return;
+        origInputs[idx].value = mi.value;
+        origInputs[idx].className = mi.className;
+        ['data-prev-val', 'data-prev-state'].forEach(attr => {
+          if (mi.hasAttribute(attr)) origInputs[idx].setAttribute(attr, mi.getAttribute(attr));
+          else origInputs[idx].removeAttribute(attr);
+        });
+      });
+
+      const mFb = modalSec.querySelector('.builder-feedback, .read-feedback, .past-feedback');
+      const oFb = origSec.querySelector('.builder-feedback, .read-feedback, .past-feedback');
+      if (mFb && oFb) { oFb.innerHTML = mFb.innerHTML; oFb.className = mFb.className; }
+
+      const origTFs = origSec.querySelectorAll('.tf-btn');
+      const modalTFs = modalSec.querySelectorAll('.tf-btn');
+      modalTFs.forEach((mb, idx) => { if (origTFs[idx]) origTFs[idx].className = mb.className; });
+
+      const origQaItems = origSec.querySelectorAll('.qa-item');
+      const modalQaItems = modalSec.querySelectorAll('.qa-item');
+      modalQaItems.forEach((mq, idx) => {
+        if (!origQaItems[idx]) return;
+        if (mq.hasAttribute('data-prev-tf')) origQaItems[idx].setAttribute('data-prev-tf', mq.getAttribute('data-prev-tf'));
+        else origQaItems[idx].removeAttribute('data-prev-tf');
+      });
+
+      const origRevBtns = origSec.querySelectorAll('.btn-reveal-one');
+      const modalRevBtns = modalSec.querySelectorAll('.btn-reveal-one');
+      modalRevBtns.forEach((mb, idx) => {
+        if (origRevBtns[idx]) origRevBtns[idx].classList.toggle('active', mb.classList.contains('active'));
+      });
+      updateSectionKeysBtn(origSec);
+    }
+
+    function openZoom(secId) {
+      const idx = activityOrder.findIndex(a => a.id === secId);
+      if (idx >= 0) openZoomByIndex(idx);
+    }
+
+    function openZoomByIndex(idx) {
+      try { if (activeZoomSecId) syncZoomStateBack(); } catch (_) {}
+      const safeIdx = (idx + activityOrder.length) % activityOrder.length;
+      const item = activityOrder[safeIdx];
+      activeZoomSecId = item.id;
+
+      const origSec = document.getElementById(item.id);
+      const clone = origSec.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.classList.remove('border-t', 'pt-1.5');
+      clone.querySelectorAll('.btn-fs-trigger').forEach(el => el.remove());
+      clone.querySelectorAll('.ox-badge[onclick], h2[onclick]').forEach(el => {
+        el.removeAttribute('onclick');
+        el.classList.remove('cursor-pointer', 'hover:text-[#C84B24]');
+      });
+
+      const origInputs = origSec.querySelectorAll('input');
+      const cloneInputs = clone.querySelectorAll('input');
+      origInputs.forEach((oi, i) => { if (cloneInputs[i]) cloneInputs[i].value = oi.value; });
+
+      document.getElementById('zoom-step-badge').textContent = 'ACTIVITY ' + (safeIdx + 1) + ' / ' + activityOrder.length;
+      document.getElementById('zoom-title').textContent = item.title;
+
+      activityOrder.forEach((_, i) => {
+        const pill = document.getElementById('zpill-' + i);
+        if (pill) pill.className = i === safeIdx
+          ? 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#E8AE38] text-[#14181B]'
+          : 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#294863] text-[#FDFCF9] hover:bg-[#365D7D]';
+      });
+
+      const body = document.getElementById('zoom-body');
+      body.innerHTML = '';
+
+      // Include Sector 7 logs cleanly when zooming Reading Check or Past Hunt
+      if (item.id === 'sec-sector-read' || item.id === 'sec-past-hunt') {
+        const logs = document.getElementById('sector7-logs');
+        if (logs) {
+          const logsClone = logs.cloneNode(true);
+          logsClone.removeAttribute('id');
+          logsClone.removeAttribute('onclick');
+          logsClone.removeAttribute('title');
+          logsClone.classList.remove('cursor-pointer');
+          logsClone.querySelectorAll('figure').forEach(f => f.remove());
+          logsClone.classList.add('zoom-logs-wrap');
+          body.appendChild(logsClone);
+        }
+      }
+
+      body.appendChild(clone);
+      const modal = document.getElementById('zoom-modal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+
+    function stepZoom(delta) {
+      const curr = activityOrder.findIndex(a => a.id === activeZoomSecId);
+      if (curr >= 0) openZoomByIndex(curr + delta);
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#zoom-modal, #teach-vocab-modal, #teach-grammar-modal')) return;
+      const sec = e.target.closest('#main-spread section[id^="sec-"]');
+      if (!sec) return;
+      const clickedTextInput = e.target.closest('input[type="text"], input:not([type])');
+      if (clickedTextInput) {
+        const origInputs = Array.from(sec.querySelectorAll('input'));
+        const targetIdx = origInputs.indexOf(clickedTextInput);
+        clickedTextInput.blur();
+        openZoom(sec.id);
+        if (targetIdx >= 0) {
+          const zoomedInputs = document.querySelectorAll('#zoom-body input');
+          if (zoomedInputs[targetIdx]) zoomedInputs[targetIdx].focus();
+        }
+        return;
+      }
+      if (e.target.closest('button, input, select, textarea, label, a, .match-card, .tf-btn, .btn-reveal-one, [onclick]')) return;
+      const sel = window.getSelection ? window.getSelection().toString().trim() : '';
+      if (sel.length > 0) return;
+      openZoom(sec.id);
+    });
+
+    function closeZoom() {
+      try { syncZoomStateBack(); } catch (_) {}
+      activeZoomSecId = null;
+      const modal = document.getElementById('zoom-modal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+
+    /* =================================================================== */
+    /* SMARTBOARD IR TOUCH / PEN FALLBACK LAYER                            */
+    /* =================================================================== */
+    (function setupSmartboardTouchTap() {
+      let lastNativeClickAt = 0;
+      let lastSynthClickAt = 0;
+      let touchTap = null;
+      let penTap = null;
+
+      function scheduleTapFallback(tap, endX, endY) {
+        const upTime = Date.now();
+        const dist = Math.hypot(endX - tap.x, endY - tap.y);
+        const maxD = typeof tap.maxDist === 'number' ? tap.maxDist : dist;
+        if (dist <= 36 && maxD <= 45 && (upTime - tap.time) < 2500) {
+          setTimeout(() => {
+            if (lastNativeClickAt < upTime - 25 && tap.el && tap.el.isConnected) {
+              lastSynthClickAt = Date.now();
+              tap.el.click();
+            }
+          }, 80);
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.isTrusted) {
+          if (Date.now() - lastSynthClickAt < 450) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return;
+          }
+          lastNativeClickAt = Date.now();
+        }
+      }, true);
+
+      document.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) { touchTap = null; return; }
+        const tapEl = e.target.closest('button, input, label, [onclick], .ox-badge, h2, #galactic-records-strip, .grammar-focus-box, #sector7-logs, .match-card, .tf-btn, .btn-reveal-one, #main-spread section[id^="sec-"]');
+        if (!tapEl) return;
+        const t = e.touches[0];
+        touchTap = { x: t.clientX, y: t.clientY, maxDist: 0, el: tapEl, time: Date.now() };
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (!touchTap || !e.touches || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const d = Math.hypot(t.clientX - touchTap.x, t.clientY - touchTap.y);
+        if (d > touchTap.maxDist) touchTap.maxDist = d;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (!touchTap) return;
+        const tap = touchTap;
+        touchTap = null;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        scheduleTapFallback(tap, t.clientX, t.clientY);
+      }, { passive: true });
+
+      document.addEventListener('touchcancel', () => { touchTap = null; }, { passive: true });
+
+      document.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'pen') return;
+        const tapEl = e.target.closest('button, input, label, [onclick], .ox-badge, h2, #galactic-records-strip, .grammar-focus-box, #sector7-logs, .match-card, .tf-btn, .btn-reveal-one, #main-spread section[id^="sec-"]');
+        if (!tapEl) return;
+        penTap = { x: e.clientX, y: e.clientY, maxDist: 0, el: tapEl, time: Date.now() };
+      }, { passive: true });
+
+      document.addEventListener('pointerup', (e) => {
+        if (e.pointerType !== 'pen' || !penTap) return;
+        const tap = penTap;
+        penTap = null;
+        scheduleTapFallback(tap, e.clientX, e.clientY);
+      }, { passive: true });
+
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target.closest('input, textarea')) return;
+        if (e.target.closest('button, .ox-badge, h2, #galactic-records-strip, .grammar-focus-box, #sector7-logs, .match-card, #main-spread section[id^="sec-"]')) {
+          e.preventDefault();
+        }
+      });
+    })();
+
+    /* =================================================================== */
+    /* TWO-PAGE SPREAD vs. SINGLE-PAGE BOOK-LEAF VIEW + PARENT MESSAGING   */
+    /* =================================================================== */
+    let currentPageView = 'double';
+
+    function setPageViewMode(mode) {
+      currentPageView = mode;
+      const body = document.body;
+      const btnDouble = document.getElementById('btn-view-double');
+      const btnSingle = document.getElementById('btn-view-single');
+      const switcher = document.getElementById('single-page-switcher');
+      const btnLeft = document.getElementById('btn-subpage-left');
+      const btnRight = document.getElementById('btn-subpage-right');
+      const folioNum = document.getElementById('folio-page-num');
+      const folioNumRight = document.getElementById('folio-page-num-right');
+      const folioLabel = document.getElementById('folio-page-label');
+
+      body.classList.remove('view-single-mode', 'view-single-left', 'view-single-right');
+
+      if (mode === 'double') {
+        if (btnDouble) btnDouble.className = 'px-2 py-1 font-bold cursor-pointer bg-[#1D3347] text-[#E8AE38] transition';
+        if (btnSingle) btnSingle.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#DCE4EC] transition';
+        if (switcher) switcher.classList.add('hidden');
+        if (folioNum) folioNum.textContent = '05';
+        if (folioNumRight) {
+          folioNumRight.textContent = '06';
+          folioNumRight.classList.remove('hidden');
+        }
+        if (folioLabel) folioLabel.textContent = 'Unit 1: Beyond the Outer Rim • Pages 5–6';
+        return;
+      }
+
+      body.classList.add('view-single-mode', mode === 'left' ? 'view-single-left' : 'view-single-right');
+      if (btnDouble) btnDouble.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#DCE4EC] transition';
+      if (btnSingle) btnSingle.className = 'px-2 py-1 font-bold cursor-pointer bg-[#1D3347] text-[#E8AE38] transition';
+      if (switcher) switcher.classList.remove('hidden');
+      if (folioNumRight) folioNumRight.classList.add('hidden');
+
+      if (mode === 'left') {
+        if (btnLeft) btnLeft.className = 'px-2 py-1 font-bold cursor-pointer bg-[#C8922A] text-[#14181B] transition';
+        if (btnRight) btnRight.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#F5E7C4] transition';
+        if (folioNum) folioNum.textContent = '05';
+        if (folioLabel) folioLabel.textContent = 'Unit 1: Beyond the Outer Rim • Page 5: Galactic Records';
+        const leftSpread = document.querySelector('.left-spread');
+        if (leftSpread) leftSpread.scrollTop = 0;
+      } else {
+        if (btnLeft) btnLeft.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#F5E7C4] transition';
+        if (btnRight) btnRight.className = 'px-2 py-1 font-bold cursor-pointer bg-[#C8922A] text-[#14181B] transition';
+        if (folioNum) folioNum.textContent = '06';
+        if (folioLabel) folioLabel.textContent = 'Unit 1: Beyond the Outer Rim • Page 6: Lost in Sector 7';
+        const rightSpread = document.querySelector('.right-spread');
+        if (rightSpread) rightSpread.scrollTop = 0;
+      }
+    }
+
+    window.addEventListener('message', (e) => {
+      if (!e.data) return;
+      if (e.data.type === 'setPageView') setPageViewMode(e.data.mode);
+      else if (e.data.type === 'stopAllAudio') stopAllAudio();
+    });
+
+    function stepSinglePage(delta) {
+      if (currentPageView === 'left' && delta > 0) setPageViewMode('right');
+      else if (currentPageView === 'right' && delta < 0) setPageViewMode('left');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const zoomOpen = !document.getElementById('zoom-modal').classList.contains('hidden');
+      const tvOpen = !document.getElementById('teach-vocab-modal').classList.contains('hidden');
+      const tgOpen = !document.getElementById('teach-grammar-modal').classList.contains('hidden');
+      if (e.key === 'Escape') {
+        if (tvOpen) closeTeachVocab();
+        else if (tgOpen) closeTeachGrammar();
+        else if (zoomOpen) closeZoom();
+      } else if (tvOpen) {
+        if (e.key === 'ArrowRight') stepTeachVocab(1);
+        else if (e.key === 'ArrowLeft') stepTeachVocab(-1);
+      } else if (tgOpen) {
+        if (e.key === 'ArrowRight') stepTeachGrammar(1);
+        else if (e.key === 'ArrowLeft') stepTeachGrammar(-1);
+      } else if (zoomOpen && document.activeElement.tagName !== 'INPUT') {
+        if (e.key === 'ArrowRight') stepZoom(1);
+        else if (e.key === 'ArrowLeft') stepZoom(-1);
+      } else if (!zoomOpen && !tvOpen && !tgOpen && currentPageView !== 'double' && document.activeElement.tagName !== 'INPUT') {
+        if (e.key === 'ArrowRight') stepSinglePage(1);
+        else if (e.key === 'ArrowLeft') stepSinglePage(-1);
+      }
+    });
+  </script>
+</body>
+</html>

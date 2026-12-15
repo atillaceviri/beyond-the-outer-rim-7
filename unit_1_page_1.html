@@ -1,0 +1,3035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1 • Page 1: Mission Briefing: First Contact — Beyond the Outer Rim 7</title>
+  <script src="tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --paper-white: #FDFCF9;
+      --paper-inset: #F7F3EA;
+      --steel-tint: #F3F6F9;
+      --rule-hairline: #CFD8E0;
+      --steel-dark: #1D3347;
+      --steel-mid: #294863;
+      --gold-accent: #C8922A;
+      --rebel-terracotta: #C84B24;
+      --olive-accent: #3B6248;
+      --ink-primary: #1E2328;
+      --ink-muted: #52606D;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--paper-white);
+      color: var(--ink-primary);
+      font-family: Cambria, 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      font-size: 13px;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      html, body {
+        overflow: hidden;
+      }
+    }
+
+    .font-oxford-sans {
+      font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+    }
+
+    .paper-grain {
+      background-image: radial-gradient(rgba(29, 51, 71, 0.035) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+
+    /* Full-bleed 16:9 Z-Kitap Spread Shell */
+    .zbook-shell {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 22px;
+      background-color: var(--paper-white);
+    }
+
+    @media (min-width: 1024px) {
+      .zbook-shell {
+        height: 100vh;
+      }
+    }
+
+    .ox-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background-color: #E8EDF1;
+      border: 1px solid #CFD8E0;
+      color: #1D3347;
+      flex-shrink: 0;
+    }
+
+    .smart-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px dotted #4A5A6A;
+      font-family: Cambria, Georgia, serif;
+      font-size: 12.5px;
+      color: #1D3347;
+      font-weight: 700;
+      padding: 0 4px;
+      outline: none;
+    }
+    .smart-input:focus {
+      border-bottom: 1.5px solid #C84B24;
+      background-color: rgba(200, 146, 42, 0.08);
+    }
+
+    .ruled-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #9AA8B6;
+      font-family: Cambria, Georgia, serif;
+      font-size: 12.5px;
+      color: #1D3347;
+      font-weight: 700;
+      height: 20px;
+      outline: none;
+    }
+    .ruled-input:focus {
+      border-bottom: 1.5px solid #C84B24;
+    }
+
+    .tf-btn {
+      padding: 1px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tf-btn:hover {
+      background-color: #E8EDF1;
+    }
+    .tf-btn.selected {
+      background-color: #1D3347;
+      color: #FDFCF9;
+      font-weight: 700;
+    }
+
+    .ans-key {
+      display: none !important;
+    }
+
+    /* In-Place Answer Reveal Styles */
+    .smart-input.key-filled,
+    .ruled-input.key-filled {
+      color: #275337 !important;
+      font-weight: 700 !important;
+      background-color: #E7F3EA !important;
+      border-bottom-color: #3B6248 !important;
+      border-radius: 3px;
+      padding-left: 4px;
+      padding-right: 4px;
+    }
+    .vocab-dropzone.key-filled {
+      background-color: #E7F3EA !important;
+      border: 1.5px solid #3B6248 !important;
+      color: #275337 !important;
+      font-weight: 700;
+    }
+    .tf-btn.key-answer {
+      background-color: #3B6248 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 0 2px #A7D4B6;
+    }
+    .goal-key-highlight {
+      background-color: #E7F3EA;
+      border: 1px solid #3B6248;
+      border-radius: 5px;
+      padding: 1px 7px;
+      color: #275337;
+      font-weight: 700;
+    }
+
+    .btn-reveal-one {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      height: 18px;
+      border-radius: 4px;
+      background-color: #E8EDF1;
+      border: 1px solid #CFD8E0;
+      color: #1D3347;
+      font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: all 0.15s ease;
+    }
+    .btn-reveal-one:hover {
+      border-color: #C8922A;
+      background-color: #FDF6E2;
+    }
+    .btn-reveal-one.active {
+      background-color: #3B6248;
+      border-color: #3B6248;
+      color: #FFFFFF;
+    }
+    #zoom-body .btn-reveal-one {
+      height: 24px;
+      padding: 0 7px;
+      font-size: 12px;
+    }
+
+    /* Drag-and-Drop Vocab Styles */
+    .vocab-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      background-color: #FFFFFF;
+      border: 1px solid rgba(29, 51, 71, 0.55);
+      border-radius: 5px;
+      font-weight: 700;
+      color: #1D3347;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, opacity 0.15s ease;
+    }
+    .vocab-chip:hover {
+      border-color: #C8922A;
+      box-shadow: 0 2px 6px rgba(29, 51, 71, 0.15);
+    }
+    .vocab-chip.selected-chip {
+      background-color: #FDF6E2;
+      border-color: #C84B24;
+      box-shadow: 0 0 0 2px #E8AE38;
+    }
+    .vocab-chip.used {
+      opacity: 0.35;
+      border-style: dashed;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .vocab-dropzone {
+      min-height: 24px;
+      border: 1px dashed #52606D;
+      border-radius: 4px;
+      background-color: rgba(243, 246, 249, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #52606D;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+      padding: 0 3px;
+    }
+    .vocab-card.drag-over .vocab-dropzone,
+    .vocab-dropzone.drag-over {
+      border: 1.5px solid #C8922A;
+      background-color: #FDF6E2;
+      color: #1D3347;
+      transform: scale(1.03);
+    }
+    .vocab-dropzone.filled {
+      border-style: solid;
+      border-color: #1D3347;
+      background-color: #FFFFFF;
+      color: #1D3347;
+    }
+    .vocab-dropzone.correct {
+      background-color: #3B6248;
+      border-color: #3B6248;
+      color: #FFFFFF;
+    }
+    .vocab-dropzone.wrong {
+      background-color: #C84B24;
+      border-color: #C84B24;
+      color: #FFFFFF;
+    }
+
+    .drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      padding: 4px 10px;
+      background-color: #1D3347;
+      color: #E8AE38;
+      border: 2px solid #E8AE38;
+      border-radius: 6px;
+      font-family: Cambria, Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    /* =================================================================== */
+    /* FULLSCREEN SMARTBOARD ACTIVITY STAGE (#zoom-body)                   */
+    /* =================================================================== */
+    #zoom-modal.hidden {
+      display: none !important;
+    }
+    #zoom-modal:not(.hidden) {
+      display: flex !important;
+      position: fixed !important;
+      inset: 0 !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 9999 !important;
+    }
+    button, [onclick], .ox-badge, h2, .tf-btn, .vocab-dropzone, .btn-reveal-one {
+      touch-action: none;
+      -webkit-tap-highlight-color: rgba(200, 146, 42, 0.22);
+    }
+    #main-spread section[id^="sec-"] {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(200, 146, 42, 0.22);
+    }
+    #main-spread .sec-header-row,
+    #main-spread .ox-badge,
+    #main-spread h2,
+    #main-spread .btn-fs-trigger,
+    #main-spread .vocab-card {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    #main-spread section[id^="sec-"] {
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    #main-spread section[id^="sec-"]:hover {
+      background-color: rgba(232, 174, 56, 0.045);
+      box-shadow: inset 0 0 0 1px rgba(200, 146, 42, 0.35);
+    }
+    #zoom-body .sec-header-row {
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #CFD8E0;
+    }
+    #zoom-body .sec-header-row .ox-badge,
+    #zoom-body .sec-header-row h2 {
+      display: none !important;
+    }
+    #zoom-body .sec-instruction {
+      font-size: 16px !important;
+      color: #1D3347 !important;
+      font-weight: 600;
+    }
+    #zoom-body .sec-header-actions button {
+      font-size: 13px !important;
+      padding: 6px 14px !important;
+    }
+
+    /* 1. Vocabulary Fullscreen */
+    #zoom-body .vocab-activity {
+      width: 100%;
+      max-width: 1420px;
+      margin: 0 auto;
+    }
+    #zoom-body .vocab-bank {
+      padding: 12px 20px !important;
+      gap: 14px !important;
+      margin-bottom: 16px !important;
+    }
+    #zoom-body .vocab-chip {
+      font-size: 17px !important;
+      padding: 6px 16px !important;
+      border-width: 1.5px !important;
+    }
+    #zoom-body .vocab-grid {
+      gap: 18px !important;
+    }
+    #zoom-body .vocab-dropzone {
+      min-height: 40px !important;
+      font-size: 15px !important;
+      border-width: 1.5px !important;
+    }
+    #zoom-body .vocab-score {
+      font-size: 14px !important;
+    }
+
+    /* 2. Listening Fullscreen */
+    #zoom-body .sec-listening-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    #zoom-body .listening-card {
+      padding: 26px 32px !important;
+      font-size: 20px !important;
+      line-height: 1.75 !important;
+    }
+    #zoom-body .listening-grid {
+      grid-template-columns: 1fr !important;
+      gap: 14px !important;
+    }
+    #zoom-body .listening-grid .qa-item {
+      padding-bottom: 10px;
+      border-bottom: 1px solid #DCE4EC;
+    }
+    #zoom-body .listening-grid .qa-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    #zoom-body .listening-card .smart-input {
+      font-size: 20px !important;
+      min-width: 150px !important;
+      width: 190px !important;
+    }
+    #zoom-body .listening-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* 3. Reading Fullscreen (2-Column Widescreen Layout) */
+    #zoom-body .sec-reading-wrap {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    #zoom-body .reading-fs-grid {
+      display: grid !important;
+      grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+      gap: 28px !important;
+      align-items: start !important;
+    }
+    #zoom-body .reading-fs-left {
+      grid-column: span 6 / span 6;
+    }
+    #zoom-body .reading-fs-right {
+      grid-column: span 6 / span 6;
+      font-size: 18.5px !important;
+      line-height: 1.65 !important;
+    }
+    #zoom-body .reading-hero-box {
+      height: 310px !important;
+    }
+    #zoom-body .reading-journal {
+      font-size: 18.5px !important;
+      line-height: 1.6 !important;
+      padding: 14px 18px !important;
+    }
+    #zoom-body .reading-fs-right .tf-btn {
+      font-size: 18px !important;
+      padding: 3px 11px !important;
+    }
+    #zoom-body .reading-fs-right .ruled-input {
+      font-size: 18px !important;
+      height: 34px !important;
+    }
+
+    /* 4. Speaking Fullscreen */
+    #zoom-body .sec-speaking-wrap {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    #zoom-body .speaking-roles {
+      font-size: 19px !important;
+    }
+    #zoom-body .speaking-roles > div {
+      padding: 14px 16px !important;
+    }
+    #zoom-body .speaking-roles .role-sub {
+      font-size: 14px !important;
+      margin-top: 4px;
+    }
+    #zoom-body .speaking-dialogue {
+      font-size: 20px !important;
+      padding: 18px 22px !important;
+      line-height: 1.75 !important;
+      margin-top: 14px !important;
+    }
+
+    /* 5. Writing Fullscreen */
+    #zoom-body .sec-writing-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    #zoom-body .writing-card {
+      padding: 24px 28px !important;
+      font-size: 19px !important;
+      line-height: 1.7 !important;
+    }
+    #zoom-body .writing-card .ruled-input,
+    #zoom-body .writing-card .smart-input {
+      font-size: 19px !important;
+      height: 34px !important;
+    }
+    #zoom-body .writing-card .smart-input {
+      width: 160px !important;
+    }
+    #zoom-body .writing-sentences-grid {
+      grid-template-columns: 1fr !important;
+      gap: 10px !important;
+    }
+    #zoom-body .emblem-box {
+      width: 112px !important;
+      height: 92px !important;
+      font-size: 12px !important;
+    }
+    #zoom-body .writing-feedback,
+    #zoom-body .listening-feedback {
+      font-size: 14px !important;
+      max-height: none !important;
+      padding: 12px 16px !important;
+    }
+
+    /* Smart Checker Input States */
+    .input-ok {
+      border-bottom: 2px solid #3B6248 !important;
+      background-color: rgba(59, 98, 72, 0.08) !important;
+      color: #2A4B35 !important;
+    }
+    .input-warn {
+      border-bottom: 2px solid #C8922A !important;
+      background-color: rgba(232, 174, 56, 0.14) !important;
+      color: #7D560B !important;
+    }
+    .input-err {
+      border-bottom: 2px solid #C84B24 !important;
+      background-color: rgba(200, 75, 36, 0.10) !important;
+      color: #9A3314 !important;
+    }
+
+    /* =================================================================== */
+    /* OPEN PRINTED OXFORD BOOK SPREAD (TWO PAGES SIDE-BY-SIDE SPINE)       */
+    /* =================================================================== */
+    @media (min-width: 1024px) {
+      body:not(.view-single-mode) .spread-grid {
+        position: relative;
+        gap: 0 !important;
+      }
+      body:not(.view-single-mode) .spread-grid::after {
+        content: "";
+        position: absolute;
+        top: 6px;
+        bottom: 6px;
+        left: 50%;
+        width: 34px;
+        transform: translateX(-50%);
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(29, 51, 71, 0.055) 38%,
+          rgba(20, 24, 27, 0.14) 50%,
+          rgba(29, 51, 71, 0.055) 62%,
+          transparent 100%
+        );
+        pointer-events: none;
+        z-index: 5;
+      }
+      body:not(.view-single-mode) .left-spread {
+        padding-right: 26px !important;
+        border-right: 1px solid rgba(29, 51, 71, 0.18) !important;
+      }
+      body:not(.view-single-mode) .right-spread {
+        padding-left: 26px !important;
+      }
+    }
+
+    /* =================================================================== */
+    /* NATIVE LOSSLESS SINGLE-PAGE BOOK-LEAF VIEW MODE                     */
+    /* =================================================================== */
+    @keyframes singlePageIn {
+      from { opacity: 0.35; transform: translateX(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    body.view-single-mode .zbook-shell {
+      background-color: #162432;
+      padding: 0 !important;
+    }
+    body.view-single-mode .zbook-shell > header {
+      background-color: var(--paper-white);
+      padding: 8px 22px 6px;
+      border-bottom: 1.5px solid #1D3347;
+    }
+    body.view-single-mode .zbook-shell > footer {
+      background-color: var(--paper-white);
+      padding: 6px 22px 8px;
+      border-top: 1.5px solid #1D3347;
+    }
+    body.view-single-mode .spread-grid {
+      display: flex !important;
+      justify-content: center;
+      align-items: stretch;
+      position: relative;
+      padding: 12px 56px;
+      overflow: hidden;
+    }
+    body.view-single-left .right-spread,
+    body.view-single-right .left-spread {
+      display: none !important;
+    }
+    body.view-single-mode .left-spread,
+    body.view-single-mode .right-spread {
+      width: 100%;
+      max-width: 860px;
+      height: 100%;
+      background-color: var(--paper-white);
+      border: 1px solid #C8D1DA;
+      border-left: 3px solid #D6CBB4;
+      border-radius: 2px 7px 7px 2px;
+      box-shadow: -8px 0 0 #0F1821, -11px 0 0 #D6CBB4, 0 14px 36px rgba(0, 0, 0, 0.42);
+      padding: 14px 26px !important;
+      border-right: 1px solid #C8D1DA !important;
+      overflow-y: auto;
+      justify-content: flex-start !important;
+      gap: 14px !important;
+      animation: singlePageIn 0.2s ease;
+    }
+
+    /* Native high-resolution typography & element sizing inside Single Page */
+    body.view-single-mode h1,
+    body.view-single-mode .page-title {
+      font-size: 22px !important;
+      line-height: 1.2 !important;
+    }
+    body.view-single-mode section h2 {
+      font-size: 16px !important;
+    }
+    body.view-single-mode .sec-instruction {
+      font-size: 13.5px !important;
+    }
+    body.view-single-mode .ox-badge {
+      width: 42px;
+      height: 42px;
+    }
+    body.view-single-mode .ox-badge svg {
+      width: 19px;
+      height: 19px;
+    }
+    body.view-single-mode .vocab-chip {
+      font-size: 14.5px !important;
+      padding: 5px 12px !important;
+    }
+    body.view-single-mode .vocab-dropzone {
+      min-height: 32px;
+      font-size: 13px;
+    }
+    body.view-single-mode .listening-card {
+      font-size: 15.5px !important;
+      padding: 16px 20px !important;
+      line-height: 1.65 !important;
+    }
+    body.view-single-mode .listening-card .smart-input {
+      font-size: 15.5px !important;
+      width: 112px !important;
+    }
+    body.view-single-mode .reading-hero-box {
+      height: 155px !important;
+    }
+    body.view-single-mode .reading-journal {
+      font-size: 14.5px !important;
+      line-height: 1.48 !important;
+      padding: 10px 14px !important;
+    }
+    body.view-single-mode .reading-fs-right {
+      font-size: 14.5px !important;
+      line-height: 1.48 !important;
+    }
+    body.view-single-mode .reading-fs-right .tf-btn {
+      font-size: 14px;
+      padding: 2px 8px;
+    }
+    body.view-single-mode .writing-card {
+      font-size: 14.5px !important;
+      padding: 11px 15px !important;
+      line-height: 1.48 !important;
+    }
+    body.view-single-mode .writing-sentences-grid {
+      grid-template-columns: 1fr !important;
+      gap: 7px !important;
+    }
+    body.view-single-mode .smart-input,
+    body.view-single-mode .ruled-input {
+      font-size: 14.5px;
+      height: 25px;
+    }
+    body.view-single-mode .btn-reveal-one {
+      height: 22px;
+      padding: 0 6px;
+      font-size: 11px;
+    }
+
+    .single-side-btn {
+      display: none;
+    }
+    body.view-single-mode .single-side-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background-color: #1D3347;
+      color: #E8AE38;
+      border: 1.5px solid #C8922A;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      transition: all 0.15s ease;
+      z-index: 20;
+    }
+    body.view-single-mode .single-side-btn:hover {
+      background-color: #294863;
+    }
+    body.view-single-mode #btn-single-prev {
+      left: 10px;
+    }
+    body.view-single-mode #btn-single-next {
+      right: 10px;
+    }
+    body.view-single-left #btn-single-prev {
+      opacity: 0.32;
+      pointer-events: none;
+    }
+    body.view-single-right #btn-single-next {
+      opacity: 0.32;
+      pointer-events: none;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .single-side-btn {
+        display: none !important;
+      }
+      body.view-single-left .right-spread,
+      body.view-single-right .left-spread {
+        display: block !important;
+      }
+      body.view-single-mode .left-spread,
+      body.view-single-mode .right-spread {
+        max-width: none !important;
+        height: auto !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+      html, body {
+        height: auto !important;
+        overflow: visible !important;
+        background: #FFFFFF !important;
+      }
+      .zbook-shell {
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        background-color: #FFFFFF !important;
+        display: block !important;
+      }
+      .spread-grid {
+        display: block !important;
+      }
+      .spread-grid::after {
+        display: none !important;
+      }
+      #folio-page-num-right {
+        display: none !important;
+      }
+      .left-spread, .right-spread {
+        border: none !important;
+        padding: 0 !important;
+        margin-bottom: 10px !important;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+    }
+  </style>
+</head>
+<body class="paper-grain antialiased">
+
+  <div class="zbook-shell">
+
+    <!-- ================================================================= -->
+    <!-- 1. INTEGRATED OXFORD RUNNING HEADER + Z-KİTAP CONTROLS            -->
+    <!-- ================================================================= -->
+    <header class="shrink-0 pb-1.5 border-b border-[#1D3347] relative flex flex-wrap items-center justify-between gap-2">
+      <div class="font-oxford-sans flex flex-wrap items-center gap-2 text-[12px] xl:text-[13px]">
+        <span class="font-bold text-[#1D3347]">Unit 1: Beyond the Outer Rim</span>
+        <span class="text-[#CFD8E0]">|</span>
+        <span class="font-semibold text-[#C84B24]">Pages 1–2: Mission Briefing: First Contact</span>
+        <span class="text-[#CFD8E0] hidden sm:inline">&bull;</span>
+        <span class="text-[#52606D] font-medium hidden sm:inline">Atilla Teacher &bull; Grade 7 (CEFR A2)</span>
+      </div>
+
+      <!-- Compact Z-Kitap Teacher Pills (Hidden in Print) -->
+      <div class="no-print font-oxford-sans flex flex-wrap items-center gap-1.5 text-[11px]">
+        <div class="inline-flex items-center rounded border border-[#1D3347] overflow-hidden bg-[#E8EDF1]">
+          <button id="btn-view-double" onclick="setPageViewMode('double')" class="px-2 py-1 font-bold cursor-pointer bg-[#1D3347] text-[#E8AE38] transition" title="Show two pages side by side">📖 Two Pages</button>
+          <button id="btn-view-single" onclick="setPageViewMode('left')" class="px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#DCE4EC] transition" title="Show single page in full clarity">📄 Single Page</button>
+        </div>
+        <div id="single-page-switcher" class="hidden inline-flex items-center rounded border border-[#C8922A] overflow-hidden bg-[#FDF6E2]">
+          <button id="btn-subpage-left" onclick="setPageViewMode('left')" class="px-2 py-1 font-bold cursor-pointer bg-[#C8922A] text-[#14181B] transition">◀ Page 1 (1A)</button>
+          <button id="btn-subpage-right" onclick="setPageViewMode('right')" class="px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#F5E7C4] transition">Page 2 (1B) ▶</button>
+        </div>
+        <button onclick="openTeachVocab(0)" class="px-2.5 py-1 rounded bg-[#C84B24] text-white font-bold hover:opacity-90 cursor-pointer transition" title="Present key words step by step">
+          🎓 Teach Words
+        </button>
+        <button onclick="toggleAudio11()" id="btn-audio-main" class="px-2.5 py-1 rounded bg-[#3B6248] text-white font-bold hover:opacity-90 cursor-pointer transition">
+          🔊 Listen 1.1
+        </button>
+        <button onclick="openTranscript()" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] font-semibold hover:opacity-90 cursor-pointer transition">
+          📜 Transcript
+        </button>
+        <button onclick="toggleAnswerKeys()" class="px-2.5 py-1 rounded bg-[#1D3347] text-[#E8AE38] font-bold border border-[#C8922A] hover:opacity-90 cursor-pointer transition">
+          👁 Answer Key: <span id="keys-state">Off</span>
+        </button>
+        <button onclick="window.print()" class="px-2.5 py-1 rounded bg-[#C8922A] text-[#14181B] font-bold hover:opacity-90 cursor-pointer transition">
+          🖨️ Print A4
+        </button>
+      </div>
+
+      <span class="absolute bottom-[-1.5px] left-0 w-20 h-[2.5px] bg-[#C8922A]"></span>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- 2. FULL-HEIGHT 16:9 TWO-COLUMN OPEN-BOOK SPREAD                   -->
+    <!-- ================================================================= -->
+    <main id="main-spread" class="spread-grid flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 py-2">
+      <button id="btn-single-prev" onclick="stepSinglePage(-1)" class="single-side-btn no-print" title="Page 1 (1A)">‹</button>
+      <button id="btn-single-next" onclick="stepSinglePage(1)" class="single-side-btn no-print" title="Page 2 (1B)">›</button>
+
+      <!-- =============================================================== -->
+      <!-- LEFT PAGE SPREAD (6 COLS — PAGE 1): TITLE + 1. VOCAB + 2. LISTENING -->
+      <!-- =============================================================== -->
+      <div class="left-spread lg:col-span-6 flex flex-col justify-between min-h-0 lg:pr-5 lg:border-r lg:border-[#CFD8E0] gap-4">
+
+        <!-- Title & The Big Question Row -->
+        <div class="grid grid-cols-12 gap-3 items-center shrink-0">
+          <div class="col-span-6">
+            <div class="font-oxford-sans text-[9.5px] font-bold tracking-[0.08em] uppercase text-[#C84B24]">
+              Lesson 1A &bull; Vocabulary &amp; Listening
+            </div>
+            <h1 class="text-lg xl:text-xl font-bold tracking-tight text-[#1D3347] m-0 leading-tight">
+              Mission Briefing: First Contact
+            </h1>
+          </div>
+          <div class="col-span-6 pl-2.5 border-l-2 border-[#C8922A]">
+            <div class="font-oxford-sans text-[9.5px] font-bold tracking-[0.08em] uppercase text-[#294863]">
+              The Big Question
+            </div>
+            <p class="italic text-[12px] xl:text-[13px] text-[#1E2328] leading-snug m-0">
+              “Are we only passengers on Earth, or are we meant to explore the stars?”
+            </p>
+          </div>
+        </div>
+
+        <!-- SECTION 1 — VOCABULARY: GALACTIC RADAR (DRAG & DROP) -->
+        <section id="sec-vocab" class="vocab-activity pt-2.5 border-t border-[#CFD8E0] space-y-2.5 shrink-0">
+          <div class="sec-header-row flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div onclick="openZoom('sec-vocab')" class="ox-badge cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#1D3347]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+                <span class="font-oxford-sans text-[8px] font-bold text-[#294863] leading-none mt-0.5">Vocab</span>
+              </div>
+              <div>
+                <h2 onclick="openZoom('sec-vocab')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
+                  1. Vocabulary: Galactic Radar
+                </h2>
+                <div class="sec-instruction text-[11.5px] xl:text-[12.5px] text-[#52606D] italic">Drag and drop words a–f under photos 1–6 (tap a photo in fullscreen to hear).</div>
+              </div>
+            </div>
+            <div class="sec-header-actions no-print flex items-center gap-1 shrink-0">
+              <span class="vocab-score font-oxford-sans text-[10px] font-bold text-[#3B6248] hidden mr-0.5"></span>
+              <button onclick="openTeachVocab(0)" class="font-oxford-sans px-2 py-0.5 rounded bg-[#C84B24] text-white text-[10px] font-bold hover:opacity-90 cursor-pointer" title="Teach Words slides">
+                🎓 Teach
+              </button>
+              <button onclick="checkVocab(this)" class="font-oxford-sans px-2 py-0.5 rounded bg-[#3B6248] text-white text-[10px] font-bold hover:opacity-90 cursor-pointer">
+                ✓ Check
+              </button>
+              <button onclick="resetVocab(this)" class="font-oxford-sans px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold hover:border-[#C8922A] cursor-pointer">
+                ↺ Reset
+              </button>
+              <button onclick="toggleSectionKeys(this)" class="btn-sec-keys font-oxford-sans px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold hover:border-[#C8922A] cursor-pointer">
+                👁 Answers
+              </button>
+              <button onclick="openZoom('sec-vocab')" class="btn-fs-trigger font-oxford-sans px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold hover:border-[#C8922A] cursor-pointer">
+                ⛶ Fullscreen
+              </button>
+            </div>
+          </div>
+
+          <!-- Draggable Word Bank -->
+          <div class="vocab-bank bg-[#F3F6F9] border-y border-[#CFD8E0] px-3 py-1.5 flex flex-wrap items-center justify-between gap-1.5 text-[12px] xl:text-[13px]">
+            <span class="vocab-chip" data-letter="a" data-word="droid">a) droid</span>
+            <span class="vocab-chip" data-letter="b" data-word="galaxy">b) galaxy</span>
+            <span class="vocab-chip" data-letter="c" data-word="starship">c) starship</span>
+            <span class="vocab-chip" data-letter="d" data-word="orbit">d) orbit</span>
+            <span class="vocab-chip" data-letter="e" data-word="planet">e) planet</span>
+            <span class="vocab-chip" data-letter="f" data-word="gravity">f) gravity</span>
+          </div>
+
+          <!-- 6 Square Photo Thumbnails + Dropzones -->
+          <div class="vocab-grid grid grid-cols-6 gap-2.5 text-center">
+            <div class="vocab-card qa-item space-y-1" data-answer="b" data-answer-label="b) galaxy">
+              <div onclick="handleVocabPhotoClick(this, 'galaxy')" class="relative aspect-square overflow-hidden border border-[#CFD8E0] bg-[#14181B] cursor-pointer hover:ring-2 hover:ring-[#C8922A]" title="Click to listen">
+                <img src="vocab_1_galaxy.jpg" alt="Spiral galaxy" class="w-full h-full object-cover block pointer-events-none" />
+                <span class="absolute top-0.5 left-0.5 w-4 h-4 bg-[#1D3347]/90 text-[#FDFCF9] font-oxford-sans text-[10px] font-bold flex items-center justify-center">1</span>
+                <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print absolute top-0.5 right-0.5" title="Show / hide answer">👁</button>
+              </div>
+              <div class="no-print vocab-dropzone" data-placed="" title="Drop word here (tap to remove)">Drop here</div>
+              <div class="hidden print:block text-[11px] font-medium">[ <span class="inline-block w-5 border-b border-[#1E2328]"></span> ]</div>
+            </div>
+
+            <div class="vocab-card qa-item space-y-1" data-answer="d" data-answer-label="d) orbit">
+              <div onclick="handleVocabPhotoClick(this, 'orbit')" class="relative aspect-square overflow-hidden border border-[#CFD8E0] bg-[#14181B] cursor-pointer hover:ring-2 hover:ring-[#C8922A]" title="Click to listen">
+                <img src="vocab_2_orbit.jpg" alt="Satellite in orbit" class="w-full h-full object-cover block pointer-events-none" />
+                <span class="absolute top-0.5 left-0.5 w-4 h-4 bg-[#1D3347]/90 text-[#FDFCF9] font-oxford-sans text-[10px] font-bold flex items-center justify-center">2</span>
+                <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print absolute top-0.5 right-0.5" title="Show / hide answer">👁</button>
+              </div>
+              <div class="no-print vocab-dropzone" data-placed="" title="Drop word here (tap to remove)">Drop here</div>
+              <div class="hidden print:block text-[11px] font-medium">[ <span class="inline-block w-5 border-b border-[#1E2328]"></span> ]</div>
+            </div>
+
+            <div class="vocab-card qa-item space-y-1" data-answer="f" data-answer-label="f) gravity">
+              <div onclick="handleVocabPhotoClick(this, 'gravity')" class="relative aspect-square overflow-hidden border border-[#CFD8E0] bg-[#14181B] cursor-pointer hover:ring-2 hover:ring-[#C8922A]" title="Click to listen">
+                <img src="vocab_3_gravity.jpg" alt="Zero gravity cabin" class="w-full h-full object-cover block pointer-events-none" />
+                <span class="absolute top-0.5 left-0.5 w-4 h-4 bg-[#1D3347]/90 text-[#FDFCF9] font-oxford-sans text-[10px] font-bold flex items-center justify-center">3</span>
+                <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print absolute top-0.5 right-0.5" title="Show / hide answer">👁</button>
+              </div>
+              <div class="no-print vocab-dropzone" data-placed="" title="Drop word here (tap to remove)">Drop here</div>
+              <div class="hidden print:block text-[11px] font-medium">[ <span class="inline-block w-5 border-b border-[#1E2328]"></span> ]</div>
+            </div>
+
+            <div class="vocab-card qa-item space-y-1" data-answer="c" data-answer-label="c) starship">
+              <div onclick="handleVocabPhotoClick(this, 'starship')" class="relative aspect-square overflow-hidden border border-[#CFD8E0] bg-[#14181B] cursor-pointer hover:ring-2 hover:ring-[#C8922A]" title="Click to listen">
+                <img src="vocab_4_starship.jpg" alt="Exploration starship" class="w-full h-full object-cover block pointer-events-none" />
+                <span class="absolute top-0.5 left-0.5 w-4 h-4 bg-[#1D3347]/90 text-[#FDFCF9] font-oxford-sans text-[10px] font-bold flex items-center justify-center">4</span>
+                <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print absolute top-0.5 right-0.5" title="Show / hide answer">👁</button>
+              </div>
+              <div class="no-print vocab-dropzone" data-placed="" title="Drop word here (tap to remove)">Drop here</div>
+              <div class="hidden print:block text-[11px] font-medium">[ <span class="inline-block w-5 border-b border-[#1E2328]"></span> ]</div>
+            </div>
+
+            <div class="vocab-card qa-item space-y-1" data-answer="a" data-answer-label="a) droid">
+              <div onclick="handleVocabPhotoClick(this, 'droid')" class="relative aspect-square overflow-hidden border border-[#CFD8E0] bg-[#14181B] cursor-pointer hover:ring-2 hover:ring-[#C8922A]" title="Click to listen">
+                <img src="vocab_5_droid.jpg" alt="Desert droid" class="w-full h-full object-cover block pointer-events-none" />
+                <span class="absolute top-0.5 left-0.5 w-4 h-4 bg-[#1D3347]/90 text-[#FDFCF9] font-oxford-sans text-[10px] font-bold flex items-center justify-center">5</span>
+                <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print absolute top-0.5 right-0.5" title="Show / hide answer">👁</button>
+              </div>
+              <div class="no-print vocab-dropzone" data-placed="" title="Drop word here (tap to remove)">Drop here</div>
+              <div class="hidden print:block text-[11px] font-medium">[ <span class="inline-block w-5 border-b border-[#1E2328]"></span> ]</div>
+            </div>
+
+            <div class="vocab-card qa-item space-y-1" data-answer="e" data-answer-label="e) planet">
+              <div onclick="handleVocabPhotoClick(this, 'planet')" class="relative aspect-square overflow-hidden border border-[#CFD8E0] bg-[#14181B] cursor-pointer hover:ring-2 hover:ring-[#C8922A]" title="Click to listen">
+                <img src="vocab_6_planet.jpg" alt="Ringed gas giant planet" class="w-full h-full object-cover block pointer-events-none" />
+                <span class="absolute top-0.5 left-0.5 w-4 h-4 bg-[#1D3347]/90 text-[#FDFCF9] font-oxford-sans text-[10px] font-bold flex items-center justify-center">6</span>
+                <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print absolute top-0.5 right-0.5" title="Show / hide answer">👁</button>
+              </div>
+              <div class="no-print vocab-dropzone" data-placed="" title="Drop word here (tap to remove)">Drop here</div>
+              <div class="hidden print:block text-[11px] font-medium">[ <span class="inline-block w-5 border-b border-[#1E2328]"></span> ]</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2 — LISTENING: SUBSPACE TRANSMISSION 1.1 -->
+        <section id="sec-listening" class="sec-listening-wrap pt-3 border-t border-[#CFD8E0] space-y-2.5 shrink-0">
+          <div class="sec-header-row flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div onclick="openZoom('sec-listening')" class="ox-badge cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#1D3347]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                </svg>
+                <span class="font-oxford-sans text-[8px] font-bold text-[#294863] leading-none mt-0.5">Listening</span>
+              </div>
+              <div>
+                <h2 onclick="openZoom('sec-listening')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
+                  2. Listening: Subspace Transmission 1.1
+                </h2>
+                <div class="sec-instruction text-[11.5px] xl:text-[12.5px] text-[#52606D]">Listen to Commander Vance’s briefing and complete the Mission Data Card.</div>
+              </div>
+            </div>
+
+            <div class="sec-header-actions no-print flex items-center gap-1 shrink-0">
+              <button onclick="toggleAudio11()" class="btn-play-11 font-oxford-sans px-2 py-0.5 rounded bg-[#3B6248] text-white text-[10px] font-bold cursor-pointer hover:opacity-90">
+                ▶ Play 1.1
+              </button>
+              <button onclick="checkListening(this)" class="font-oxford-sans px-2 py-0.5 rounded bg-[#294863] text-[#FDFCF9] text-[10px] font-bold cursor-pointer hover:opacity-90">
+                ✓ Check
+              </button>
+              <button onclick="toggleSectionKeys(this)" class="btn-sec-keys font-oxford-sans px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer hover:border-[#C8922A]">
+                👁 Answers
+              </button>
+              <button onclick="openZoom('sec-listening')" class="btn-fs-trigger font-oxford-sans px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold hover:border-[#C8922A] cursor-pointer">
+                ⛶ Fullscreen
+              </button>
+            </div>
+          </div>
+
+          <!-- Spacious 2x2 Grid Mission Data Card -->
+          <div class="listening-card bg-[#F3F6F9] border border-[#CFD8E0] border-l-[3px] border-l-[#1D3347] px-4 py-3 space-y-2.5 text-[12.5px] xl:text-[13.5px]">
+            <div class="listening-grid grid grid-cols-2 gap-x-5 gap-y-2.5">
+              <div class="qa-item flex items-center justify-between gap-2 min-w-0">
+                <span class="min-w-0">
+                  <strong class="text-[#1D3347]">a) Target Planet:</strong>
+                  <input type="text" lang="en" spellcheck="true" data-expected="kepler" data-fix="Kepler" data-label="Target Planet" class="smart-input w-14" aria-label="Target Planet" />-16b
+                </span>
+                <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+              </div>
+              <div class="qa-item flex items-center justify-between gap-2 min-w-0">
+                <span class="min-w-0">
+                  <strong class="text-[#1D3347]">b) Suns:</strong>
+                  <input type="text" lang="en" spellcheck="true" data-expected="two|2" data-fix="two" data-label="Number of Suns" class="smart-input w-11" aria-label="Number of Suns" /> bright suns
+                </span>
+                <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+              </div>
+              <div class="qa-item flex items-center justify-between gap-2 min-w-0">
+                <span class="min-w-0">
+                  <strong class="text-[#1D3347]">c) Climate:</strong>
+                  <input type="text" lang="en" spellcheck="true" data-expected="hotter" data-fix="hotter" data-label="Climate" class="smart-input w-12" aria-label="Climate" /> &amp; rockier than Earth
+                </span>
+                <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+              </div>
+              <div class="qa-item flex items-center justify-between gap-2 min-w-0">
+                <span class="min-w-0">
+                  <strong class="text-[#1D3347]">d) Spacecraft:</strong>
+                  a fast <input type="text" lang="en" spellcheck="true" data-expected="exploration" data-fix="exploration" data-label="Spacecraft" class="smart-input w-16" aria-label="Spacecraft" /> cruiser
+                </span>
+                <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+              </div>
+            </div>
+
+            <div class="qa-item pt-1.5 border-t border-[#CFD8E0] flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <strong class="text-[#1D3347]">e) Mission Goal <span class="font-normal text-[#52606D]">(tick &check;)</span>:</strong>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" data-goal="wrong" class="accent-[#1D3347]" />
+                  <span>Visit a space museum</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" data-goal="right" class="accent-[#3B6248]" />
+                  <span>Explore an ancient outpost</span>
+                </label>
+              </div>
+              <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+            </div>
+
+            <div class="listening-feedback no-print hidden pt-1.5 border-t border-[#CFD8E0] text-[11px] font-oxford-sans space-y-1"></div>
+          </div>
+        </section>
+
+        <!-- Compact Printed Oxford Pair Discussion Inset (Fills Page 1 naturally) -->
+        <aside class="shrink-0 bg-[#F7F3EA] border border-[#E5DEC9] border-l-[3px] border-l-[#C8922A] rounded-r px-3.5 py-2.5 space-y-1">
+          <div class="font-oxford-sans flex items-center justify-between text-[10px] font-bold tracking-[0.07em] uppercase">
+            <span class="text-[#C84B24]">Over To You &bull; Pair Discussion</span>
+            <span class="text-[#52606D]">Speak with a partner</span>
+          </div>
+          <p class="text-[12px] text-[#1D3347] leading-snug m-0">
+            <strong>1.</strong> Imagine you join Commander Vance’s crew. Would you like to visit <strong>Kepler-16b</strong>? Why or why not?
+          </p>
+          <p class="text-[11.5px] italic text-[#52606D] leading-snug m-0">
+            &ldquo;I’d like to explore Kepler-16b because it has two suns, and I want to scan the canyon.&rdquo;
+          </p>
+        </aside>
+
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- RIGHT PAGE SPREAD (6 COLS — PAGE 2): 3. READING + 4. WRITING    -->
+      <!-- =============================================================== -->
+      <div class="right-spread lg:col-span-6 flex flex-col justify-between min-h-0 gap-4">
+
+        <!-- Lesson 1B Oxford Page 2 Sub-Header -->
+        <div class="flex items-center justify-between gap-3 shrink-0 pb-1.5 border-b border-[#CFD8E0]">
+          <div>
+            <div class="font-oxford-sans text-[9.5px] font-bold tracking-[0.08em] uppercase text-[#C84B24]">
+              Lesson 1B &bull; Reading &amp; Guided Writing
+            </div>
+            <div class="page-title text-lg xl:text-xl font-bold tracking-tight text-[#1D3347] m-0 leading-tight">
+              Captain’s Log: Kepler-16b
+            </div>
+          </div>
+          <span class="font-oxford-sans px-2.5 py-1 rounded bg-[#EEF2F6] border border-[#CFD8E0] text-[#1D3347] text-[10px] font-bold uppercase tracking-wider shrink-0">
+            Page 02
+          </span>
+        </div>
+
+        <!-- SECTION 3 — READING: CAPTAIN'S LOG -->
+        <section id="sec-reading" class="sec-reading-wrap space-y-2">
+          <div class="sec-header-row flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div onclick="openZoom('sec-reading')" class="ox-badge cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#1D3347]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+                <span class="font-oxford-sans text-[8px] font-bold text-[#294863] leading-none mt-0.5">Reading</span>
+              </div>
+              <div>
+                <h2 onclick="openZoom('sec-reading')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
+                  3. Reading: Captain’s Log <span class="font-normal text-[#52606D]">(Stardate 47634.4)</span>
+                </h2>
+                <div class="sec-instruction text-[11.5px] xl:text-[12.5px] text-[#52606D]">Read the journal entry, circle <em>T</em> or <em>F</em>, and answer question d).</div>
+              </div>
+            </div>
+
+            <div class="sec-header-actions no-print flex items-center gap-1 shrink-0">
+              <button onclick="speakLogText()" class="btn-reading-audio font-oxford-sans px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold cursor-pointer hover:opacity-90">
+                🔊 Listen
+              </button>
+              <button onclick="toggleSectionKeys(this)" class="btn-sec-keys font-oxford-sans px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer hover:border-[#C8922A]">
+                👁 Answers
+              </button>
+              <button onclick="openZoom('sec-reading')" class="btn-fs-trigger font-oxford-sans px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold hover:border-[#C8922A] cursor-pointer">
+                ⛶ Fullscreen
+              </button>
+            </div>
+          </div>
+
+          <div class="reading-fs-grid space-y-2.5">
+            <div class="reading-fs-left space-y-2">
+              <!-- 35mm Cinema Field Still -->
+              <figure class="m-0">
+                <div class="reading-hero-box w-full h-40 xl:h-48 overflow-hidden border border-[#CFD8E0] bg-[#14181B]">
+                  <img src="page1_reading_photo.jpg" alt="Kepler-16b sunrise field still" class="w-full h-full object-cover object-center block" />
+                </div>
+                <figcaption class="font-oxford-sans text-[10px] text-[#52606D] mt-0.5">
+                  <strong>Fig. 1.1</strong> Kepler-16b sunrise &mdash; Sector 7 field photography (Science Officer &amp; R2-K7 unit).
+                </figcaption>
+              </figure>
+
+              <!-- Warm Archival Serif Reading Inset -->
+              <div class="reading-journal bg-[#F7F3EA] border-l-[3px] border-[#C84B24] px-3.5 py-2.5 text-[12.5px] xl:text-[13.5px] leading-relaxed text-[#1E2328]">
+                “Today our crew landed safely on <strong>Kepler-16b</strong> at sunrise. This desert world is amazing! It is <strong class="text-[#C84B24]">hotter and drier than</strong> Earth, and two bright suns shine over the orange canyons. Right now, our Science Officer is scanning the atmosphere with a subspace scanner, and our friendly astromech droid R2-K7 is checking the starship's engines. Tomorrow, we <strong class="text-[#3B6248]">will cross</strong> the canyon and explore the old domed outpost. I believe we will discover something unforgettable!”
+              </div>
+            </div>
+
+            <!-- Interactive Smartboard T / F + Short Answer -->
+            <div class="reading-fs-right space-y-1.5 text-[12.5px] xl:text-[13.5px]">
+              <div class="qa-item flex items-center justify-between py-1 border-b border-[#CFD8E0]/60" data-tf-answer="F">
+                <span>a) The crew landed on Kepler-16b at night.</span>
+                <span class="font-bold shrink-0 ml-2 text-[#1D3347] inline-flex items-center gap-1.5">
+                  <span><button onclick="pickTF(this)" class="tf-btn">T</button> / <button onclick="pickTF(this)" class="tf-btn">F</button></span>
+                  <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print" title="Show / hide answer — Key: F (sunrise)">👁</button>
+                </span>
+              </div>
+              <div class="qa-item flex items-center justify-between py-1 border-b border-[#CFD8E0]/60" data-tf-answer="T">
+                <span>b) Kepler-16b is hotter and drier than Earth.</span>
+                <span class="font-bold shrink-0 ml-2 text-[#1D3347] inline-flex items-center gap-1.5">
+                  <span><button onclick="pickTF(this)" class="tf-btn">T</button> / <button onclick="pickTF(this)" class="tf-btn">F</button></span>
+                  <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print" title="Show / hide answer — Key: T">👁</button>
+                </span>
+              </div>
+              <div class="qa-item flex items-center justify-between py-1 border-b border-[#CFD8E0]/60" data-tf-answer="F">
+                <span>c) R2-K7 is scanning the atmosphere.</span>
+                <span class="font-bold shrink-0 ml-2 text-[#1D3347] inline-flex items-center gap-1.5">
+                  <span><button onclick="pickTF(this)" class="tf-btn">T</button> / <button onclick="pickTF(this)" class="tf-btn">F</button></span>
+                  <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print" title="Show / hide answer — Key: F (engines)">👁</button>
+                </span>
+              </div>
+              <div class="qa-item pt-1">
+                <div class="flex items-center gap-2">
+                  <span class="shrink-0"><strong>d)</strong> What will the crew do tomorrow?</span>
+                  <input type="text" class="ruled-input flex-1 min-w-0" data-fix="They will cross the canyon and explore the old domed outpost." title="They will cross the canyon and explore the old domed outpost." aria-label="Reading Question D" />
+                  <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4 — WRITING: CADET MISSION PROFILE -->
+        <section id="sec-writing" class="sec-writing-wrap pt-3 border-t border-[#CFD8E0] space-y-2.5 shrink-0">
+          <div class="sec-header-row flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div onclick="openZoom('sec-writing')" class="ox-badge cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-[#1D3347]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                </svg>
+                <span class="font-oxford-sans text-[8px] font-bold text-[#294863] leading-none mt-0.5">Writing</span>
+              </div>
+              <div>
+                <h2 onclick="openZoom('sec-writing')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
+                  4. Writing: Cadet Mission Profile <span class="font-oxford-sans text-[10px] font-normal text-[#52606D] uppercase tracking-wider ml-1">(Guided Writing)</span>
+                </h2>
+                <div class="sec-instruction text-[11.5px] xl:text-[12.5px] text-[#52606D]">Complete your Cadet Profile and write 3 sentences for your first mission.</div>
+              </div>
+            </div>
+            <div class="sec-header-actions no-print flex items-center gap-1 shrink-0">
+              <button onclick="checkWriting(this)" class="font-oxford-sans px-2 py-0.5 rounded bg-[#3B6248] text-white text-[10px] font-bold hover:opacity-90 cursor-pointer">
+                ✨ Check
+              </button>
+              <button onclick="resetWriting(this)" class="font-oxford-sans px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold hover:border-[#C8922A] cursor-pointer">
+                ↺ Clear
+              </button>
+              <button onclick="openZoom('sec-writing')" class="btn-fs-trigger font-oxford-sans px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold hover:border-[#C8922A] cursor-pointer">
+                ⛶ Fullscreen
+              </button>
+            </div>
+          </div>
+
+          <div class="writing-card border border-[#1D3347] bg-[#FDFCF9] p-3.5 space-y-2.5 text-[12.5px] xl:text-[13.5px]">
+            <div class="flex items-center justify-between gap-3">
+              <div class="grid grid-cols-2 gap-3 flex-1">
+                <div>
+                  <span class="font-bold text-[#1D3347]">Cadet Name:</span>
+                  <input type="text" lang="en" spellcheck="true" data-field="cadet-name" class="ruled-input" aria-label="Cadet Name" />
+                </div>
+                <div>
+                  <span class="font-bold text-[#1D3347]">Chosen Station:</span>
+                  <input type="text" lang="en" spellcheck="true" data-field="station" class="ruled-input" aria-label="Chosen Station" />
+                </div>
+              </div>
+              <div class="emblem-box font-oxford-sans w-16 h-12 border border-dashed border-[#9AA8B6] bg-[#F3F6F9]/60 flex items-center justify-center text-center p-1 text-[9px] text-[#52606D] leading-tight shrink-0">
+                Sketch emblem
+              </div>
+            </div>
+
+            <div class="pt-1 border-t border-[#CFD8E0] space-y-1">
+              <div class="font-bold text-[#1D3347]">My First Mission Log <span class="font-normal text-[#52606D] italic">(Write 3 sentences)</span>:</div>
+              <div class="writing-sentences-grid grid grid-cols-1 xl:grid-cols-2 gap-x-3 gap-y-1">
+                <div>a) On my first mission, I will travel to <input type="text" lang="en" spellcheck="true" data-field="planet" class="smart-input w-20" aria-label="Mission Planet" />.</div>
+                <div>b) This planet is <input type="text" lang="en" spellcheck="true" data-field="comparative" class="smart-input w-20" aria-label="Comparative Adjective" /> than Earth.</div>
+              </div>
+              <div class="flex items-end gap-1.5">
+                <span class="shrink-0">c) I will</span>
+                <input type="text" lang="en" spellcheck="true" data-field="future-action" class="ruled-input flex-1" aria-label="Future Action" />.
+              </div>
+            </div>
+          </div>
+
+          <div class="writing-feedback no-print hidden mt-1 p-2 rounded border border-[#CFD8E0] bg-[#F3F6F9] text-[11px] font-oxford-sans space-y-1 max-h-24 overflow-y-auto"></div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- ================================================================= -->
+    <!-- 3. BOTTOM OXFORD TEXTBOOK FOLIO                                   -->
+    <!-- ================================================================= -->
+    <footer class="font-oxford-sans shrink-0 pt-1.5 pl-10 border-t border-[#1D3347] flex items-center justify-between text-[11px] text-[#52606D]">
+      <div class="flex items-center gap-2">
+        <span id="folio-page-num" class="px-1.5 py-0.5 bg-[#1D3347] text-[#FDFCF9] font-bold tracking-wider">01</span>
+        <span id="folio-page-label" class="font-bold text-[#1D3347]">Unit 1: Beyond the Outer Rim &bull; Pages 1–2</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <span>Atilla Teacher &mdash; Grade 7 Student’s Book</span>
+        <span id="folio-page-num-right" class="px-1.5 py-0.5 bg-[#1D3347] text-[#FDFCF9] font-bold tracking-wider">02</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- Z-KİTAP TRANSCRIPT MODAL (Hidden in Print)                          -->
+  <!-- =================================================================== -->
+  <div id="transcript-modal" class="no-print hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-[#FDFCF9] border-2 border-[#1D3347] rounded-xl max-w-xl w-full p-5 shadow-2xl space-y-3">
+      <div class="font-oxford-sans flex items-center justify-between border-b border-[#CFD8E0] pb-2">
+        <span class="font-bold text-sm text-[#1D3347]">TRACK 1.1 AUDIO SCRIPT &mdash; COMMANDER VANCE</span>
+        <button onclick="closeTranscript()" class="px-2.5 py-1 rounded bg-[#C84B24] text-white text-xs font-bold cursor-pointer">✕ Close</button>
+      </div>
+      <p class="text-[15px] leading-relaxed text-[#1E2328] italic m-0">
+        “Attention, Grade 7 cadets! This is Commander Vance from Starfleet Academy. Welcome to Mission One! Tomorrow morning, our crew will fly to a distant planet called <strong>Kepler-16b</strong>. Look at your star charts: Kepler-16b has <strong>two</strong> bright suns in the sky, so it is <strong>hotter</strong> and rockier than Earth! We will travel there in a fast <strong>exploration</strong> cruiser. Our mission goal is simple: land safely and <strong>explore an ancient outpost</strong> near the canyon. Good luck, cadets!”
+      </p>
+      <div class="font-oxford-sans flex justify-end gap-2 pt-2 border-t border-[#CFD8E0]">
+        <button onclick="toggleAudio11()" class="px-3 py-1.5 rounded bg-[#3B6248] text-white text-xs font-bold cursor-pointer">🔊 Play / Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- TEACH WORDS PRESENTATION STAGE (LESSON 1A VOCABULARY SLIDES)       -->
+  <!-- =================================================================== -->
+  <div id="teach-vocab-modal" class="no-print hidden fixed inset-0 z-50 w-full h-full bg-[#FDFCF9] paper-grain flex flex-col justify-between" style="display: none;">
+    <div class="font-oxford-sans shrink-0 bg-[#1D3347] text-[#FDFCF9] px-5 py-2.5 border-b-2 border-[#C8922A] flex flex-wrap items-center justify-between gap-2 shadow-md">
+      <div class="flex items-center gap-2.5">
+        <span id="tv-step-badge" class="px-2.5 py-0.5 rounded bg-[#C84B24] text-white text-[11px] font-bold tracking-wider">WORD 1 / 6</span>
+        <span class="font-bold text-sm sm:text-base text-[#E8AE38]">Lesson 1A: Vocabulary Presentation</span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="stepTeachVocab(-1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">◀ Prev</button>
+        <div class="hidden sm:flex items-center gap-1">
+          <button onclick="openTeachVocab(0)" id="tv-pill-0" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">1</button>
+          <button onclick="openTeachVocab(1)" id="tv-pill-1" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">2</button>
+          <button onclick="openTeachVocab(2)" id="tv-pill-2" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">3</button>
+          <button onclick="openTeachVocab(3)" id="tv-pill-3" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">4</button>
+          <button onclick="openTeachVocab(4)" id="tv-pill-4" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">5</button>
+          <button onclick="openTeachVocab(5)" id="tv-pill-5" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">6</button>
+        </div>
+        <button onclick="stepTeachVocab(1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">Next ▶</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTeachTrHint()" class="btn-tr-hint px-2.5 py-1 rounded bg-[#14181B] text-[#E8AE38] border border-[#C8922A] text-xs font-bold cursor-pointer">TR Hint: Off</button>
+        <button onclick="closeTeachVocab()" class="px-3 py-1 rounded bg-[#C84B24] text-white text-xs font-bold hover:opacity-90 cursor-pointer">✕ Back to Page</button>
+      </div>
+    </div>
+
+    <div class="flex-1 min-h-0 overflow-y-auto px-6 sm:px-10 py-6 flex items-center justify-center">
+      <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-5 space-y-3">
+          <div class="aspect-square rounded-xl overflow-hidden border-2 border-[#C8922A] bg-[#0B1219] shadow-md">
+            <img id="tv-img" src="vocab_1_galaxy.jpg" alt="Vocabulary flashcard" class="w-full h-full object-cover block" />
+          </div>
+          <button onclick="playCurrentTeachWord()" class="font-oxford-sans w-full py-2.5 rounded-lg bg-[#3B6248] text-white font-bold text-sm hover:opacity-90 cursor-pointer shadow">
+            🔊 Listen &amp; Repeat
+          </button>
+        </div>
+
+        <div class="md:col-span-7 space-y-3.5">
+          <div id="tv-cat" class="font-oxford-sans inline-block px-2.5 py-0.5 rounded bg-[#E8EDF1] border border-[#CFD8E0] text-[#294863] text-xs font-bold uppercase tracking-wider"></div>
+          <div>
+            <h2 id="tv-word" class="text-4xl sm:text-5xl font-bold text-[#1D3347] tracking-tight m-0"></h2>
+            <div id="tv-stress" class="font-oxford-sans text-sm sm:text-base font-bold text-[#C84B24] mt-1"></div>
+          </div>
+          <p id="tv-def" class="text-lg sm:text-xl text-[#1E2328] leading-snug m-0"></p>
+          <div class="bg-[#F7F3EA] border-l-4 border-[#C8922A] p-3.5 rounded-r-lg">
+            <div class="font-oxford-sans text-[10px] font-bold uppercase tracking-wider text-[#294863] mb-0.5">Example in Context</div>
+            <div id="tv-ex" class="text-base sm:text-lg italic text-[#1D3347] font-semibold"></div>
+          </div>
+          <div id="tv-tr-box" class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans space-y-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[#C84B24]">Turkish Teacher Hint</div>
+            <div id="tv-tr-meaning" class="text-sm font-bold text-[#1D3347]"></div>
+            <div id="tv-tr-ex" class="text-xs italic text-[#52606D]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="font-oxford-sans shrink-0 px-5 py-1.5 border-t border-[#CFD8E0] bg-[#F3F6F9] flex items-center justify-between text-[11px] text-[#52606D]">
+      <span>Lesson 1A &bull; Teach Words Before Practice (Atilla Teacher)</span>
+      <span>Tip: Use <strong>← / →</strong> to move between flashcards, or press <strong>ESC</strong> to return to the page.</span>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- TRUE FULLSCREEN INTERACTIVE SMARTBOARD ACTIVITY STAGE               -->
+  <!-- =================================================================== -->
+  <div id="zoom-modal" class="no-print hidden fixed inset-0 z-50 w-full h-full bg-[#FDFCF9] paper-grain flex flex-col justify-between">
+    <!-- Top Activity Focus Bar -->
+    <div class="font-oxford-sans shrink-0 bg-[#1D3347] text-[#FDFCF9] px-5 py-2.5 border-b-2 border-[#C8922A] flex flex-wrap items-center justify-between gap-2 shadow-md">
+      <div class="flex items-center gap-2.5">
+        <span id="zoom-step-badge" class="px-2.5 py-0.5 rounded bg-[#C84B24] text-white text-[11px] font-bold tracking-wider">
+          ACTIVITY 1 / 4
+        </span>
+        <span id="zoom-title" class="font-bold text-sm sm:text-base text-[#E8AE38]"></span>
+      </div>
+
+      <!-- 1-4 Activity Switcher & Step Controls -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="stepZoom(-1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">
+          ◀ Prev
+        </button>
+        <div class="hidden sm:flex items-center gap-1">
+          <button onclick="openZoomByIndex(0)" id="zpill-0" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">1</button>
+          <button onclick="openZoomByIndex(1)" id="zpill-1" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">2</button>
+          <button onclick="openZoomByIndex(2)" id="zpill-2" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">3</button>
+          <button onclick="openZoomByIndex(3)" id="zpill-3" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">4</button>
+        </div>
+        <button onclick="stepZoom(1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">
+          Next ▶
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleAnswerKeys()" class="px-2.5 py-1 rounded bg-[#14181B] text-[#E8AE38] border border-[#C8922A] text-xs font-bold cursor-pointer">
+          👁 Answer Key: <span id="zoom-keys-state">Off</span>
+        </button>
+        <button onclick="closeZoom()" class="px-3 py-1 rounded bg-[#C84B24] text-white text-xs font-bold hover:opacity-90 cursor-pointer">
+          ✕ Back to Page
+        </button>
+      </div>
+    </div>
+
+    <!-- Centered Fullscreen Smartboard Canvas -->
+    <div id="zoom-body" class="flex-1 min-h-0 overflow-y-auto px-6 sm:px-10 py-5 flex flex-col justify-center"></div>
+
+    <!-- Subtle Bottom Hint Bar -->
+    <div class="font-oxford-sans shrink-0 px-5 py-1.5 border-t border-[#CFD8E0] bg-[#F3F6F9] flex items-center justify-between text-[11px] text-[#52606D]">
+      <span>Unit 1: Beyond the Outer Rim &bull; Page 1 (Atilla Teacher)</span>
+      <span>Tip: Use <strong>← / →</strong> arrow keys to switch activities, or press <strong>ESC</strong> to return to the page.</span>
+    </div>
+  </div>
+
+  <script>
+    const audio11Text = "Attention, Grade 7 cadets! This is Commander Vance from Starfleet Academy. Welcome to Mission One! Tomorrow morning, our crew will fly to a distant planet called Kepler-16b. Look at your star charts: Kepler-16b has two bright suns in the sky, so it is hotter and rockier than Earth! We will travel there in a fast exploration cruiser. Our mission goal is simple: land safely and explore an ancient outpost near the canyon. Good luck, cadets!";
+    const readingText = "Today our crew landed safely on Kepler-16b at sunrise. This desert world is amazing! It is hotter and drier than Earth, and two bright suns shine over the orange canyons. Right now, our Science Officer is scanning the atmosphere with a subspace scanner, and our friendly astromech droid R2-K7 is checking the starship's engines. Tomorrow, we will cross the canyon and explore the old domed outpost. I believe we will discover something unforgettable!";
+
+    let isPlaying11 = false;
+    let isPlayingReading = false;
+    let activeZoomSecId = null;
+    let activeAudio = null;
+
+    function updateAudioUi(state11, stateReading) {
+      isPlaying11 = !!state11;
+      isPlayingReading = !!stateReading;
+      const mainBtn = document.getElementById('btn-audio-main');
+      if (mainBtn) mainBtn.textContent = isPlaying11 ? '⏹ Stop (1.1)' : '🔊 Listen 1.1';
+      document.querySelectorAll('.btn-play-11').forEach(b => {
+        b.textContent = isPlaying11 ? '⏹ Stop' : '▶ Play 1.1';
+      });
+      document.querySelectorAll('.btn-reading-audio').forEach(b => {
+        b.textContent = isPlayingReading ? '⏹ Stop' : '🔊 Listen';
+      });
+    }
+
+    function stopAllAudio() {
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+        } catch (_) {}
+        activeAudio = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      updateAudioUi(false, false);
+    }
+
+    function pickBestEnglishVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => /Natural|Neural|Online/i.test(v.name) && /^en-(GB|US)/i.test(v.lang))
+        || voices.find(v => /Google/i.test(v.name) && /^en/i.test(v.lang))
+        || voices.find(v => /^en-(GB|US)/i.test(v.lang))
+        || voices.find(v => /^en/i.test(v.lang))
+        || null;
+    }
+
+    function speakText(text, onEndCallback) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const best = pickBestEnglishVoice();
+      if (best) u.voice = best;
+      u.lang = best ? best.lang : 'en-GB';
+      u.rate = 0.9;
+      if (onEndCallback) u.onend = onEndCallback;
+      window.speechSynthesis.speak(u);
+    }
+
+    function playAudioClip(filePath, fallbackText, onEndCallback) {
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+        } catch (_) {}
+        activeAudio = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      if (filePath) {
+        try {
+          const audio = new Audio(filePath);
+          activeAudio = audio;
+          let fellBack = false;
+          const fallbackOnce = () => {
+            if (fellBack) return;
+            fellBack = true;
+            if (activeAudio === audio) activeAudio = null;
+            speakText(fallbackText, onEndCallback);
+          };
+          audio.onerror = fallbackOnce;
+          audio.onended = () => {
+            if (activeAudio === audio) activeAudio = null;
+            if (onEndCallback) onEndCallback();
+          };
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') p.catch(fallbackOnce);
+          return;
+        } catch (_) {}
+      }
+      speakText(fallbackText, onEndCallback);
+    }
+
+    function toggleAudio11() {
+      if (isPlaying11) {
+        stopAllAudio();
+        return;
+      }
+      updateAudioUi(true, false);
+      playAudioClip('audio/track_1_1_listening.mp3', audio11Text, () => {
+        updateAudioUi(false, false);
+      });
+    }
+
+    function speakWord(w) {
+      updateAudioUi(false, false);
+      const slug = String(w || '').trim().toLowerCase();
+      playAudioClip('audio/vocab_' + slug + '.mp3', w);
+    }
+
+    function handleVocabPhotoClick(el, word) {
+      if (el && !el.closest('#zoom-modal')) {
+        openZoom('sec-vocab');
+        return;
+      }
+      speakWord(word);
+    }
+
+    function speakLogText() {
+      if (isPlayingReading) {
+        stopAllAudio();
+        return;
+      }
+      updateAudioUi(false, true);
+      playAudioClip('audio/page1_reading_log.mp3', readingText, () => {
+        updateAudioUi(false, false);
+      });
+    }
+
+    /* =================================================================== */
+    /* UNIFIED POINTER DRAG-AND-DROP + TAP-TO-PLACE FOR VOCAB ACTIVITY     */
+    /* =================================================================== */
+    let dragState = null;
+
+    function clearVocabFeedback(container) {
+      container.querySelectorAll('.vocab-dropzone').forEach(dz => {
+        dz.classList.remove('correct', 'wrong');
+      });
+      const scoreEl = container.querySelector('.vocab-score');
+      if (scoreEl) scoreEl.classList.add('hidden');
+    }
+
+    function clearItemKeyMarker(el) {
+      const item = el ? el.closest('.qa-item') : null;
+      if (!item) return;
+      const revBtn = item.querySelector('.btn-reveal-one');
+      if (revBtn) revBtn.classList.remove('active');
+      const sec = item.closest('section');
+      if (sec) updateSectionKeysBtn(sec);
+    }
+
+    function placeChipInZone(container, chip, dropzone) {
+      dropzone.classList.remove('key-filled');
+      dropzone.removeAttribute('data-prev-placed');
+      dropzone.removeAttribute('data-prev-text');
+      dropzone.removeAttribute('data-prev-classes');
+      clearItemKeyMarker(dropzone);
+
+      const prevLetter = dropzone.getAttribute('data-placed');
+      if (prevLetter) {
+        const prevChip = container.querySelector('.vocab-chip[data-letter="' + prevLetter + '"]');
+        if (prevChip) prevChip.classList.remove('used');
+      }
+
+      const letter = chip.getAttribute('data-letter');
+      const word = chip.getAttribute('data-word');
+
+      dropzone.setAttribute('data-placed', letter);
+      dropzone.textContent = letter + ') ' + word;
+      dropzone.classList.add('filled');
+      chip.classList.add('used');
+      chip.classList.remove('selected-chip');
+
+      clearVocabFeedback(container);
+      speakWord(word);
+    }
+
+    function returnZoneToBank(container, dropzone) {
+      const letter = dropzone.getAttribute('data-placed');
+      if (!letter) return;
+      const chip = container.querySelector('.vocab-chip[data-letter="' + letter + '"]');
+      if (chip) chip.classList.remove('used');
+      dropzone.setAttribute('data-placed', '');
+      dropzone.textContent = 'Drop here';
+      dropzone.classList.remove('filled', 'correct', 'wrong');
+      clearVocabFeedback(container);
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      const chip = e.target.closest('.vocab-chip');
+      if (!chip || chip.classList.contains('used')) return;
+      const container = chip.closest('.vocab-activity');
+      if (!container) return;
+
+      dragState = {
+        chip,
+        container,
+        startX: e.clientX,
+        startY: e.clientY,
+        dragging: false,
+        ghost: null
+      };
+    });
+
+    document.addEventListener('pointermove', (e) => {
+      if (!dragState) return;
+      const dx = e.clientX - dragState.startX;
+      const dy = e.clientY - dragState.startY;
+
+      if (!dragState.dragging && Math.hypot(dx, dy) > 6) {
+        dragState.dragging = true;
+        const ghost = document.createElement('div');
+        ghost.className = 'drag-ghost';
+        ghost.textContent = dragState.chip.textContent;
+        document.body.appendChild(ghost);
+        dragState.ghost = ghost;
+      }
+
+      if (dragState.dragging && dragState.ghost) {
+        dragState.ghost.style.left = e.clientX + 'px';
+        dragState.ghost.style.top = e.clientY + 'px';
+
+        dragState.container.querySelectorAll('.vocab-card, .vocab-dropzone').forEach(el => el.classList.remove('drag-over'));
+        const hits = document.elementsFromPoint(e.clientX, e.clientY);
+        for (const el of hits) {
+          const card = el.closest('.vocab-card');
+          if (card && dragState.container.contains(card)) {
+            card.classList.add('drag-over');
+            break;
+          }
+        }
+      }
+    });
+
+    document.addEventListener('pointerup', (e) => {
+      if (!dragState) return;
+      const { chip, container, dragging, ghost } = dragState;
+      dragState = null;
+
+      container.querySelectorAll('.vocab-card, .vocab-dropzone').forEach(el => el.classList.remove('drag-over'));
+      if (ghost) ghost.remove();
+
+      if (dragging) {
+        const hits = document.elementsFromPoint(e.clientX, e.clientY);
+        for (const el of hits) {
+          const card = el.closest('.vocab-card');
+          if (card && container.contains(card)) {
+            const dz = card.querySelector('.vocab-dropzone');
+            if (dz) placeChipInZone(container, chip, dz);
+            break;
+          }
+        }
+      } else {
+        // Tap-to-place fallback + pronounce word
+        const wasSelected = chip.classList.contains('selected-chip');
+        container.querySelectorAll('.vocab-chip').forEach(c => c.classList.remove('selected-chip'));
+        if (!wasSelected) {
+          chip.classList.add('selected-chip');
+          speakWord(chip.getAttribute('data-word'));
+        }
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const dz = e.target.closest('.vocab-dropzone');
+      if (!dz) return;
+      const container = dz.closest('.vocab-activity');
+      if (!container) return;
+
+      const selected = container.querySelector('.vocab-chip.selected-chip');
+      if (selected) {
+        placeChipInZone(container, selected, dz);
+      } else if (dz.classList.contains('key-filled')) {
+        setItemKeyState(dz.closest('.qa-item'), false);
+        updateSectionKeysBtn(container.closest('section'));
+      } else if (dz.getAttribute('data-placed')) {
+        returnZoneToBank(container, dz);
+      } else if (!dz.closest('#zoom-modal')) {
+        openZoom('sec-vocab');
+      }
+    });
+
+    function checkVocab(btn) {
+      const container = btn.closest('.vocab-activity');
+      if (!container) return;
+      let score = 0;
+      const cards = container.querySelectorAll('.vocab-card');
+      cards.forEach(card => {
+        const ans = card.getAttribute('data-answer');
+        const dz = card.querySelector('.vocab-dropzone');
+        const placed = dz.getAttribute('data-placed');
+        dz.classList.remove('correct', 'wrong');
+        if (!placed) return;
+        if (placed === ans) {
+          dz.classList.add('correct');
+          score++;
+        } else {
+          dz.classList.add('wrong');
+        }
+      });
+      const scoreEl = container.querySelector('.vocab-score');
+      if (scoreEl) {
+        scoreEl.textContent = score + ' / ' + cards.length;
+        scoreEl.classList.remove('hidden');
+      }
+    }
+
+    function resetVocab(btn) {
+      const container = btn.closest('.vocab-activity');
+      if (!container) return;
+      container.querySelectorAll('.vocab-dropzone').forEach(dz => {
+        dz.setAttribute('data-placed', '');
+        dz.textContent = 'Drop here';
+        dz.classList.remove('filled', 'correct', 'wrong', 'key-filled');
+        dz.removeAttribute('data-prev-placed');
+        dz.removeAttribute('data-prev-text');
+        dz.removeAttribute('data-prev-classes');
+      });
+      container.querySelectorAll('.btn-reveal-one.active').forEach(b => b.classList.remove('active'));
+      const sec = container.closest('section');
+      if (sec) updateSectionKeysBtn(sec);
+      container.querySelectorAll('.vocab-chip').forEach(chip => {
+        chip.classList.remove('used', 'selected-chip');
+      });
+      const scoreEl = container.querySelector('.vocab-score');
+      if (scoreEl) scoreEl.classList.add('hidden');
+    }
+
+    function pickTF(btn) {
+      const item = btn.closest('.qa-item');
+      if (item) {
+        item.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('key-answer'));
+        item.removeAttribute('data-prev-tf');
+        clearItemKeyMarker(btn);
+      }
+      const wasSelected = btn.classList.contains('selected');
+      const siblings = btn.parentElement.querySelectorAll('.tf-btn');
+      siblings.forEach(s => s.classList.remove('selected'));
+      if (!wasSelected) {
+        btn.classList.add('selected');
+      }
+    }
+
+    function setItemKeyState(item, reveal) {
+      if (!item) return;
+
+      // 1. Vocabulary Dropzone Card
+      if (item.classList.contains('vocab-card')) {
+        const dz = item.querySelector('.vocab-dropzone');
+        const ansLabel = item.getAttribute('data-answer-label');
+        if (dz && ansLabel) {
+          if (reveal) {
+            if (!dz.classList.contains('key-filled')) {
+              dz.setAttribute('data-prev-placed', dz.getAttribute('data-placed') || '');
+              dz.setAttribute('data-prev-text', dz.textContent);
+              dz.setAttribute('data-prev-classes', dz.className);
+            }
+            dz.textContent = ansLabel;
+            dz.classList.remove('wrong', 'correct', 'filled');
+            dz.classList.add('key-filled');
+          } else if (dz.classList.contains('key-filled')) {
+            dz.className = dz.getAttribute('data-prev-classes') || 'no-print vocab-dropzone';
+            dz.textContent = dz.getAttribute('data-prev-text') || 'Drop here';
+            dz.setAttribute('data-placed', dz.getAttribute('data-prev-placed') || '');
+            dz.classList.remove('key-filled');
+            dz.removeAttribute('data-prev-placed');
+            dz.removeAttribute('data-prev-text');
+            dz.removeAttribute('data-prev-classes');
+          }
+        }
+      }
+
+      // 2. Text inputs with data-fix (Listening a-d & Reading d)
+      const fixInput = item.querySelector('input[data-fix]');
+      if (fixInput) {
+        if (reveal) {
+          if (!fixInput.classList.contains('key-filled')) {
+            fixInput.setAttribute('data-prev-val', fixInput.value);
+            const prevState = fixInput.classList.contains('input-ok') ? 'ok'
+              : fixInput.classList.contains('input-warn') ? 'warn'
+              : fixInput.classList.contains('input-err') ? 'err' : '';
+            fixInput.setAttribute('data-prev-state', prevState);
+          }
+          fixInput.value = fixInput.getAttribute('data-fix');
+          fixInput.classList.remove('input-ok', 'input-warn', 'input-err');
+          fixInput.classList.add('key-filled');
+        } else if (fixInput.classList.contains('key-filled')) {
+          fixInput.value = fixInput.getAttribute('data-prev-val') || '';
+          fixInput.classList.remove('key-filled', 'input-ok', 'input-warn', 'input-err');
+          const prevState = fixInput.getAttribute('data-prev-state');
+          if (prevState) fixInput.classList.add('input-' + prevState);
+          fixInput.removeAttribute('data-prev-val');
+          fixInput.removeAttribute('data-prev-state');
+        }
+      }
+
+      // 3. Listening Mission Goal checkbox
+      const rightCb = item.querySelector('input[data-goal="right"]');
+      if (rightCb) {
+        const wrongCb = item.querySelector('input[data-goal="wrong"]');
+        const rightLabel = rightCb.closest('label');
+        if (reveal) {
+          if (rightLabel && !rightLabel.classList.contains('goal-key-highlight')) {
+            rightCb.setAttribute('data-prev-checked', rightCb.checked ? '1' : '0');
+            if (wrongCb) wrongCb.setAttribute('data-prev-checked', wrongCb.checked ? '1' : '0');
+          }
+          rightCb.checked = true;
+          if (wrongCb) wrongCb.checked = false;
+          if (rightLabel) rightLabel.classList.add('goal-key-highlight');
+        } else if (rightLabel && rightLabel.classList.contains('goal-key-highlight')) {
+          rightCb.checked = rightCb.getAttribute('data-prev-checked') === '1';
+          if (wrongCb) wrongCb.checked = wrongCb.getAttribute('data-prev-checked') === '1';
+          rightLabel.classList.remove('goal-key-highlight');
+          rightCb.removeAttribute('data-prev-checked');
+          if (wrongCb) wrongCb.removeAttribute('data-prev-checked');
+        }
+      }
+
+      // 4. Reading T / F choice
+      const tfAns = item.getAttribute('data-tf-answer');
+      if (tfAns) {
+        const tfBtns = item.querySelectorAll('.tf-btn');
+        if (reveal) {
+          if (!item.querySelector('.tf-btn.key-answer')) {
+            const selBtn = item.querySelector('.tf-btn.selected');
+            item.setAttribute('data-prev-tf', selBtn ? selBtn.textContent.trim() : '');
+          }
+          tfBtns.forEach(b => {
+            b.classList.remove('selected', 'key-answer');
+            if (b.textContent.trim() === tfAns) b.classList.add('key-answer');
+          });
+        } else if (item.querySelector('.tf-btn.key-answer')) {
+          const prevTf = item.getAttribute('data-prev-tf') || '';
+          tfBtns.forEach(b => {
+            b.classList.remove('key-answer', 'selected');
+            if (prevTf && b.textContent.trim() === prevTf) b.classList.add('selected');
+          });
+          item.removeAttribute('data-prev-tf');
+        }
+      }
+
+      const btn = item.querySelector('.btn-reveal-one');
+      if (btn) btn.classList.toggle('active', !!reveal);
+    }
+
+    function updateSectionKeysBtn(sec) {
+      if (!sec) return;
+      const items = sec.querySelectorAll('.qa-item');
+      const secBtn = sec.querySelector('.btn-sec-keys');
+      if (!secBtn || items.length === 0) return;
+      const allActive = Array.from(items).every(it => {
+        const b = it.querySelector('.btn-reveal-one');
+        return b && b.classList.contains('active');
+      });
+      sec.classList.toggle('show-sec-keys', allActive);
+      secBtn.textContent = allActive ? '🙈 Hide Answers' : '👁 Answers';
+      secBtn.classList.toggle('bg-[#3B6248]', allActive);
+      secBtn.classList.toggle('text-white', allActive);
+      secBtn.classList.toggle('border-[#3B6248]', allActive);
+      secBtn.classList.toggle('bg-[#EEF2F6]', !allActive);
+      secBtn.classList.toggle('text-[#1D3347]', !allActive);
+      secBtn.classList.toggle('border-[#CFD8E0]', !allActive);
+    }
+
+    function toggleOneKey(btn) {
+      const item = btn.closest('.qa-item');
+      if (!item) return;
+      const shouldReveal = !btn.classList.contains('active');
+      setItemKeyState(item, shouldReveal);
+      updateSectionKeysBtn(btn.closest('section'));
+    }
+
+    function toggleSectionKeys(btn) {
+      const sec = btn.closest('section');
+      if (!sec) return;
+      const isCurrentlyAllShown = sec.classList.contains('show-sec-keys');
+      const nextShow = !isCurrentlyAllShown;
+      sec.querySelectorAll('.qa-item').forEach(item => setItemKeyState(item, nextShow));
+      updateSectionKeysBtn(sec);
+    }
+
+    // Clear in-place key highlight automatically if student types or toggles checkbox manually
+    document.addEventListener('input', (e) => {
+      const inp = e.target;
+      if (inp && inp.classList && inp.classList.contains('key-filled')) {
+        inp.classList.remove('key-filled');
+        inp.removeAttribute('data-prev-val');
+        inp.removeAttribute('data-prev-state');
+        clearItemKeyMarker(inp);
+      }
+    });
+    document.addEventListener('change', (e) => {
+      const cb = e.target;
+      if (cb && cb.type === 'checkbox' && cb.hasAttribute('data-goal')) {
+        const item = cb.closest('.qa-item');
+        const rightLabel = item ? item.querySelector('label.goal-key-highlight') : null;
+        if (rightLabel) {
+          rightLabel.classList.remove('goal-key-highlight');
+          item.querySelectorAll('input[data-goal]').forEach(c => c.removeAttribute('data-prev-checked'));
+          clearItemKeyMarker(cb);
+        }
+      }
+    });
+
+    function openTranscript() {
+      document.getElementById('transcript-modal').classList.remove('hidden');
+    }
+    function closeTranscript() {
+      document.getElementById('transcript-modal').classList.add('hidden');
+    }
+
+    const activityOrder = [
+      { id: 'sec-vocab', title: '1. Vocabulary: Galactic Radar' },
+      { id: 'sec-listening', title: '2. Listening: Subspace Transmission 1.1' },
+      { id: 'sec-reading', title: '3. Reading: Captain’s Log (Stardate 47634.4)' },
+      { id: 'sec-writing', title: '4. Writing: Cadet Mission Profile' }
+    ];
+
+    function syncZoomStateBack() {
+      if (!activeZoomSecId) return;
+      const origSec = document.getElementById(activeZoomSecId);
+      const modalSec = document.querySelector('#zoom-body > section');
+      if (!origSec || !modalSec) return;
+
+      // Sync Vocabulary drag-and-drop
+      if (activeZoomSecId === 'sec-vocab') {
+        const modalCards = modalSec.querySelectorAll('.vocab-card');
+        const origCards = origSec.querySelectorAll('.vocab-card');
+        origSec.querySelectorAll('.vocab-chip').forEach(c => c.classList.remove('used', 'selected-chip'));
+        modalCards.forEach((mc, i) => {
+          const mdz = mc.querySelector('.vocab-dropzone');
+          const odz = origCards[i].querySelector('.vocab-dropzone');
+          const placed = mdz.getAttribute('data-placed');
+          odz.setAttribute('data-placed', placed);
+          odz.textContent = mdz.textContent;
+          odz.className = mdz.className;
+          ['data-prev-placed', 'data-prev-text', 'data-prev-classes'].forEach(attr => {
+            if (mdz.hasAttribute(attr)) odz.setAttribute(attr, mdz.getAttribute(attr));
+            else odz.removeAttribute(attr);
+          });
+          if (placed) {
+            const chip = origSec.querySelector('.vocab-chip[data-letter="' + placed + '"]');
+            if (chip) chip.classList.add('used');
+          }
+        });
+        const mScore = modalSec.querySelector('.vocab-score');
+        const oScore = origSec.querySelector('.vocab-score');
+        if (mScore && oScore) {
+          oScore.textContent = mScore.textContent;
+          oScore.className = mScore.className;
+        }
+      }
+
+      // Sync text inputs, checkboxes, and checker / reveal states
+      const origInputs = origSec.querySelectorAll('input');
+      const modalInputs = modalSec.querySelectorAll('input');
+      modalInputs.forEach((mi, idx) => {
+        if (!origInputs[idx]) return;
+        if (mi.type === 'checkbox') {
+          origInputs[idx].checked = mi.checked;
+          if (mi.hasAttribute('data-prev-checked')) origInputs[idx].setAttribute('data-prev-checked', mi.getAttribute('data-prev-checked'));
+          else origInputs[idx].removeAttribute('data-prev-checked');
+          const mLabel = mi.closest('label');
+          const oLabel = origInputs[idx].closest('label');
+          if (mLabel && oLabel) oLabel.classList.toggle('goal-key-highlight', mLabel.classList.contains('goal-key-highlight'));
+        } else {
+          origInputs[idx].value = mi.value;
+          origInputs[idx].classList.remove('input-ok', 'input-warn', 'input-err', 'key-filled');
+          if (mi.classList.contains('input-ok')) origInputs[idx].classList.add('input-ok');
+          if (mi.classList.contains('input-warn')) origInputs[idx].classList.add('input-warn');
+          if (mi.classList.contains('input-err')) origInputs[idx].classList.add('input-err');
+          if (mi.classList.contains('key-filled')) origInputs[idx].classList.add('key-filled');
+          ['data-prev-val', 'data-prev-state'].forEach(attr => {
+            if (mi.hasAttribute(attr)) origInputs[idx].setAttribute(attr, mi.getAttribute(attr));
+            else origInputs[idx].removeAttribute(attr);
+          });
+        }
+      });
+
+      // Sync feedback panels if present
+      const mFb = modalSec.querySelector('.writing-feedback, .listening-feedback');
+      const oFb = origSec.querySelector('.writing-feedback, .listening-feedback');
+      if (mFb && oFb) {
+        oFb.innerHTML = mFb.innerHTML;
+        oFb.className = mFb.className;
+      }
+
+      // Sync T / F button selections and key highlights
+      const origTFs = origSec.querySelectorAll('.tf-btn');
+      const modalTFs = modalSec.querySelectorAll('.tf-btn');
+      modalTFs.forEach((mb, idx) => {
+        if (origTFs[idx]) {
+          origTFs[idx].classList.toggle('selected', mb.classList.contains('selected'));
+          origTFs[idx].classList.toggle('key-answer', mb.classList.contains('key-answer'));
+        }
+      });
+      const origQaItems = origSec.querySelectorAll('.qa-item');
+      const modalQaItems = modalSec.querySelectorAll('.qa-item');
+      modalQaItems.forEach((mq, idx) => {
+        if (!origQaItems[idx]) return;
+        if (mq.hasAttribute('data-prev-tf')) origQaItems[idx].setAttribute('data-prev-tf', mq.getAttribute('data-prev-tf'));
+        else origQaItems[idx].removeAttribute('data-prev-tf');
+      });
+
+      // Sync section-level and per-item answer reveal buttons
+      const origRevBtns = origSec.querySelectorAll('.btn-reveal-one');
+      const modalRevBtns = modalSec.querySelectorAll('.btn-reveal-one');
+      modalRevBtns.forEach((mb, idx) => {
+        if (origRevBtns[idx]) origRevBtns[idx].classList.toggle('active', mb.classList.contains('active'));
+      });
+      updateSectionKeysBtn(origSec);
+    }
+
+    function openZoom(secId) {
+      const idx = activityOrder.findIndex(a => a.id === secId);
+      if (idx >= 0) openZoomByIndex(idx);
+    }
+
+    function openZoomByIndex(idx) {
+      try { if (activeZoomSecId) syncZoomStateBack(); } catch (_) {}
+      const safeIdx = (idx + activityOrder.length) % activityOrder.length;
+      const item = activityOrder[safeIdx];
+      activeZoomSecId = item.id;
+
+      const origSec = document.getElementById(item.id);
+      const clone = origSec.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.classList.remove('border-t', 'pt-1.5');
+      clone.querySelectorAll('.btn-fs-trigger').forEach(el => el.remove());
+
+      // Copy live input, checkbox values, and checker classes into clone
+      const origInputs = origSec.querySelectorAll('input');
+      const cloneInputs = clone.querySelectorAll('input');
+      origInputs.forEach((oi, i) => {
+        if (!cloneInputs[i]) return;
+        if (oi.type === 'checkbox') {
+          cloneInputs[i].checked = oi.checked;
+        } else {
+          cloneInputs[i].value = oi.value;
+        }
+      });
+
+      document.getElementById('zoom-step-badge').textContent = 'ACTIVITY ' + (safeIdx + 1) + ' / ' + activityOrder.length;
+      document.getElementById('zoom-title').textContent = item.title;
+
+      activityOrder.forEach((_, i) => {
+        const pill = document.getElementById('zpill-' + i);
+        if (!pill) return;
+        pill.className = i === safeIdx
+          ? 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#E8AE38] text-[#14181B]'
+          : 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#294863] text-[#FDFCF9] hover:bg-[#365D7D]';
+      });
+
+      const body = document.getElementById('zoom-body');
+      body.innerHTML = '';
+      body.appendChild(clone);
+      const modal = document.getElementById('zoom-modal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+
+    function stepZoom(delta) {
+      const curr = activityOrder.findIndex(a => a.id === activeZoomSecId);
+      if (curr >= 0) openZoomByIndex(curr + delta);
+    }
+
+    // Click anywhere on a Page 1 activity (including photos, empty dropzones, and text inputs) to open Fullscreen Focus Mode
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#zoom-modal, #transcript-modal, #teach-vocab-modal')) return;
+      const sec = e.target.closest('#main-spread section[id^="sec-"]');
+      if (!sec) return;
+      const clickedTextInput = e.target.closest('input[type="text"], input:not([type])');
+      if (clickedTextInput) {
+        const origInputs = Array.from(sec.querySelectorAll('input'));
+        const targetIdx = origInputs.indexOf(clickedTextInput);
+        clickedTextInput.blur();
+        openZoom(sec.id);
+        if (targetIdx >= 0) {
+          const zoomedInputs = document.querySelectorAll('#zoom-body input');
+          if (zoomedInputs[targetIdx]) {
+            zoomedInputs[targetIdx].focus();
+          }
+        }
+        return;
+      }
+      if (e.target.closest('button, input[type="checkbox"], select, textarea, label, a, .vocab-chip, .vocab-dropzone, .tf-btn, .btn-reveal-one, [onclick]')) return;
+      const sel = window.getSelection ? window.getSelection().toString().trim() : '';
+      if (sel.length > 0) return;
+      openZoom(sec.id);
+    });
+
+    function closeZoom() {
+      try { syncZoomStateBack(); } catch (_) {}
+      activeZoomSecId = null;
+      const modal = document.getElementById('zoom-modal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+
+    // Smartboard touch/pen fallback: tolerates IR touchscreens' 5-35px jitter, pointercancel on touchMove, and 0.4-0.8s press-and-hold
+    (function setupSmartboardTouchTap() {
+      let lastNativeClickAt = 0;
+      let lastSynthClickAt = 0;
+      let touchTap = null;
+      let penTap = null;
+
+      function scheduleTapFallback(tap, endX, endY) {
+        const upTime = Date.now();
+        const dist = Math.hypot(endX - tap.x, endY - tap.y);
+        const maxD = typeof tap.maxDist === 'number' ? tap.maxDist : dist;
+        if (dist <= 36 && maxD <= 45 && (upTime - tap.time) < 2500) {
+          setTimeout(() => {
+            if (lastNativeClickAt < upTime - 25 && tap.el && tap.el.isConnected) {
+              lastSynthClickAt = Date.now();
+              tap.el.click();
+            }
+          }, 80);
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.isTrusted) {
+          if (Date.now() - lastSynthClickAt < 450) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return;
+          }
+          lastNativeClickAt = Date.now();
+        }
+      }, true);
+
+      // 1. Touch Events (captures IR touch jitter + hold even when browser fires pointercancel!)
+      document.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) { touchTap = null; return; }
+        if (e.target.closest('.vocab-chip')) return;
+        const tapEl = e.target.closest('button, input, label, [onclick], .vocab-dropzone, .tf-btn, .btn-reveal-one, #main-spread section[id^="sec-"]');
+        if (!tapEl) return;
+        const t = e.touches[0];
+        touchTap = { x: t.clientX, y: t.clientY, maxDist: 0, el: tapEl, time: Date.now() };
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (!touchTap || !e.touches || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const d = Math.hypot(t.clientX - touchTap.x, t.clientY - touchTap.y);
+        if (d > touchTap.maxDist) touchTap.maxDist = d;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (!touchTap) return;
+        const tap = touchTap;
+        touchTap = null;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        scheduleTapFallback(tap, t.clientX, t.clientY);
+      }, { passive: true });
+
+      document.addEventListener('touchcancel', () => {
+        touchTap = null;
+      }, { passive: true });
+
+      // 2. Stylus / Pen Pointer Events fallback
+      document.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'pen') return;
+        if (e.target.closest('.vocab-chip')) return;
+        const tapEl = e.target.closest('button, input, label, [onclick], .vocab-dropzone, .tf-btn, .btn-reveal-one, #main-spread section[id^="sec-"]');
+        if (!tapEl) return;
+        penTap = { x: e.clientX, y: e.clientY, maxDist: 0, el: tapEl, time: Date.now() };
+      }, { passive: true });
+
+      document.addEventListener('pointerup', (e) => {
+        if (e.pointerType !== 'pen' || !penTap) return;
+        const tap = penTap;
+        penTap = null;
+        scheduleTapFallback(tap, e.clientX, e.clientY);
+      }, { passive: true });
+
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target.closest('input, textarea')) return;
+        if (e.target.closest('button, .ox-badge, h2, .vocab-card, .vocab-dropzone, #main-spread section[id^="sec-"]')) {
+          e.preventDefault();
+        }
+      });
+    })();
+
+    function toggleAnswerKeys() {
+      document.body.classList.toggle('show-keys');
+      const active = document.body.classList.contains('show-keys');
+      const label = active ? 'On' : 'Off';
+      document.getElementById('keys-state').textContent = label;
+      const zState = document.getElementById('zoom-keys-state');
+      if (zState) zState.textContent = label;
+
+      document.querySelectorAll('#main-spread section, #zoom-body > section').forEach(sec => {
+        sec.querySelectorAll('.qa-item').forEach(item => setItemKeyState(item, active));
+        updateSectionKeysBtn(sec);
+      });
+    }
+
+    /* =================================================================== */
+    /* OFFLINE SMART GRAMMAR & SPELLING CHECKER (WRITING & LISTENING)      */
+    /* =================================================================== */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function editDistance(a, b) {
+      a = a.toLowerCase();
+      b = b.toLowerCase();
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+            dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + 1);
+          }
+        }
+      }
+      return dp[m][n];
+    }
+
+    function setInputState(inp, state) {
+      inp.classList.remove('input-ok', 'input-warn', 'input-err');
+      if (state) inp.classList.add('input-' + state);
+    }
+
+    function checkListening(btn) {
+      const wrap = btn.closest('.sec-listening-wrap');
+      if (!wrap) return;
+      const fb = wrap.querySelector('.listening-feedback');
+      const inputs = wrap.querySelectorAll('.listening-card input[data-expected]');
+      let correctCount = 0;
+      const tips = [];
+
+      inputs.forEach(inp => {
+        const raw = inp.value.trim();
+        const expectedList = inp.getAttribute('data-expected').split('|');
+        const bestFix = inp.getAttribute('data-fix');
+        const label = inp.getAttribute('data-label');
+
+        if (!raw) {
+          setInputState(inp, 'err');
+          tips.push(`<div class="flex items-center justify-between gap-2"><span><strong>${label}:</strong> Left blank. Listen and fill in.</span></div>`);
+          return;
+        }
+
+        const lower = raw.toLowerCase();
+        if (expectedList.includes(lower)) {
+          setInputState(inp, 'ok');
+          correctCount++;
+        } else {
+          const dist = Math.min(...expectedList.map(exp => editDistance(lower, exp)));
+          if (dist <= 2) {
+            setInputState(inp, 'warn');
+            tips.push(`<div class="flex flex-wrap items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-[#C8922A]"><span><strong>${label}:</strong> Spelling fix for “<em>${escapeHtml(raw)}</em>” ➔ <strong class="text-[#3B6248]">${escapeHtml(bestFix)}</strong></span><button onclick="applyListeningFix(this, '${escapeHtml(label)}', '${escapeHtml(bestFix)}')" class="px-2 py-0.5 rounded bg-[#C8922A] text-[#14181B] font-bold cursor-pointer">✨ Fix</button></div>`);
+          } else {
+            setInputState(inp, 'err');
+            tips.push(`<div><strong>${label}:</strong> “<em>${escapeHtml(raw)}</em>” did not match Track 1.1. Try listening again.</div>`);
+          }
+        }
+      });
+
+      const rightGoal = wrap.querySelector('input[data-goal="right"]');
+      const wrongGoal = wrap.querySelector('input[data-goal="wrong"]');
+      if (rightGoal && rightGoal.checked && !(wrongGoal && wrongGoal.checked)) {
+        correctCount++;
+      } else {
+        tips.push(`<div><strong>e) Mission Goal:</strong> Tick the correct mission goal (<em>Explore an ancient outpost</em>).</div>`);
+      }
+
+      fb.classList.remove('hidden');
+      if (correctCount === 5) {
+        fb.innerHTML = `<div class="text-[#3B6248] font-bold">✓ Well done! All Mission Data Card items are correct (5 / 5).</div>`;
+      } else {
+        fb.innerHTML = `<div class="font-bold text-[#1D3347]">Score: ${correctCount} / 5</div>` + tips.join('');
+      }
+    }
+
+    function applyListeningFix(btn, label, fixText) {
+      const wrap = btn.closest('.sec-listening-wrap');
+      if (!wrap) return;
+      const inp = wrap.querySelector('input[data-label="' + label + '"]');
+      if (inp) {
+        inp.value = fixText;
+        setInputState(inp, 'ok');
+      }
+      const checkBtn = wrap.querySelector('button[onclick*="checkListening"]');
+      if (checkBtn) checkListening(checkBtn);
+    }
+
+    // Grade 7 Writing Rules & Dictionaries
+    const planetMap = {
+      'jüpiter': 'Jupiter', 'jupiter': 'Jupiter', 'jupter': 'Jupiter',
+      'satürn': 'Saturn', 'saturn': 'Saturn', 'satern': 'Saturn',
+      'merkür': 'Mercury', 'mercury': 'Mercury', 'merkur': 'Mercury',
+      'venüs': 'Venus', 'venus': 'Venus',
+      'neptün': 'Neptune', 'neptune': 'Neptune', 'neptun': 'Neptune',
+      'uranüs': 'Uranus', 'uranus': 'Uranus',
+      'plüton': 'Pluto', 'pluto': 'Pluto',
+      'mars': 'Mars', 'earth': 'Earth', 'dünya': 'Earth',
+      'tatooine': 'Tatooine', 'tatoine': 'Tatooine', 'tatouine': 'Tatooine', 'tatovine': 'Tatooine',
+      'hoth': 'Hoth', 'endor': 'Endor', 'mustafar': 'Mustafar', 'naboo': 'Naboo',
+      'vulcan': 'Vulcan', 'kepler': 'Kepler-16b', 'kepler 16b': 'Kepler-16b', 'kepler-16b': 'Kepler-16b',
+      'the moon': 'the Moon', 'moon': 'the Moon', 'ay': 'the Moon'
+    };
+
+    const commonSpaceDestinations = {
+      'world': 'a new world', 'planet': 'a new planet', 'galaxy': 'a distant galaxy',
+      'star': 'a distant star', 'station': 'a space station', 'outpost': 'an ancient outpost',
+      'universe': 'another universe', 'cosmos': 'the cosmos', 'space': 'deep space',
+      'outer rim': 'the Outer Rim', 'uzay': 'deep space', 'gezegen': 'a new planet',
+      'galaksi': 'a distant galaxy', 'yıldız': 'a distant star', 'istasyon': 'a space station',
+      'dünya': 'Earth'
+    };
+
+    const compFixes = {
+      'good': 'better', 'gooder': 'better', 'more good': 'better', 'best': 'better',
+      'bad': 'worse', 'badder': 'worse', 'more bad': 'worse', 'worst': 'worse',
+      'far': 'farther', 'farer': 'farther', 'more far': 'farther', 'farthest': 'farther',
+      'big': 'bigger', 'biger': 'bigger', 'more big': 'bigger', 'more bigger': 'bigger', 'biggest': 'bigger',
+      'hot': 'hotter', 'hoter': 'hotter', 'more hot': 'hotter', 'more hotter': 'hotter', 'hottest': 'hotter',
+      'cold': 'colder', 'more cold': 'colder', 'more colder': 'colder', 'coldest': 'colder',
+      'small': 'smaller', 'more small': 'smaller', 'more smaller': 'smaller', 'smallest': 'smaller',
+      'large': 'larger', 'more large': 'larger', 'more larger': 'larger', 'largest': 'larger',
+      'dry': 'drier', 'dryer': 'drier', 'dryier': 'drier', 'driest': 'drier',
+      'rocky': 'rockier', 'rockyer': 'rockier', 'rockiest': 'rockier',
+      'heavy': 'heavier', 'heavyer': 'heavier', 'heaviest': 'heavier',
+      'bright': 'brighter', 'more bright': 'brighter', 'brightest': 'brighter',
+      'dark': 'darker', 'more dark': 'darker', 'darkest': 'darker',
+      'warm': 'warmer', 'more warm': 'warmer', 'warmest': 'warmer',
+      'close': 'closer', 'more close': 'closer', 'closest': 'closer',
+      'fast': 'faster', 'more fast': 'faster', 'more faster': 'faster', 'fastest': 'faster',
+      'slow': 'slower', 'more slow': 'slower', 'slowest': 'slower',
+      'new': 'newer', 'old': 'older', 'safe': 'safer', 'high': 'higher', 'low': 'lower',
+      'dangerous': 'more dangerous', 'dangerouser': 'more dangerous',
+      'interesting': 'more interesting', 'interestinger': 'more interesting',
+      'beautiful': 'more beautiful', 'beautifuler': 'more beautiful',
+      'exciting': 'more exciting', 'excitinger': 'more exciting',
+      'mysterious': 'more mysterious', 'amazing': 'more amazing',
+      'peaceful': 'more peaceful', 'crowded': 'more crowded',
+      'expensive': 'more expensive', 'comfortable': 'more comfortable',
+      'colorful': 'more colorful', 'colourful': 'more colourful', 'famous': 'more famous'
+    };
+
+    const validComps = new Set([
+      'better', 'worse', 'farther', 'further', 'bigger', 'hotter', 'colder', 'smaller', 'larger',
+      'drier', 'rockier', 'heavier', 'brighter', 'darker', 'warmer', 'closer', 'faster', 'slower',
+      'newer', 'older', 'safer', 'higher', 'lower', 'cooler', 'quieter', 'cleaner', 'wider', 'redder',
+      'more dangerous', 'more interesting', 'more beautiful', 'more exciting', 'more mysterious',
+      'more amazing', 'more peaceful', 'more crowded', 'more expensive', 'more comfortable',
+      'more colorful', 'more colourful', 'more famous', 'more modern', 'more rocky', 'less dangerous'
+    ]);
+
+    const baseVerbFixes = {
+      'am': 'be', 'is': 'be', 'are': 'be',
+      'went': 'go', 'goes': 'go', 'going': 'go',
+      'saw': 'see', 'sees': 'see', 'seeing': 'see',
+      'explored': 'explore', 'explores': 'explore', 'exploring': 'explore',
+      'discovered': 'discover', 'discovers': 'discover', 'discovering': 'discover',
+      'landed': 'land', 'lands': 'land', 'landing': 'land',
+      'scanned': 'scan', 'scans': 'scan', 'scanning': 'scan',
+      'built': 'build', 'builds': 'build', 'building': 'build',
+      'flew': 'fly', 'flies': 'fly', 'flying': 'fly',
+      'found': 'find', 'finds': 'find', 'finding': 'find',
+      'met': 'meet', 'meets': 'meet', 'meeting': 'meet',
+      'visited': 'visit', 'visits': 'visit', 'visiting': 'visit',
+      'drove': 'drive', 'drives': 'drive', 'driving': 'drive',
+      'made': 'make', 'makes': 'make', 'making': 'make',
+      'took': 'take', 'takes': 'take', 'taking': 'take',
+      'repaired': 'repair', 'repairs': 'repair', 'repairing': 'repair',
+      'helped': 'help', 'helps': 'help', 'helping': 'help',
+      'traveled': 'travel', 'travelled': 'travel', 'travels': 'travel', 'traveling': 'travel', 'travelling': 'travel',
+      'looked': 'look', 'looks': 'look', 'looking': 'look',
+      'studied': 'study', 'studies': 'study', 'studying': 'study',
+      'played': 'play', 'plays': 'play', 'playing': 'play',
+      'wrote': 'write', 'writes': 'write', 'writing': 'write',
+      'walked': 'walk', 'walks': 'walk', 'walking': 'walk',
+      'talked': 'talk', 'talks': 'talk', 'talking': 'talk'
+    };
+
+    const grade7Lexicon = [
+      'explore', 'discover', 'travel', 'visit', 'scan', 'build', 'repair', 'fly', 'drive', 'land',
+      'meet', 'help', 'study', 'search', 'collect', 'take', 'bring', 'find', 'see', 'look', 'write',
+      'live', 'stay', 'walk', 'talk', 'speak', 'learn', 'check', 'protect', 'save', 'make', 'play',
+      'planet', 'planets', 'starship', 'spaceship', 'rocket', 'shuttle', 'rover', 'droid', 'robot',
+      'galaxy', 'space', 'universe', 'cosmos', 'orbit', 'gravity', 'atmosphere', 'moon', 'sun', 'suns',
+      'star', 'stars', 'alien', 'aliens', 'crew', 'captain', 'pilot', 'officer', 'astronaut', 'scientist',
+      'outpost', 'station', 'base', 'canyon', 'desert', 'surface', 'rock', 'rocks', 'ice', 'water',
+      'scanner', 'engine', 'engines', 'shield', 'radar', 'map', 'photo', 'photos', 'sample', 'samples',
+      'new', 'ancient', 'old', 'distant', 'mystery', 'mysterious', 'friendly', 'fast', 'safe', 'safely',
+      'with', 'from', 'around', 'across', 'inside', 'about', 'there', 'here', 'today', 'tomorrow',
+      'friend', 'friends', 'team', 'mission', 'world', 'worlds', 'earth', 'mars', 'jupiter', 'saturn'
+    ];
+
+    const commonTypoOverrides = {
+      'explroe': 'explore', 'exlore': 'explore', 'explre': 'explore', 'discovr': 'discover', 'disover': 'discover',
+      'planett': 'planet', 'palnet': 'planet', 'starshpi': 'starship', 'droyd': 'droid', 'astronot': 'astronaut',
+      'roket': 'rocket', 'spase': 'space', 'alines': 'aliens', 'frend': 'friend', 'galxy': 'galaxy',
+      'outpst': 'outpost', 'scann': 'scan', 'atmsphere': 'atmosphere', 'grvity': 'gravity', 'travle': 'travel',
+      'wrold': 'world', 'wrld': 'world', 'wordl': 'world', 'worl': 'world',
+      'eart': 'earth', 'erth': 'earth', 'mras': 'mars', 'mooon': 'moon',
+      'univerce': 'universe', 'staton': 'station', 'canyn': 'canyon', 'desrt': 'desert',
+      'traevl': 'travel', 'trvel': 'travel', 'visti': 'visit', 'vsit': 'visit'
+    };
+
+    function checkWriting(btn) {
+      const wrap = btn.closest('.sec-writing-wrap');
+      if (!wrap) return;
+      const fb = wrap.querySelector('.writing-feedback');
+
+      const nameInp = wrap.querySelector('input[data-field="cadet-name"]');
+      const stationInp = wrap.querySelector('input[data-field="station"]');
+      const planetInp = wrap.querySelector('input[data-field="planet"]');
+      const compInp = wrap.querySelector('input[data-field="comparative"]');
+      const futureInp = wrap.querySelector('input[data-field="future-action"]');
+
+      const issues = [];
+
+      // 1. Cadet Name
+      const rawName = nameInp.value.trim();
+      if (!rawName) {
+        setInputState(nameInp, 'warn');
+        issues.push({ field: 'cadet-name', label: 'Cadet Name', msg: 'Please enter your name.', fix: null });
+      } else if (/^[a-zçğıöşü]/.test(rawName)) {
+        const capName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
+        setInputState(nameInp, 'warn');
+        issues.push({ field: 'cadet-name', label: 'Cadet Name', msg: 'Names should start with a capital letter.', fix: capName });
+      } else {
+        setInputState(nameInp, 'ok');
+      }
+
+      // 2. Chosen Station
+      const rawStation = stationInp.value.trim();
+      const stations = ['Captain', 'Science Officer', 'Rebel Pilot', 'Droid Engineer'];
+      const validCustomRoles = new Set([
+        'commander', 'navigator', 'engineer', 'pilot', 'medic', 'explorer',
+        'astronaut', 'scientist', 'captain', 'science officer', 'rebel pilot', 'droid engineer'
+      ]);
+      if (!rawStation) {
+        setInputState(stationInp, 'warn');
+        issues.push({ field: 'station', label: 'Chosen Station', msg: 'Choose a crew role (e.g. Captain, Science Officer, Rebel Pilot, Droid Engineer).', fix: 'Science Officer' });
+      } else {
+        const exactSt = stations.find(s => s.toLowerCase() === rawStation.toLowerCase());
+        if (exactSt) {
+          if (rawStation !== exactSt) {
+            setInputState(stationInp, 'warn');
+            issues.push({ field: 'station', label: 'Chosen Station', msg: 'Role titles should start with a capital letter.', fix: exactSt });
+          } else {
+            setInputState(stationInp, 'ok');
+          }
+        } else {
+          let bestSt = null, bestD = 99;
+          stations.forEach(s => {
+            const d = editDistance(rawStation, s);
+            if (d < bestD) { bestD = d; bestSt = s; }
+          });
+          if (bestD <= 3 && bestSt) {
+            setInputState(stationInp, 'warn');
+            issues.push({ field: 'station', label: 'Chosen Station', msg: `Spelling typo detected ("${escapeHtml(rawStation)}").`, fix: bestSt });
+          } else if (validCustomRoles.has(rawStation.toLowerCase())) {
+            if (/^[a-zçğıöşü]/.test(rawStation)) {
+              const capSt = rawStation.charAt(0).toUpperCase() + rawStation.slice(1);
+              setInputState(stationInp, 'warn');
+              issues.push({ field: 'station', label: 'Chosen Station', msg: 'Role titles should start with a capital letter.', fix: capSt });
+            } else {
+              setInputState(stationInp, 'ok');
+            }
+          } else {
+            setInputState(stationInp, 'warn');
+            issues.push({ field: 'station', label: 'Chosen Station', msg: 'Choose a crew role (e.g. Captain, Science Officer, Rebel Pilot, Droid Engineer).', fix: 'Science Officer' });
+          }
+        }
+      }
+
+      // 3. Sentence a) Planet
+      let rawPlanet = planetInp.value.trim().replace(/[.!?]+$/, '').trim();
+      if (!rawPlanet) {
+        setInputState(planetInp, 'err');
+        issues.push({ field: 'planet', label: 'Sentence a) Destination', msg: 'Write a planet or destination (e.g. Mars, Jupiter, Tatooine).', fix: 'Mars' });
+      } else {
+        let cleaned = rawPlanet.replace(/^the\s+/i, '');
+        const lowerPl = rawPlanet.toLowerCase();
+        const lowerClean = cleaned.toLowerCase();
+        const properNoThePlanets = new Set(['mars', 'earth', 'jupiter', 'saturn', 'mercury', 'venus', 'neptune', 'uranus', 'pluto', 'tatooine', 'hoth', 'endor', 'mustafar', 'naboo', 'vulcan', 'kepler-16b', 'kepler', 'kepler 16b']);
+
+        if (planetMap[lowerPl]) {
+          const targetPl = planetMap[lowerPl];
+          if (rawPlanet !== targetPl) {
+            setInputState(planetInp, 'warn');
+            issues.push({ field: 'planet', label: 'Sentence a) Destination', msg: `Planet name should use proper English spelling and capitalization: <strong>${targetPl}</strong>.`, fix: targetPl });
+          } else {
+            setInputState(planetInp, 'ok');
+          }
+        } else if (commonSpaceDestinations[lowerPl]) {
+          const target = commonSpaceDestinations[lowerPl];
+          setInputState(planetInp, 'warn');
+          issues.push({ field: 'planet', label: 'Sentence a) Destination', msg: `After "travel to", use <strong>${target}</strong> (or a planet name like Mars, Jupiter) instead of bare "${escapeHtml(rawPlanet)}".`, fix: target });
+        } else if (/^(a|an|the|another|my|deep)\s+/i.test(rawPlanet)) {
+          if (/^the\s+/i.test(rawPlanet) && properNoThePlanets.has(lowerClean) && planetMap[lowerClean]) {
+            setInputState(planetInp, 'warn');
+            issues.push({ field: 'planet', label: 'Sentence a) Destination', msg: 'Do not use "the" before proper planet names.', fix: planetMap[lowerClean] });
+          } else {
+            const pWords = rawPlanet.split(/\s+/);
+            let changed = false;
+            const fixedPWords = pWords.map(w => {
+              const cleanTok = w.replace(/[^a-zA-Z'-]/g, '');
+              const lowTok = cleanTok.toLowerCase();
+              if (!lowTok) return w;
+              if (commonTypoOverrides[lowTok]) {
+                changed = true;
+                let corr = commonTypoOverrides[lowTok];
+                if (corr === 'moon' || corr === 'earth' || corr === 'mars') corr = corr.charAt(0).toUpperCase() + corr.slice(1);
+                return w.replace(cleanTok, corr);
+              }
+              if (planetMap[lowTok] && planetMap[lowTok] !== 'the Moon') {
+                if (w !== planetMap[lowTok]) changed = true;
+                return planetMap[lowTok];
+              }
+              if (lowTok === 'moon') {
+                if (cleanTok !== 'Moon') changed = true;
+                return w.replace(cleanTok, 'Moon');
+              }
+              if (lowTok.length >= 4 && !grade7Lexicon.includes(lowTok)) {
+                let bestLex = null, bestLD = 99;
+                grade7Lexicon.forEach(lw => {
+                  const d = editDistance(lowTok, lw);
+                  if (d < bestLD) { bestLD = d; bestLex = lw; }
+                });
+                if (bestLD === 1 && bestLex) {
+                  changed = true;
+                  return w.replace(cleanTok, bestLex);
+                }
+              }
+              return w;
+            });
+            const fixedPhrase = fixedPWords.join(' ');
+            if (changed && fixedPhrase !== rawPlanet) {
+              setInputState(planetInp, 'warn');
+              issues.push({ field: 'planet', label: 'Sentence a) Destination', msg: `Spelling fix: "<strong>${escapeHtml(rawPlanet)}</strong>" ➔ <strong>${escapeHtml(fixedPhrase)}</strong>.`, fix: fixedPhrase });
+            } else {
+              setInputState(planetInp, 'ok');
+            }
+          }
+        } else {
+          // Single-word typo check BEFORE falling back to capitalization
+          let matchedDestKey = null;
+          if (commonTypoOverrides[lowerClean] && commonSpaceDestinations[commonTypoOverrides[lowerClean]]) {
+            matchedDestKey = commonTypoOverrides[lowerClean];
+          } else {
+            let bestDK = null, bestDD = 99;
+            Object.keys(commonSpaceDestinations).forEach(k => {
+              if (k.includes(' ')) return;
+              const d = editDistance(lowerClean, k);
+              if (d < bestDD) { bestDD = d; bestDK = k; }
+            });
+            if (bestDD === 1 && bestDK) matchedDestKey = bestDK;
+          }
+
+          if (matchedDestKey) {
+            const targetPhrase = commonSpaceDestinations[matchedDestKey];
+            setInputState(planetInp, 'warn');
+            issues.push({
+              field: 'planet',
+              label: 'Sentence a) Destination',
+              msg: `Spelling typo: "<strong>${escapeHtml(rawPlanet)}</strong>" ➔ "<strong>${matchedDestKey}</strong>". After "travel to", write <strong>${targetPhrase}</strong>.`,
+              fix: targetPhrase
+            });
+          } else {
+            let bestPl = null, bestPD = 99;
+            Object.values(planetMap).forEach(p => {
+              const d = editDistance(lowerClean, p.toLowerCase());
+              if (d < bestPD) { bestPD = d; bestPl = p; }
+            });
+            if (bestPD > 0 && bestPD <= 2 && bestPl) {
+              setInputState(planetInp, 'warn');
+              issues.push({ field: 'planet', label: 'Sentence a) Destination', msg: `Did you mean <strong>${bestPl}</strong> instead of "${escapeHtml(rawPlanet)}"?`, fix: bestPl });
+            } else {
+              let lexWord = commonTypoOverrides[lowerClean] || null;
+              if (!lexWord && lowerClean.length >= 4 && !grade7Lexicon.includes(lowerClean)) {
+                let bestLex = null, bestLD = 99;
+                grade7Lexicon.forEach(lw => {
+                  const d = editDistance(lowerClean, lw);
+                  if (d < bestLD) { bestLD = d; bestLex = lw; }
+                });
+                if (bestLD === 1 && bestLex) lexWord = bestLex;
+              }
+              if (lexWord) {
+                const capLex = lexWord.charAt(0).toUpperCase() + lexWord.slice(1);
+                setInputState(planetInp, 'warn');
+                issues.push({ field: 'planet', label: 'Sentence a) Destination', msg: `Spelling fix: "<strong>${escapeHtml(rawPlanet)}</strong>" ➔ <strong>${capLex}</strong>.`, fix: capLex });
+              } else if (/^[a-zçğıöşü]/.test(rawPlanet)) {
+                const cap = rawPlanet.charAt(0).toUpperCase() + rawPlanet.slice(1);
+                setInputState(planetInp, 'warn');
+                issues.push({ field: 'planet', label: 'Sentence a) Destination', msg: 'Planet names start with a capital letter.', fix: cap });
+              } else {
+                setInputState(planetInp, 'ok');
+              }
+            }
+          }
+        }
+      }
+
+      // 4. Sentence b) Comparative
+      const rawComp = compInp.value.trim();
+      if (!rawComp) {
+        setInputState(compInp, 'err');
+        issues.push({ field: 'comparative', label: 'Sentence b) Comparative', msg: 'Write a comparative adjective (e.g. hotter, colder, bigger, more mysterious).', fix: 'hotter' });
+      } else {
+        let compClean = rawComp.toLowerCase().replace(/\s+than$/i, '').replace(/^the\s+/i, '').trim();
+        if (/\s+than$/i.test(rawComp)) {
+          const fixed = compFixes[compClean] || compClean;
+          setInputState(compInp, 'warn');
+          issues.push({ field: 'comparative', label: 'Sentence b) Comparative', msg: '"than" is already printed after the blank; no need to write it again.', fix: fixed });
+        } else if (compFixes[compClean]) {
+          const fixed = compFixes[compClean];
+          let reason = 'Let’s fix the comparative form:';
+          if (/^more\s+/i.test(compClean)) reason = 'Do not use "more" together with short adjectives ending in "-er".';
+          else if (/^(the\s+)?(biggest|hottest|coldest|largest|smallest|best|worst|farthest)$/i.test(rawComp)) reason = 'When comparing two planets, use Comparative (-er), not Superlative (-est).';
+          setInputState(compInp, 'err');
+          issues.push({ field: 'comparative', label: 'Sentence b) Comparative', msg: `${reason} Use <strong>${fixed}</strong>.`, fix: fixed });
+        } else if (validComps.has(compClean)) {
+          setInputState(compInp, 'ok');
+        } else {
+          // Fuzzy check against validComps & compFixes
+          let bestC = null, bestCD = 99;
+          validComps.forEach(vc => {
+            const d = editDistance(compClean, vc);
+            if (d < bestCD) { bestCD = d; bestC = vc; }
+          });
+          if (bestCD <= 2 && bestC) {
+            setInputState(compInp, 'warn');
+            issues.push({ field: 'comparative', label: 'Sentence b) Comparative', msg: `Possible spelling typo: "${escapeHtml(rawComp)}" ➔ <strong>${bestC}</strong>.`, fix: bestC });
+          } else {
+            setInputState(compInp, 'ok');
+          }
+        }
+      }
+
+      // 5. Sentence c) Future "I will ..."
+      const rawFut = futureInp.value.trim();
+      if (!rawFut) {
+        setInputState(futureInp, 'err');
+        issues.push({ field: 'future-action', label: 'Sentence c) Future Plan', msg: 'Continue after "I will" with a base verb (V1), e.g. explore the canyon.', fix: 'explore the planet' });
+      } else {
+        let fixedFut = rawFut;
+        const notes = [];
+
+        // Remove duplicate "I will" / "will"
+        if (/^(i\s+will|will)\s+/i.test(fixedFut)) {
+          fixedFut = fixedFut.replace(/^(i\s+will|will)\s+/i, '');
+          notes.push('"I will" is already printed at the start.');
+        }
+        // Remove "to " after will
+        if (/^to\s+/i.test(fixedFut)) {
+          fixedFut = fixedFut.replace(/^to\s+/i, '');
+          notes.push('Do not use "to" right after "will".');
+        }
+
+        // Clean trailing punctuation since period is printed outside
+        fixedFut = fixedFut.replace(/[.!?]+$/, '').trim();
+
+        // Check first verb form (past / -ing / -s)
+        const words = fixedFut.split(/\s+/);
+        if (words.length > 0 && words[0]) {
+          const w0Lower = words[0].toLowerCase();
+          if (baseVerbFixes[w0Lower]) {
+            const v1 = baseVerbFixes[w0Lower];
+            words[0] = v1;
+            notes.push(`After "will", use the base verb (V1): <strong>${escapeHtml(w0Lower)} ➔ ${v1}</strong>.`);
+          }
+        }
+
+        // Token-level spellcheck for obvious typos
+        for (let i = 0; i < words.length; i++) {
+          const cleanTok = words[i].replace(/[^a-zA-Z'-]/g, '');
+          const lowTok = cleanTok.toLowerCase();
+          if (!lowTok || lowTok.length < 4) continue;
+          if (commonTypoOverrides[lowTok]) {
+            const corr = commonTypoOverrides[lowTok];
+            notes.push(`Spelling fix: <strong>${escapeHtml(cleanTok)} ➔ ${corr}</strong>.`);
+            words[i] = words[i].replace(cleanTok, corr);
+            continue;
+          }
+          if (grade7Lexicon.includes(lowTok) || /^[A-Z]/.test(cleanTok)) continue;
+          let bestLex = null, bestLD = 99;
+          grade7Lexicon.forEach(lw => {
+            const d = editDistance(lowTok, lw);
+            if (d < bestLD) { bestLD = d; bestLex = lw; }
+          });
+          if (bestLD === 1 && bestLex) {
+            notes.push(`Spelling fix: <strong>${escapeHtml(cleanTok)} ➔ ${bestLex}</strong>.`);
+            words[i] = words[i].replace(cleanTok, bestLex);
+          }
+        }
+
+        // Lowercase first letter after "I will ..." unless it's "I"
+        if (words.length > 0 && words[0] !== 'I' && /^[A-Z]/.test(words[0])) {
+          words[0] = words[0].charAt(0).toLowerCase() + words[0].slice(1);
+        }
+
+        fixedFut = words.join(' ').trim();
+
+        // Missing "to" after motion verbs (e.g., "travel the moon" -> "travel to the Moon")
+        const motionMatch = fixedFut.match(/^(travel|go|fly|return|journey)\s+(?!to\b|around\b|across\b|through\b|into\b|in\b|on\b|with\b|by\b|from\b|near\b|towards?\b|over\b|far\b|fast\b|safely\b|back\b|there\b|here\b|home\b|abroad\b)(.+)$/i);
+        if (motionMatch) {
+          fixedFut = motionMatch[1] + ' to ' + motionMatch[2];
+          notes.push(`Use "<strong>to</strong>" after "<strong>${escapeHtml(motionMatch[1].toLowerCase())}</strong>" before a destination.`);
+        }
+
+        // Missing "the" before bare moon / bare world after "to"
+        if (/\bto\s+moon\b/i.test(fixedFut)) {
+          fixedFut = fixedFut.replace(/\bto\s+moon\b/gi, 'to the Moon');
+          notes.push('Write "the Moon" with "the" and a capital M.');
+        }
+        if (/\bto\s+world\b/i.test(fixedFut)) {
+          fixedFut = fixedFut.replace(/\bto\s+world\b/gi, 'to a new world');
+          notes.push('Use "to a new world" instead of bare "to world".');
+        }
+
+        // Proper celestial capitalization inside Sentence c)
+        let capChanged = false;
+        if (/\bthe\s+moon\b/.test(fixedFut)) {
+          fixedFut = fixedFut.replace(/\bthe\s+moon\b/g, 'the Moon');
+          capChanged = true;
+        }
+        const properBodies = {
+          'earth': 'Earth', 'mars': 'Mars', 'jupiter': 'Jupiter', 'saturn': 'Saturn',
+          'mercury': 'Mercury', 'venus': 'Venus', 'neptune': 'Neptune', 'uranus': 'Uranus',
+          'pluto': 'Pluto', 'tatooine': 'Tatooine', 'kepler-16b': 'Kepler-16b'
+        };
+        fixedFut = fixedFut.replace(/\b(earth|mars|jupiter|saturn|mercury|venus|neptune|uranus|pluto|tatooine|kepler-16b)\b/g, (m) => {
+          const target = properBodies[m];
+          if (target && m !== target) {
+            capChanged = true;
+            return target;
+          }
+          return m;
+        });
+        if (capChanged) {
+          notes.push('Capitalize planet and celestial body names.');
+        }
+
+        if (notes.length > 0 || fixedFut !== rawFut) {
+          setInputState(futureInp, 'warn');
+          issues.push({
+            field: 'future-action',
+            label: 'Sentence c) Future Plan',
+            msg: notes.length ? notes.join(' ') : 'Start the phrase after "I will" with a lowercase letter.',
+            fix: fixedFut
+          });
+        } else {
+          setInputState(futureInp, 'ok');
+        }
+      }
+
+      fb.classList.remove('hidden');
+      const fixableIssues = issues.filter(it => it.fix !== null);
+
+      if (issues.length === 0) {
+        fb.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 text-[#3B6248] font-bold"><span>✓ Great! All spelling and grammar look accurate.</span><button onclick="speakStudentLog(this)" class="px-2.5 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[11px] font-bold cursor-pointer">🔊 Listen to My Log</button></div>`;
+      } else {
+        const rows = issues.map(it => {
+          const fixBtn = it.fix !== null
+            ? `<button onclick="applyWritingFix(this, '${it.field}', '${escapeHtml(it.fix).replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-[#C8922A] text-[#14181B] font-bold cursor-pointer shrink-0 hover:opacity-90">✨ Fix: ${escapeHtml(it.fix)}</button>`
+            : '';
+          return `<div class="flex flex-wrap items-center justify-between gap-2 bg-white px-2 py-1 rounded border border-[#CFD8E0]"><span><strong class="text-[#1D3347]">${it.label}:</strong> ${it.msg}</span>${fixBtn}</div>`;
+        }).join('');
+
+        const fixAllBtn = fixableIssues.length > 1
+          ? `<button onclick="fixAllWriting(this)" class="px-2.5 py-0.5 rounded bg-[#3B6248] text-white font-bold cursor-pointer hover:opacity-90">✨ Fix All</button>`
+          : '';
+
+        fb.innerHTML = `<div class="flex items-center justify-between gap-2 mb-1"><span class="font-bold text-[#C84B24]">${issues.length} suggestion${issues.length > 1 ? 's' : ''} found:</span>${fixAllBtn}</div>` + rows;
+      }
+    }
+
+    function applyWritingFix(btn, field, fixVal) {
+      const wrap = btn.closest('.sec-writing-wrap');
+      if (!wrap) return;
+      const inp = wrap.querySelector('input[data-field="' + field + '"]');
+      if (inp) {
+        inp.value = fixVal;
+        setInputState(inp, 'ok');
+      }
+      const checkBtn = wrap.querySelector('button[onclick*="checkWriting"]');
+      if (checkBtn) checkWriting(checkBtn);
+    }
+
+    function fixAllWriting(btn) {
+      const wrap = btn.closest('.sec-writing-wrap');
+      if (!wrap) return;
+      const fixBtns = wrap.querySelectorAll('.writing-feedback button[onclick*="applyWritingFix"]');
+      // Apply each fix silently then run checkWriting once
+      fixBtns.forEach(fbBtn => {
+        const match = fbBtn.getAttribute('onclick').match(/applyWritingFix\(this,\s*'([^']+)',\s*'((?:\\'|[^'])*)'\)/);
+        if (match) {
+          const inp = wrap.querySelector('input[data-field="' + match[1] + '"]');
+          if (inp) inp.value = match[2].replace(/\\'/g, "'");
+        }
+      });
+      const checkBtn = wrap.querySelector('button[onclick*="checkWriting"]');
+      if (checkBtn) checkWriting(checkBtn);
+    }
+
+    function resetWriting(btn) {
+      const wrap = btn.closest('.sec-writing-wrap');
+      if (!wrap) return;
+      wrap.querySelectorAll('input').forEach(inp => {
+        inp.value = '';
+        setInputState(inp, null);
+      });
+      const fb = wrap.querySelector('.writing-feedback');
+      if (fb) {
+        fb.innerHTML = '';
+        fb.classList.add('hidden');
+      }
+    }
+
+    function speakStudentLog(btn) {
+      const wrap = btn.closest('.sec-writing-wrap');
+      if (!wrap) return;
+      const p = wrap.querySelector('input[data-field="planet"]').value.trim() || 'Mars';
+      const c = wrap.querySelector('input[data-field="comparative"]').value.trim() || 'hotter';
+      const f = wrap.querySelector('input[data-field="future-action"]').value.trim() || 'explore the planet';
+      const speech = `On my first mission, I will travel to ${p}. This planet is ${c} than Earth. I will ${f}.`;
+      speakText(speech);
+    }
+
+    let currentPageView = 'double';
+
+    function setPageViewMode(mode) {
+      currentPageView = mode;
+      const body = document.body;
+      const btnDouble = document.getElementById('btn-view-double');
+      const btnSingle = document.getElementById('btn-view-single');
+      const switcher = document.getElementById('single-page-switcher');
+      const btnLeft = document.getElementById('btn-subpage-left');
+      const btnRight = document.getElementById('btn-subpage-right');
+      const folioNum = document.getElementById('folio-page-num');
+      const folioNumRight = document.getElementById('folio-page-num-right');
+      const folioLabel = document.getElementById('folio-page-label');
+
+      body.classList.remove('view-single-mode', 'view-single-left', 'view-single-right');
+
+      if (mode === 'double') {
+        if (btnDouble) btnDouble.className = 'px-2 py-1 font-bold cursor-pointer bg-[#1D3347] text-[#E8AE38] transition';
+        if (btnSingle) btnSingle.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#DCE4EC] transition';
+        if (switcher) switcher.classList.add('hidden');
+        if (folioNum) folioNum.textContent = '01';
+        if (folioNumRight) {
+          folioNumRight.textContent = '02';
+          folioNumRight.classList.remove('hidden');
+        }
+        if (folioLabel) folioLabel.textContent = 'Unit 1: Beyond the Outer Rim • Pages 1–2';
+        return;
+      }
+
+      body.classList.add('view-single-mode', mode === 'left' ? 'view-single-left' : 'view-single-right');
+      if (btnDouble) btnDouble.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#DCE4EC] transition';
+      if (btnSingle) btnSingle.className = 'px-2 py-1 font-bold cursor-pointer bg-[#1D3347] text-[#E8AE38] transition';
+      if (switcher) switcher.classList.remove('hidden');
+      if (folioNumRight) folioNumRight.classList.add('hidden');
+
+      if (mode === 'left') {
+        if (btnLeft) btnLeft.className = 'px-2 py-1 font-bold cursor-pointer bg-[#C8922A] text-[#14181B] transition';
+        if (btnRight) btnRight.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#F5E7C4] transition';
+        if (folioNum) folioNum.textContent = '01';
+        if (folioLabel) folioLabel.textContent = 'Unit 1: Beyond the Outer Rim • Page 1: Lead-in';
+        const leftSpread = document.querySelector('.left-spread');
+        if (leftSpread) leftSpread.scrollTop = 0;
+      } else {
+        if (btnLeft) btnLeft.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#F5E7C4] transition';
+        if (btnRight) btnRight.className = 'px-2 py-1 font-bold cursor-pointer bg-[#C8922A] text-[#14181B] transition';
+        if (folioNum) folioNum.textContent = '02';
+        if (folioLabel) folioLabel.textContent = 'Unit 1: Beyond the Outer Rim • Page 2: Reading & Writing';
+        const rightSpread = document.querySelector('.right-spread');
+        if (rightSpread) rightSpread.scrollTop = 0;
+      }
+    }
+
+    window.addEventListener('message', (e) => {
+      if (!e.data) return;
+      if (e.data.type === 'setPageView') setPageViewMode(e.data.mode);
+      else if (e.data.type === 'stopAllAudio') stopAllAudio();
+    });
+
+    function stepSinglePage(delta) {
+      if (currentPageView === 'left' && delta > 0) setPageViewMode('right');
+      else if (currentPageView === 'right' && delta < 0) setPageViewMode('left');
+    }
+
+    let teachTrOn = false;
+    let currentTeachVocabIdx = 0;
+
+    const teachVocabDeck = [
+      {
+        word: 'galaxy',
+        img: 'vocab_1_galaxy.jpg',
+        cat: '🌌 Deep Space',
+        stress: 'GAL-ax-y  •  /ˈɡæl.ək.si/',
+        def: 'A huge system of billions of stars, gas, and dust held together in space.',
+        ex: '“Our Solar System is inside a spiral galaxy.”',
+        trMeaning: 'Galaksi (gökada)',
+        trEx: '“Güneş Sistemimiz sarmal bir galaksinin içindedir.”'
+      },
+      {
+        word: 'orbit',
+        img: 'vocab_2_orbit.jpg',
+        cat: '🛰️ Space Motion',
+        stress: 'OR-bit  •  /ˈɔː.bɪt/',
+        def: 'The curved path that a planet, moon, or satellite travels around a larger object.',
+        ex: '“The weather satellite stays in orbit high above Earth.”',
+        trMeaning: 'Yörünge',
+        trEx: '“Hava uydusu Dünya’nın çok yukarısında yörüngede kalır.”'
+      },
+      {
+        word: 'gravity',
+        img: 'vocab_3_gravity.jpg',
+        cat: '🧲 Space Physics',
+        stress: 'GRAV-i-ty  •  /ˈɡræv.ə.ti/',
+        def: 'The invisible force that pulls objects down toward a planet or star.',
+        ex: '“Without gravity, astronauts float inside the space station.”',
+        trMeaning: 'Yerçekimi (kütleçekim)',
+        trEx: '“Yerçekimi olmadan astronotlar uzay istasyonunun içinde süzülür.”'
+      },
+      {
+        word: 'starship',
+        img: 'vocab_4_starship.jpg',
+        cat: '🚀 Exploration Tech',
+        stress: 'STAR-ship  •  /ˈstɑː.ʃɪp/',
+        def: 'A large fast spacecraft built to travel between different star systems.',
+        ex: '“We will fly to Kepler-16b aboard an exploration starship.”',
+        trMeaning: 'Yıldız gemisi (uzay gemisi)',
+        trEx: '“Kepler-16b’ye bir keşif yıldız gemisiyle uçacağız.”'
+      },
+      {
+        word: 'droid',
+        img: 'vocab_5_droid.jpg',
+        cat: '🤖 Exploration Tech',
+        stress: 'droid  •  /drɔɪd/',
+        def: 'An intelligent space robot that helps astronauts repair ships and scan planets.',
+        ex: '“Our astromech droid R2-K7 is checking the engines.”',
+        trMeaning: 'Droid (yardımcı uzay robotu)',
+        trEx: '“Yardımcı droidimiz R2-K7 motorları kontrol ediyor.”'
+      },
+      {
+        word: 'planet',
+        img: 'vocab_6_planet.jpg',
+        cat: '🪐 Deep Space',
+        stress: 'PLAN-et  •  /ˈplæn.ɪt/',
+        def: 'A large round world in space that moves around a star.',
+        ex: '“Kepler-16b is a desert planet that is hotter than Earth.”',
+        trMeaning: 'Gezegen',
+        trEx: '“Kepler-16b, Dünya’dan daha sıcak bir çöl gezegenidir.”'
+      }
+    ];
+
+    function syncTrHintUi() {
+      document.querySelectorAll('.btn-tr-hint').forEach(b => {
+        b.textContent = teachTrOn ? 'TR Hint: On' : 'TR Hint: Off';
+        b.classList.toggle('bg-[#E8AE38]', teachTrOn);
+        b.classList.toggle('text-[#14181B]', teachTrOn);
+        b.classList.toggle('bg-[#14181B]', !teachTrOn);
+        b.classList.toggle('text-[#E8AE38]', !teachTrOn);
+      });
+      document.querySelectorAll('.tr-hint-box').forEach(box => {
+        box.classList.toggle('hidden', !teachTrOn);
+      });
+    }
+
+    function toggleTeachTrHint() {
+      teachTrOn = !teachTrOn;
+      syncTrHintUi();
+    }
+
+    function openTeachVocab(idx) {
+      currentTeachVocabIdx = ((idx || 0) + teachVocabDeck.length) % teachVocabDeck.length;
+      const item = teachVocabDeck[currentTeachVocabIdx];
+      document.getElementById('tv-step-badge').textContent = 'WORD ' + (currentTeachVocabIdx + 1) + ' / ' + teachVocabDeck.length;
+      document.getElementById('tv-img').src = item.img;
+      document.getElementById('tv-img').alt = item.word;
+      document.getElementById('tv-cat').textContent = item.cat;
+      document.getElementById('tv-word').textContent = item.word;
+      document.getElementById('tv-stress').textContent = item.stress;
+      document.getElementById('tv-def').textContent = item.def;
+      document.getElementById('tv-ex').textContent = item.ex;
+      document.getElementById('tv-tr-meaning').textContent = item.trMeaning;
+      document.getElementById('tv-tr-ex').textContent = item.trEx;
+      teachVocabDeck.forEach((_, i) => {
+        const pill = document.getElementById('tv-pill-' + i);
+        if (pill) pill.className = i === currentTeachVocabIdx
+          ? 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#E8AE38] text-[#14181B]'
+          : 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#294863] text-[#FDFCF9] hover:bg-[#365D7D]';
+      });
+      syncTrHintUi();
+      const modal = document.getElementById('teach-vocab-modal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+
+    function stepTeachVocab(delta) {
+      openTeachVocab(currentTeachVocabIdx + delta);
+    }
+
+    function playCurrentTeachWord() {
+      const item = teachVocabDeck[currentTeachVocabIdx];
+      if (item) speakWord(item.word);
+    }
+
+    function closeTeachVocab() {
+      stopAllAudio();
+      const modal = document.getElementById('teach-vocab-modal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const zoomOpen = !document.getElementById('zoom-modal').classList.contains('hidden');
+      const transOpen = !document.getElementById('transcript-modal').classList.contains('hidden');
+      const tvOpen = !document.getElementById('teach-vocab-modal').classList.contains('hidden');
+      if (e.key === 'Escape') {
+        if (tvOpen) closeTeachVocab();
+        else if (transOpen) closeTranscript();
+        else if (zoomOpen) closeZoom();
+      } else if (tvOpen) {
+        if (e.key === 'ArrowRight') stepTeachVocab(1);
+        else if (e.key === 'ArrowLeft') stepTeachVocab(-1);
+      } else if (zoomOpen && document.activeElement.tagName !== 'INPUT') {
+        if (e.key === 'ArrowRight') stepZoom(1);
+        else if (e.key === 'ArrowLeft') stepZoom(-1);
+      } else if (!zoomOpen && !transOpen && !tvOpen && currentPageView !== 'double' && document.activeElement.tagName !== 'INPUT') {
+        if (e.key === 'ArrowRight') stepSinglePage(1);
+        else if (e.key === 'ArrowLeft') stepSinglePage(-1);
+      }
+    });
+  </script>
+</body>
+</html>

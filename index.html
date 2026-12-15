@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1D3347" />
+  <meta name="description" content="Beyond the Outer Rim 7 — Interactive Grade 7 English Digital Student's Book & Smartboard Edition by Atilla Teacher. Listen, play, and explore Pages 1–10 on phone, tablet, or smartboard." />
+  <meta property="og:title" content="Beyond the Outer Rim 7 — Interactive Digital Book (Atilla Teacher)" />
+  <meta property="og:description" content="10-Page Interactive Grade 7 English Student's Book with British English Neural Audio, Games, Comparatives, Superlatives & Future Will." />
+  <meta property="og:image" content="cover_1_rebel.jpg" />
+  <title>BEYOND THE OUTER RIM 7 — Digital Interactive Book (Atilla Teacher)</title>
+  <script src="tailwindcss.min.js"></script>
+  <script src="qrcode.min.js"></script>
+  <style>
+    :root {
+      --sf-bg-deep: #0E1822;
+      --sf-base: #1D3347;
+      --sf-mid: #294863;
+      --sf-light: #365D7D;
+      --sf-gold: #E8AE38;
+      --sf-rebel: #D95326;
+      --sf-cream: #F7F3E8;
+      --sf-dark: #14181B;
+      --sf-olive: #3F6A4E;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--sf-bg-deep);
+      color: var(--sf-cream);
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Fullscreen Edge-to-Edge Smartboard App Shell */
+    .app-shell {
+      width: 100vw;
+      min-height: 100vh;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 14px;
+      gap: 10px;
+      background: radial-gradient(circle at center, #182B3D 0%, #0D161F 100%);
+    }
+
+    body.a4-mode .app-shell {
+      height: auto;
+      min-height: 100vh;
+      overflow-y: auto;
+    }
+
+    .smartboard-stage {
+      width: 100%;
+      height: 100%;
+      background-color: var(--sf-base);
+      color: var(--sf-cream);
+      border: 3px solid var(--sf-gold);
+      border-radius: 14px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 14px 18px;
+    }
+
+    /* Realistic Tactile Corner Dog-Ear Handles */
+    .curl-handle {
+      position: absolute;
+      bottom: 0;
+      z-index: 35;
+      width: 56px;
+      height: 56px;
+      cursor: grab;
+      touch-action: none;
+      transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+    }
+    .curl-handle:active {
+      cursor: grabbing;
+    }
+    .curl-handle:hover {
+      width: 78px;
+      height: 78px;
+    }
+    .curl-handle-next {
+      right: 0;
+      border-bottom-right-radius: 12px;
+      background: linear-gradient(135deg, transparent 49%, rgba(0,0,0,0.32) 49.5%, #EFE9D8 52%, #D4C8AE 84%, #B5A78C 100%);
+      box-shadow: -4px -4px 10px rgba(0, 0, 0, 0.25);
+    }
+    .curl-handle-prev {
+      left: 0;
+      border-bottom-left-radius: 12px;
+      background: linear-gradient(225deg, transparent 49%, rgba(0,0,0,0.32) 49.5%, #EFE9D8 52%, #D4C8AE 84%, #B5A78C 100%);
+      box-shadow: 4px -4px 10px rgba(0, 0, 0, 0.25);
+    }
+    body.a4-mode .curl-handle {
+      display: none !important;
+    }
+
+    .chamfer-plaque {
+      clip-path: polygon(
+        0 0,
+        calc(100% - 16px) 0,
+        100% 16px,
+        100% 100%,
+        16px 100%,
+        0 calc(100% - 16px)
+      );
+    }
+
+    .a4-cover-stage {
+      width: 100%;
+      max-width: 680px;
+      aspect-ratio: 210 / 297;
+      margin: 8px auto;
+      background-color: var(--sf-base);
+      color: var(--sf-cream);
+      border: 5px solid var(--sf-dark);
+      box-shadow:
+        -10px 0 0 #0F1214,
+        -13px 0 0 #D5C9AE,
+        inset 0 0 0 3px var(--sf-gold),
+        0 24px 55px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hotspot-btn {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      cursor: pointer;
+    }
+    .hotspot-btn:hover {
+      transform: scale(1.09);
+      box-shadow: 0 0 0 3px rgba(232, 174, 56, 0.65);
+      z-index: 40;
+    }
+    button, .hotspot-btn, [onclick] {
+      touch-action: none;
+      -webkit-tap-highlight-color: rgba(232, 174, 56, 0.25);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    #qr-modal.hidden {
+      display: none !important;
+    }
+    #qr-modal:not(.hidden) {
+      display: flex !important;
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 9999 !important;
+    }
+    #qr-modal input {
+      touch-action: manipulation;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    @media (max-width: 1023px) {
+      .app-shell {
+        width: 100%;
+        height: auto;
+        min-height: 100dvh;
+        padding: 8px;
+        gap: 8px;
+      }
+      #book-stage-wrapper {
+        min-height: 74dvh;
+      }
+      #view-smartboard {
+        position: relative !important;
+        height: auto !important;
+        overflow: visible !important;
+        padding: 12px !important;
+      }
+      #view-page-frame,
+      #view-page-frame-2,
+      #view-page-frame-3,
+      #view-page-frame-4,
+      #view-page-frame-5 {
+        position: relative !important;
+        height: 82dvh !important;
+        min-height: 580px;
+      }
+      #view-smartboard .hotspot-btn {
+        font-size: 8.5px !important;
+        padding: 2px 5px !important;
+      }
+      #view-smartboard .hotspot-btn > span:first-child {
+        width: 15px !important;
+        height: 15px !important;
+        font-size: 8.5px !important;
+      }
+      #view-smartboard img[src="cover_1_rebel.jpg"] {
+        min-height: 220px !important;
+      }
+      .curl-handle {
+        display: none !important;
+      }
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .app-shell {
+        padding: 0 !important;
+        height: auto !important;
+        background: none !important;
+      }
+      #view-smartboard {
+        display: none !important;
+      }
+      #view-a4 {
+        display: block !important;
+      }
+      .a4-cover-stage {
+        max-width: 100% !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- ================================================================= -->
+    <!-- 1. TOP SMARTBOARD CONTROL BAR (Edge-to-Edge)                      -->
+    <!-- ================================================================= -->
+    <nav class="no-print w-full px-3.5 py-2 rounded-xl bg-[#14181B] text-[#F7F3E8] border-2 border-[#E8AE38] flex flex-wrap items-center justify-between gap-2 text-xs shrink-0 shadow-md">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2.5 py-1 rounded bg-[#D95326] text-white font-mono font-black tracking-wider">
+          🖥️ INTERACTIVE SMARTBOARD
+        </span>
+        <span id="app-header-subtitle" class="font-mono text-[#E8AE38] font-bold hidden xl:inline">
+          BEYOND THE OUTER RIM 7 • STARFLEET EDITION • ATİLLA TEACHER
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <div id="cover-controls" class="flex flex-wrap items-center gap-1.5">
+          <button onclick="switchMode('smartboard')" id="btn-mode-sb" class="px-3 py-1 rounded-lg font-mono font-black bg-[#E8AE38] text-[#14181B] cursor-pointer">
+            🖥️ 16:9 Smartboard View
+          </button>
+          <button onclick="switchMode('a4')" id="btn-mode-a4" class="px-3 py-1 rounded-lg font-mono font-bold bg-[#294863] text-[#F7F3E8] border border-[#E8AE38]/40 hover:bg-[#365D7D] cursor-pointer">
+            📕 A4 Book Cover
+          </button>
+          <button onclick="togglePinQuiz()" class="px-3 py-1 rounded-lg font-mono font-bold bg-[#294863] text-[#F7F3E8] border border-white/20 hover:bg-[#365D7D] cursor-pointer">
+            ❓ Word Pins: <span id="pin-state-txt" class="text-[#E8AE38]">On</span>
+          </button>
+          <button onclick="speakLog()" class="px-3 py-1 rounded-lg font-mono font-bold bg-[#3F6A4E] text-white hover:opacity-90 cursor-pointer">
+            🔊 Captain's Log
+          </button>
+          <button onclick="window.print()" class="px-3 py-1 rounded-lg font-mono font-bold bg-[#365D7D] text-white hover:opacity-90 cursor-pointer">
+            🖨️ Print A4
+          </button>
+        </div>
+        <div id="page-controls" class="hidden flex flex-wrap items-center gap-1.5">
+          <button onclick="openAppPage(0)" class="px-3 py-1 rounded-lg font-mono font-black bg-[#294863] text-[#E8AE38] border border-[#E8AE38] hover:bg-[#365D7D] cursor-pointer">
+            ← Back to Cover
+          </button>
+        </div>
+        <button onclick="openQrModal()" class="px-3 py-1 rounded-lg font-mono font-bold bg-[#1D3347] text-[#E8AE38] border border-[#E8AE38] hover:bg-[#294863] cursor-pointer">
+          📱 QR Share
+        </button>
+        <button onclick="toggleFullScreen()" class="px-3 py-1 rounded-lg font-mono font-bold bg-[#D95326] text-white hover:opacity-90 cursor-pointer">
+          ⛶ Fullscreen
+        </button>
+        <a href="qr-poster.html" class="px-2.5 py-1 rounded-lg font-mono font-bold bg-[#3F6A4E] text-white border border-[#E8AE38]/60 hover:opacity-90 no-underline inline-flex items-center">
+          🖨️ QR Poster
+        </a>
+      </div>
+    </nav>
+
+    <!-- ================================================================= -->
+    <!-- BOOK STAGE WRAPPER (STACKED PAGES FOR LIVE CORNER PAGE-CURL)      -->
+    <!-- ================================================================= -->
+    <div id="book-stage-wrapper" class="flex-1 min-h-0 relative w-full">
+
+      <!-- VIEW 1: 16:9 WIDESCREEN SMARTBOARD COVER -->
+      <main id="view-smartboard" class="smartboard-stage absolute inset-0 z-10">
+
+      <!-- Background Diagonal Starfleet Stripes SVG -->
+      <svg viewBox="0 0 1600 820" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none">
+        <polygon points="180,0 390,0 110,820 -100,820" fill="#294863" />
+        <polygon points="470,0 1180,0 910,820 200,820" fill="#365D7D" opacity="0.48" />
+        <polygon points="1310,0 1360,0 1070,820 1020,820" fill="#D95326" opacity="0.85" />
+        <g fill="#F7F3E8" opacity="0.3">
+          <circle cx="40" cy="36" r="2.5"/><circle cx="60" cy="36" r="2.5"/><circle cx="80" cy="36" r="2.5"/><circle cx="100" cy="36" r="2.5"/>
+          <circle cx="40" cy="56" r="2.5"/><circle cx="60" cy="56" r="2.5"/><circle cx="80" cy="56" r="2.5"/><circle cx="100" cy="56" r="2.5"/>
+        </g>
+      </svg>
+
+      <!-- 12-COLUMN RESPONSIVE FULL-HEIGHT GRID -->
+      <div class="relative z-10 grid grid-cols-12 gap-5 items-stretch h-full max-h-full">
+
+        <!-- LEFT 5 COLUMNS: CLEAN EMBLEM PLAQUE + ATİLLA TEACHER + 3 ZERO-OVERFLOW BADGES -->
+        <div class="col-span-12 lg:col-span-5 flex flex-col justify-between gap-2.5 h-full">
+
+          <!-- CLEAN EMBLEM PLAQUE (No overlapping ring cutting through letters!) -->
+          <div class="bg-[#14181B]/95 border-2 border-[#E8AE38] rounded-xl p-3.5 text-center shadow-xl relative overflow-hidden">
+            <!-- Top Unit Pill -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-0.5 rounded-full bg-[#294863] border border-[#E8AE38] text-[#E8AE38] font-mono font-black text-[11px] tracking-widest uppercase mb-1.5">
+              <span>◈ 7TH GRADE ENGLISH • UNIT 01 BOOKLET ◈</span>
+            </div>
+
+            <!-- Crisp Non-Overlapping SVG Title Crest -->
+            <svg viewBox="0 0 580 185" class="w-full max-w-[460px] mx-auto block">
+              <!-- Subtle Golden Horizon Arc Below Title (Never crosses letters!) -->
+              <path d="M 45 156 Q 290 182 535 156" fill="none" stroke="#D95326" stroke-width="6" stroke-linecap="round" />
+              <path d="M 85 166 Q 290 186 495 166" fill="none" stroke="#E8AE38" stroke-width="3" stroke-linecap="round" />
+
+              <!-- 3D "BEYOND THE" -->
+              <text x="294" y="62" text-anchor="middle" fill="#000000" font-family="Impact, 'Arial Black', sans-serif" font-size="54" letter-spacing="5">BEYOND THE</text>
+              <text x="290" y="58" text-anchor="middle" fill="#F7F3E8" font-family="Impact, 'Arial Black', sans-serif" font-size="54" letter-spacing="5">BEYOND THE</text>
+
+              <!-- 3D "OUTER RIM 7" -->
+              <text x="295" y="142" text-anchor="middle" fill="#D95326" font-family="Impact, 'Arial Black', sans-serif" font-size="84" letter-spacing="3">OUTER RIM 7</text>
+              <text x="290" y="137" text-anchor="middle" fill="#E8AE38" font-family="Impact, 'Arial Black', sans-serif" font-size="84" letter-spacing="3">OUTER RIM 7</text>
+            </svg>
+
+            <!-- Rebel Orange Subtitle Ribbon -->
+            <div class="mt-1 inline-block bg-[#D95326] text-[#F7F3E8] px-4 py-1 border border-[#E8AE38] font-mono font-black text-xs tracking-widest uppercase shadow">
+              SPACE &amp; SCIENCE FICTION • STUDENT’S BOOK
+            </div>
+          </div>
+
+          <!-- ATİLLA TEACHER COMMAND PLAQUE -->
+          <div class="bg-[#14181B]/95 border-2 border-[#E8AE38] rounded-xl p-3 shadow-lg">
+            <div class="text-center font-mono text-[10px] text-[#E8AE38] font-black tracking-widest uppercase mb-1.5">
+              ★ STARFLEET &amp; REBEL COMMAND INSTRUCTOR ★
+            </div>
+            <div class="bg-[#1D3347] border-l-4 border-r-4 border-[#E8AE38] py-2 px-3 rounded text-center">
+              <div contenteditable="true" spellcheck="false" class="font-black text-base xl:text-lg text-[#F7F3E8] tracking-wider">
+                ATİLLA TEACHER
+              </div>
+              <div class="font-mono text-[10px] text-[#E8AE38] font-bold tracking-widest uppercase">
+                ENGLISH DEPARTMENT &bull; GRADE 7
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 MATHEMATICALLY CONSTRAINED, ZERO-OVERFLOW SVG BADGES -->
+          <div class="grid grid-cols-3 gap-2.5 items-center pt-0.5">
+
+            <!-- Badge 1: 7. Sınıf Müfredatına %100 Uygun (Strictly constrained inside r=72!) -->
+            <svg viewBox="0 0 190 190" class="w-full max-w-[142px] mx-auto drop-shadow-lg">
+              <circle cx="95" cy="100" r="80" fill="#F7F3E8" stroke="#14181B" stroke-width="6" />
+              <circle cx="95" cy="100" r="71" fill="none" stroke="#294863" stroke-width="5.5" />
+              <rect x="35" y="6" width="120" height="24" rx="5" fill="#294863" stroke="#14181B" stroke-width="2.5" />
+              <text x="95" y="22" text-anchor="middle" fill="#F7F3E8" font-family="Arial, sans-serif" font-size="11" font-weight="900">CURRICULUM</text>
+              <text x="95" y="76" text-anchor="middle" fill="#14181B" font-family="Arial, sans-serif" font-size="16" font-weight="800">Grade 7</text>
+              <text x="95" y="103" text-anchor="middle" fill="#294863" font-family="Arial, sans-serif" font-size="14.5" font-weight="900" textLength="114" lengthAdjust="spacingAndGlyphs">CURRICULUM</text>
+              <text x="95" y="128" text-anchor="middle" fill="#14181B" font-family="Arial, sans-serif" font-size="14" font-weight="800">100% Aligned</text>
+            </svg>
+
+            <!-- Badge 2: Planets, Starships & Sci-Fi -->
+            <svg viewBox="0 0 190 190" class="w-full max-w-[142px] mx-auto drop-shadow-lg">
+              <circle cx="95" cy="100" r="80" fill="#F7F3E8" stroke="#14181B" stroke-width="6" />
+              <circle cx="95" cy="100" r="71" fill="none" stroke="#3F6A4E" stroke-width="5.5" />
+              <rect x="35" y="6" width="120" height="24" rx="5" fill="#3F6A4E" stroke="#14181B" stroke-width="2.5" />
+              <text x="95" y="22" text-anchor="middle" fill="#F7F3E8" font-family="Arial, sans-serif" font-size="11" font-weight="900">UNIT THEME</text>
+              <text x="95" y="76" text-anchor="middle" fill="#14181B" font-family="Arial, sans-serif" font-size="16" font-weight="800">Planets,</text>
+              <text x="95" y="103" text-anchor="middle" fill="#3F6A4E" font-family="Arial, sans-serif" font-size="16.5" font-weight="900" textLength="106" lengthAdjust="spacingAndGlyphs">STARSHIPS</text>
+              <text x="95" y="128" text-anchor="middle" fill="#14181B" font-family="Arial, sans-serif" font-size="15" font-weight="800">&amp; Sci-Fi</text>
+            </svg>
+
+            <!-- Badge 3: Audio MP3 / Voice Log (Strictly constrained inside r=71!) -->
+            <svg onclick="speakLog()" viewBox="0 0 190 190" class="w-full max-w-[142px] mx-auto drop-shadow-lg cursor-pointer hover:scale-105 transition">
+              <circle cx="95" cy="100" r="80" fill="#F7F3E8" stroke="#14181B" stroke-width="6" />
+              <circle cx="95" cy="100" r="71" fill="none" stroke="#D95326" stroke-width="5.5" />
+              <rect x="35" y="6" width="120" height="24" rx="5" fill="#D95326" stroke="#14181B" stroke-width="2.5" />
+              <text x="95" y="22" text-anchor="middle" fill="#F7F3E8" font-family="Arial, sans-serif" font-size="11" font-weight="900">🔊 AUDIO MP3</text>
+              <text x="95" y="76" text-anchor="middle" fill="#14181B" font-family="Arial, sans-serif" font-size="15.5" font-weight="800">Captain's</text>
+              <text x="95" y="103" text-anchor="middle" fill="#D95326" font-family="Arial, sans-serif" font-size="16.5" font-weight="900" textLength="102" lengthAdjust="spacingAndGlyphs">VOICE LOG</text>
+              <text x="95" y="128" text-anchor="middle" fill="#14181B" font-family="Arial, sans-serif" font-size="13.5" font-weight="800">Tap &amp; Listen</text>
+            </svg>
+
+          </div>
+
+        </div>
+
+        <!-- RIGHT 7 COLUMNS: TATOOINE INTERACTIVE SCENE + VOICE READOUT DOCK -->
+        <div class="col-span-12 lg:col-span-7 flex flex-col justify-between bg-[#14181B] p-3.5 rounded-xl border-2 border-[#E8AE38] shadow-2xl h-full gap-2">
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono px-1 shrink-0">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#D95326] inline-block"></span>
+              <span class="font-black text-[#E8AE38] tracking-wider uppercase">
+                TATOOINE &amp; KEPLER-16B OUTPOST // INTERACTIVE SMARTBOARD SCENE
+              </span>
+            </div>
+            <span class="text-[#F7F3E8]/80 font-bold">📍 Tap objects to listen</span>
+          </div>
+
+          <!-- Interactive Tatooine Illustration Container -->
+          <div class="relative w-full flex-1 min-h-0 overflow-hidden rounded-lg border-2 border-[#365D7D] bg-[#294863]">
+            <img
+              src="cover_1_rebel.jpg"
+              alt="Tatooine & Kepler-16b Interactive Smartboard Cover Scene"
+              class="w-full h-full object-cover block"
+            />
+
+            <!-- 1. Binary Suns (Next to the twin suns at top-left) -->
+            <button onclick="selectHotspot(1)" style="left: 14%; top: 12%;" class="hotspot-btn absolute flex items-center bg-[#14181B]/90 text-[#F7F3E8] border-2 border-[#E8AE38] px-2.5 py-1 rounded-full shadow-lg text-xs font-mono">
+              <span class="w-5 h-5 rounded-full bg-[#E8AE38] text-[#14181B] font-black flex items-center justify-center mr-1.5">1</span>
+              <span class="pin-label font-bold" data-word="binary suns">binary suns</span>
+              <span class="ml-1.5 text-[#E8AE38]">🔊</span>
+            </button>
+
+            <!-- 2. Exploration Cruiser (Next to the banking Starfleet cruiser at top-right) -->
+            <button onclick="selectHotspot(2)" style="left: 56%; top: 6%;" class="hotspot-btn absolute flex items-center bg-[#14181B]/90 text-[#F7F3E8] border-2 border-[#365D7D] px-2.5 py-1 rounded-full shadow-lg text-xs font-mono">
+              <span class="w-5 h-5 rounded-full bg-[#365D7D] text-white font-black flex items-center justify-center mr-1.5">2</span>
+              <span class="pin-label font-bold" data-word="exploration cruiser">exploration cruiser</span>
+              <span class="ml-1.5 text-[#E8AE38]">🔊</span>
+            </button>
+
+            <!-- 3. Planetary Outpost (On the domed outpost at left) -->
+            <button onclick="selectHotspot(3)" style="left: 3%; top: 55%;" class="hotspot-btn absolute flex items-center bg-[#14181B]/90 text-[#F7F3E8] border-2 border-[#E8AE38] px-2.5 py-1 rounded-full shadow-lg text-xs font-mono">
+              <span class="w-5 h-5 rounded-full bg-[#E8AE38] text-[#14181B] font-black flex items-center justify-center mr-1.5">3</span>
+              <span class="pin-label font-bold" data-word="planetary outpost">planetary outpost</span>
+              <span class="ml-1.5 text-[#E8AE38]">🔊</span>
+            </button>
+
+            <!-- 4. Docked Freighter (Directly over the landed freighter) -->
+            <button onclick="selectHotspot(4)" style="left: 31%; top: 43%;" class="hotspot-btn absolute flex items-center bg-[#14181B]/90 text-[#F7F3E8] border-2 border-[#D95326] px-2.5 py-1 rounded-full shadow-lg text-xs font-mono">
+              <span class="w-5 h-5 rounded-full bg-[#D95326] text-white font-black flex items-center justify-center mr-1.5">4</span>
+              <span class="pin-label font-bold" data-word="docked freighter">docked freighter</span>
+              <span class="ml-1.5 text-[#E8AE38]">🔊</span>
+            </button>
+
+            <!-- 5. Subspace Scanner (Pointing right to the scanner in the cadet's hand at x=75%, y=40%) -->
+            <button onclick="selectHotspot(5)" style="left: 52%; top: 34%;" class="hotspot-btn absolute flex items-center bg-[#14181B]/90 text-[#F7F3E8] border-2 border-[#365D7D] px-2.5 py-1 rounded-full shadow-lg text-xs font-mono">
+              <span class="w-5 h-5 rounded-full bg-[#365D7D] text-white font-black flex items-center justify-center mr-1.5">5</span>
+              <span class="pin-label font-bold" data-word="subspace scanner">subspace scanner</span>
+              <span class="ml-1.5 text-[#E8AE38]">🔊 ➔</span>
+            </button>
+
+            <!-- 6. Astromech Droid (Bottom right on R2-K7) -->
+            <button onclick="selectHotspot(6)" style="right: 3%; bottom: 5%;" class="hotspot-btn absolute flex items-center bg-[#14181B]/90 text-[#F7F3E8] border-2 border-[#D95326] px-2.5 py-1 rounded-full shadow-lg text-xs font-mono">
+              <span class="w-5 h-5 rounded-full bg-[#D95326] text-white font-black flex items-center justify-center mr-1.5">6</span>
+              <span class="pin-label font-bold" data-word="astromech droid">astromech droid</span>
+              <span class="ml-1.5 text-[#E8AE38]">🔊</span>
+            </button>
+          </div>
+
+          <!-- Bottom Smartboard Voice Readout Card -->
+          <div class="bg-[#1D3347] border-l-8 border-[#E8AE38] p-2.5 rounded-r-lg flex items-center justify-between gap-3 text-xs shrink-0">
+            <div class="space-y-0.5 flex-1">
+              <div class="flex items-center gap-2">
+                <span id="ro-badge" class="px-2 py-0.5 bg-[#E8AE38] text-[#14181B] font-mono font-black uppercase">
+                  ★ THE BIG QUESTION
+                </span>
+                <span id="ro-ipa" class="font-mono text-[#E8AE38] font-bold">UNIT 01 INQUIRY HOOK</span>
+              </div>
+              <p id="ro-text" class="text-sm font-bold text-[#F7F3E8] m-0">
+                “Are we only passengers on Earth, or are we meant to explore the stars?”
+              </p>
+              <p id="ro-example" class="text-xs text-[#F7F3E8]/80 italic m-0">
+                💡 Smartboard Tip: Tap numbered objects 1–6 on the scene to hear English pronunciation and example sentences.
+              </p>
+            </div>
+            <button onclick="speakCurrent()" class="px-3.5 py-2 rounded-lg bg-[#D95326] text-white font-mono font-black text-xs hover:opacity-90 shrink-0 shadow cursor-pointer">
+              🔊 LISTEN
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+      <!-- VIEW 2: A4 PORTRAIT BOOK COVER (For Printing / Book View) -->
+      <section id="view-a4" class="hidden relative z-10">
+        <div class="a4-cover-stage p-5 sm:p-7 flex flex-col justify-between bg-[#1D3347]">
+          <div class="text-center space-y-1 border-b border-[#E8AE38]/50 pb-3">
+            <div class="font-mono text-xs font-bold tracking-widest text-[#E8AE38] uppercase">Grade 7 English &bull; Unit 1 Student's Book</div>
+            <h2 class="text-3xl font-black text-white m-0">BEYOND THE OUTER RIM 7</h2>
+          </div>
+          <div class="my-4 rounded-xl overflow-hidden border-2 border-[#E8AE38] flex-1 bg-[#14181B]">
+            <img src="cover_1_rebel.jpg" alt="Beyond the Outer Rim 7 Cover" class="w-full h-full object-cover block" />
+          </div>
+          <div class="flex items-center justify-between font-mono text-xs text-[#F7F3E8] border-t border-[#E8AE38]/50 pt-3">
+            <span class="font-bold text-[#E8AE38]">ATİLLA TEACHER</span>
+            <span>Interactive Z-Kitap &amp; QR Web Edition</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: INTEGRATED UNIT PAGES VIEWER (PAGES 1-2, 3-4, 5-6, 7-8, 9-10 IFRAMES) -->
+      <section id="view-page-frame" class="hidden absolute inset-0 z-10 w-full h-full rounded-xl overflow-hidden border-2 border-[#E8AE38] bg-[#FDFCF9] shadow-2xl">
+        <iframe id="unit-page-iframe" class="w-full h-full border-0 block"></iframe>
+      </section>
+      <section id="view-page-frame-2" class="hidden absolute inset-0 z-10 w-full h-full rounded-xl overflow-hidden border-2 border-[#E8AE38] bg-[#FDFCF9] shadow-2xl">
+        <iframe id="unit-page-iframe-2" class="w-full h-full border-0 block"></iframe>
+      </section>
+      <section id="view-page-frame-3" class="hidden absolute inset-0 z-10 w-full h-full rounded-xl overflow-hidden border-2 border-[#E8AE38] bg-[#FDFCF9] shadow-2xl">
+        <iframe id="unit-page-iframe-3" class="w-full h-full border-0 block"></iframe>
+      </section>
+      <section id="view-page-frame-4" class="hidden absolute inset-0 z-10 w-full h-full rounded-xl overflow-hidden border-2 border-[#E8AE38] bg-[#FDFCF9] shadow-2xl">
+        <iframe id="unit-page-iframe-4" class="w-full h-full border-0 block"></iframe>
+      </section>
+      <section id="view-page-frame-5" class="hidden absolute inset-0 z-10 w-full h-full rounded-xl overflow-hidden border-2 border-[#E8AE38] bg-[#FDFCF9] shadow-2xl">
+        <iframe id="unit-page-iframe-5" class="w-full h-full border-0 block"></iframe>
+      </section>
+
+      <!-- TACTILE DOG-EAR PAGE CURL HANDLES -->
+      <div id="curl-prev" class="no-print curl-handle curl-handle-prev hidden" title="Drag corner or click for previous page">
+        <span class="absolute bottom-1.5 left-2 font-mono font-black text-[10px] text-[#1D3347] pointer-events-none">◀</span>
+      </div>
+      <div id="curl-next" class="no-print curl-handle curl-handle-next" title="Drag corner or click for next page">
+        <span class="absolute bottom-1.5 right-2 font-mono font-black text-[10px] text-[#1D3347] pointer-events-none">▶</span>
+      </div>
+
+      <!-- LIVE PAGE-CURL DRAG & CANVAS OVERLAY -->
+      <div id="flip-overlay" class="no-print hidden absolute inset-0 z-40" style="touch-action: none;">
+        <canvas id="curl-canvas" class="w-full h-full block"></canvas>
+      </div>
+
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- 3. BOTTOM 10-PAGE SMARTBOARD NAVIGATION BAR (Edge-to-Edge)        -->
+    <!-- ================================================================= -->
+    <footer class="no-print w-full px-3.5 py-2 rounded-xl bg-[#14181B] text-[#F7F3E8] border-2 border-[#365D7D] flex flex-wrap items-center justify-between gap-2 text-xs shrink-0 shadow-md">
+      <div class="font-mono font-bold text-[#E8AE38] flex items-center gap-1.5">
+        <span>📚 UNIT PAGES (10 PAGES):</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1 font-mono">
+        <button id="nav-page-0" onclick="openAppPage(0)" class="px-2.5 py-1 rounded bg-[#D95326] text-white font-black ring-2 ring-[#E8AE38] cursor-pointer">
+          1. Cover ✓
+        </button>
+        <button id="nav-page-1" onclick="openAppPage(1)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
+          2. Pages 1–2: First Contact ✓
+        </button>
+        <button id="nav-page-2" onclick="openAppPage(2)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
+          3. Pages 3–4: Planetary Duel ✓
+        </button>
+        <button id="nav-page-3" onclick="openAppPage(3)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
+          4. Pages 5–6: Sector 7 ✓
+        </button>
+        <button id="nav-page-4" onclick="openAppPage(4)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
+          5. Pages 7–8: Future &amp; Bridge ✓
+        </button>
+        <button id="nav-page-5" onclick="openAppPage(5)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
+          6. Pages 9–10: Project &amp; Arena ✓
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- QR CODE SHARE MODAL (GITHUB PAGES LIVE QR & DEEP LINKS)             -->
+  <!-- =================================================================== -->
+  <div id="qr-modal" class="no-print hidden fixed inset-0 z-50 bg-[#0E1822]/95 flex items-center justify-center p-4" style="display: none;">
+    <div class="max-w-lg w-full bg-[#FDFCF9] text-[#1D3347] border-4 border-[#1D3347] outline outline-2 outline-[#E8AE38] rounded-2xl p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-2.5">
+        <div>
+          <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#D95326]">Student &amp; Parent Access</div>
+          <h3 class="text-xl font-bold text-[#1D3347] m-0">Scan QR to Open Digital Book</h3>
+        </div>
+        <button onclick="closeQrModal()" class="px-3 py-1 rounded bg-[#D95326] text-white font-mono text-xs font-bold cursor-pointer">✕ Close</button>
+      </div>
+
+      <div id="qr-local-notice" class="hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg px-3 py-2 text-xs text-[#1D3347]">
+        <strong>Offline preview:</strong> Once published on GitHub Pages, your real <code>https://...github.io/...</code> URL appears automatically — or type your URL below!
+      </div>
+
+      <div class="space-y-1">
+        <label for="qr-base-url" class="block font-mono text-[11px] font-bold text-[#294863]">Book Website URL (GitHub Pages):</label>
+        <input id="qr-base-url" type="url" oninput="this.dataset.edited='1'; renderQrCode();" class="w-full px-3 py-1.5 rounded-lg border border-[#9AA8B6] bg-white font-mono text-xs text-[#1D3347] outline-none focus:border-[#D95326]" />
+      </div>
+
+      <div class="flex flex-wrap gap-1 font-mono">
+        <button id="qr-pill-0" onclick="setQrTarget(0)" class="px-2.5 py-1 rounded text-xs font-bold cursor-pointer">📚 Full Book</button>
+        <button id="qr-pill-1" onclick="setQrTarget(1)" class="px-2.5 py-1 rounded text-xs font-bold cursor-pointer">P1–2</button>
+        <button id="qr-pill-2" onclick="setQrTarget(2)" class="px-2.5 py-1 rounded text-xs font-bold cursor-pointer">P3–4</button>
+        <button id="qr-pill-3" onclick="setQrTarget(3)" class="px-2.5 py-1 rounded text-xs font-bold cursor-pointer">P5–6</button>
+        <button id="qr-pill-4" onclick="setQrTarget(4)" class="px-2.5 py-1 rounded text-xs font-bold cursor-pointer">P7–8</button>
+        <button id="qr-pill-5" onclick="setQrTarget(5)" class="px-2.5 py-1 rounded text-xs font-bold cursor-pointer">P9–10</button>
+      </div>
+
+      <div class="flex flex-col items-center justify-center bg-white border-2 border-[#1D3347] rounded-xl p-4 space-y-2">
+        <canvas id="qr-canvas" class="block rounded border border-[#CFD8E0]"></canvas>
+        <div id="qr-url-preview" class="font-mono text-[11px] text-[#52606D] break-all text-center"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs pt-1">
+        <div class="flex items-center gap-1.5">
+          <button onclick="downloadQrPng()" class="px-3 py-1.5 rounded-lg bg-[#3F6A4E] text-white font-bold cursor-pointer hover:opacity-90">⬇ Download PNG</button>
+          <button onclick="copyQrLink()" class="px-3 py-1.5 rounded-lg bg-[#294863] text-[#E8AE38] font-bold cursor-pointer hover:opacity-90">📋 Copy Link</button>
+          <span id="qr-copy-fb" class="text-[#3F6A4E] font-bold"></span>
+        </div>
+        <button onclick="openQrPoster()" class="px-3 py-1.5 rounded-lg bg-[#E8AE38] text-[#14181B] font-bold cursor-pointer hover:opacity-90">🖨️ Printable Poster</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const hotspots = {
+      1: {
+        word: 'binary suns (n.)',
+        ipa: '/ˈbaɪ.nər.i sʌnz/ • Twin-Star System',
+        def: 'Two stars orbiting around each other in space, just like on Planet Tatooine.',
+        example: 'Example: “Kepler-16b is hotter than Earth because it has binary suns in the sky!”',
+        speech: 'Binary suns. Kepler sixteen B has two bright binary suns in the sky.',
+        audio: 'audio/cover_pin_1_binary_suns.mp3'
+      },
+      2: {
+        word: 'exploration cruiser (n.)',
+        ipa: '/ˌek.spləˈreɪ.ʃən ˈkruː.zər/ • Space Cruiser',
+        def: 'A large, fast starship designed to travel across the galaxy and discover new planets.',
+        example: 'Example: “The Starfleet exploration cruiser is faster than the cargo freighter.”',
+        speech: 'Exploration cruiser. The Starfleet exploration cruiser will travel to a new galaxy.',
+        audio: 'audio/cover_pin_2_exploration_cruiser.mp3'
+      },
+      3: {
+        word: 'planetary outpost (n.)',
+        ipa: '/ˈplæn.ɪ.tər.i ˈaʊt.pəʊst/ • Research Base',
+        def: 'A scientific research base built on a distant planet or moon.',
+        example: 'Example: “Astronauts and cadets live inside the domed planetary outpost.”',
+        speech: 'Planetary outpost. The crew built a planetary outpost near the canyon.',
+        audio: 'audio/cover_pin_3_planetary_outpost.mp3'
+      },
+      4: {
+        word: 'docked freighter (n.)',
+        ipa: '/dɒkt ˈfreɪ.tər/ • Cargo Ship',
+        def: 'A heavy spacecraft landed on a platform to carry supplies and equipment.',
+        example: 'Example: “The docked freighter is the heaviest spacecraft at the outpost.”',
+        speech: 'Docked freighter. The docked freighter landed on the rocky plateau.',
+        audio: 'audio/cover_pin_4_docked_freighter.mp3'
+      },
+      5: {
+        word: 'subspace scanner (n.)',
+        ipa: '/ˈsʌb.speɪs ˈskæn.ər/ • Handheld Scanner',
+        def: 'A handheld scientific computer used to scan atmosphere, gravity, and lifeforms.',
+        example: 'Example: “The Science Officer is checking the planet’s gravity with a subspace scanner.”',
+        speech: 'Subspace scanner. The science officer is holding a subspace scanner.',
+        audio: 'audio/cover_pin_5_subspace_scanner.mp3'
+      },
+      6: {
+        word: 'astromech droid (n.)',
+        ipa: '/ˈæs.trəʊ.mek drɔɪd/ • Robot Assistant',
+        def: 'A smart robot assistant that repairs starships and calculates hyperspace coordinates.',
+        example: 'Example: “Our astromech droid is smaller than a human, but it is the smartest navigator!”',
+        speech: 'Astromech droid. Our friendly astromech droid will repair the starship.',
+        audio: 'audio/cover_pin_6_astromech_droid.mp3'
+      }
+    };
+
+    let currentSpeech = 'Are we only passengers on Earth, or are we meant to explore the stars?';
+    let currentAudioFile = 'audio/cover_big_question.mp3';
+    let activeAudio = null;
+    let quizHidden = false;
+
+    function stopAllAudio() {
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+        } catch (_) {}
+        activeAudio = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function pickBestEnglishVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => /Natural|Neural|Online/i.test(v.name) && /^en-(GB|US)/i.test(v.lang))
+        || voices.find(v => /Google/i.test(v.name) && /^en/i.test(v.lang))
+        || voices.find(v => /^en-(GB|US)/i.test(v.lang))
+        || voices.find(v => /^en/i.test(v.lang))
+        || null;
+    }
+
+    function speakText(txt) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      const best = pickBestEnglishVoice();
+      if (best) u.voice = best;
+      u.lang = best ? best.lang : 'en-GB';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function playAudioClip(filePath, fallbackText) {
+      stopAllAudio();
+      if (filePath) {
+        try {
+          const audio = new Audio(filePath);
+          activeAudio = audio;
+          audio.onerror = () => {
+            if (activeAudio === audio) activeAudio = null;
+            speakText(fallbackText);
+          };
+          audio.onended = () => {
+            if (activeAudio === audio) activeAudio = null;
+          };
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => {
+              if (activeAudio === audio) activeAudio = null;
+              speakText(fallbackText);
+            });
+          }
+          return;
+        } catch (_) {}
+      }
+      speakText(fallbackText);
+    }
+
+    function selectHotspot(id) {
+      const h = hotspots[id];
+      document.getElementById('ro-badge').textContent = '0' + id + ' // ' + h.word.toUpperCase();
+      document.getElementById('ro-ipa').textContent = h.ipa;
+      document.getElementById('ro-text').textContent = h.def;
+      document.getElementById('ro-example').textContent = h.example;
+      currentSpeech = h.speech;
+      currentAudioFile = h.audio;
+      playAudioClip(h.audio, h.speech);
+    }
+
+    function speakCurrent() {
+      playAudioClip(currentAudioFile, currentSpeech);
+    }
+
+    function speakLog() {
+      const log = "Captain's Log, Stardate 4 7 6 3 4 point 4. Welcome to Unit 1: Beyond the Outer Rim, with Atilla Teacher! Today our crew landed on Tatooine. It is hotter and rockier than Earth, with two bright suns in the sky. Tomorrow, we will explore the planetary outpost!";
+      document.getElementById('ro-badge').textContent = '🎙️ CAPTAIN’S LOG AUDIO';
+      document.getElementById('ro-ipa').textContent = 'STARDATE 47634.4 • ATİLLA TEACHER';
+      document.getElementById('ro-text').textContent = '“Today our crew landed on Tatooine. It is hotter and rockier than Earth, with two bright suns in the sky!”';
+      document.getElementById('ro-example').textContent = '“Tomorrow, we will explore the planetary outpost!” (Comparatives & Future Will)';
+      currentSpeech = log;
+      currentAudioFile = 'audio/cover_captains_log.mp3';
+      playAudioClip('audio/cover_captains_log.mp3', log);
+    }
+
+    let currentPageIndex = 0;
+    const readyPages = [0, 1, 2, 3, 4, 5];
+    let pendingIframeView = 'double';
+    const pageSources = {
+      1: {
+        frameId: 'view-page-frame',
+        iframeId: 'unit-page-iframe',
+        src: 'unit_1_page_1.html',
+        subtitle: 'BEYOND THE OUTER RIM 7 • PAGES 1–2: FIRST CONTACT • ATİLLA TEACHER'
+      },
+      2: {
+        frameId: 'view-page-frame-2',
+        iframeId: 'unit-page-iframe-2',
+        src: 'unit_1_page_2.html',
+        subtitle: 'BEYOND THE OUTER RIM 7 • PAGES 3–4: SOLAR SYSTEM & COMPARATIVES • ATİLLA TEACHER'
+      },
+      3: {
+        frameId: 'view-page-frame-3',
+        iframeId: 'unit-page-iframe-3',
+        src: 'unit_1_page_3.html',
+        subtitle: 'BEYOND THE OUTER RIM 7 • PAGES 5–6: GALACTIC RECORDS & SECTOR 7 • ATİLLA TEACHER'
+      },
+      4: {
+        frameId: 'view-page-frame-4',
+        iframeId: 'unit-page-iframe-4',
+        src: 'unit_1_page_4.html',
+        subtitle: 'BEYOND THE OUTER RIM 7 • PAGES 7–8: FUTURE WILL & BRIDGE • ATİLLA TEACHER'
+      },
+      5: {
+        frameId: 'view-page-frame-5',
+        iframeId: 'unit-page-iframe-5',
+        src: 'unit_1_page_5.html',
+        subtitle: 'BEYOND THE OUTER RIM 7 • PAGES 9–10: PROJECT & GRADUATION ARENA • ATİLLA TEACHER'
+      }
+    };
+
+    function getPageElement(idx) {
+      if (idx === 0) return document.getElementById('view-smartboard');
+      const cfg = pageSources[idx];
+      return cfg ? document.getElementById(cfg.frameId) : null;
+    }
+
+    function updateCurlHandles() {
+      const prevEl = document.getElementById('curl-prev');
+      const nextEl = document.getElementById('curl-next');
+      const isA4 = document.body.classList.contains('a4-mode');
+      if (isA4) {
+        prevEl.classList.add('hidden');
+        nextEl.classList.add('hidden');
+        return;
+      }
+      const pos = readyPages.indexOf(currentPageIndex);
+      prevEl.classList.toggle('hidden', pos <= 0);
+      nextEl.classList.toggle('hidden', pos < 0 || pos >= readyPages.length - 1);
+    }
+
+    function playPageFlipSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const dur = 0.18;
+        const bufSize = Math.floor(ctx.sampleRate * dur);
+        const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) {
+          const env = Math.sin((i / bufSize) * Math.PI);
+          data[i] = (Math.random() * 2 - 1) * env * 0.28;
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1400, ctx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(2800, ctx.currentTime + dur);
+        filter.Q.value = 1.1;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.35, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + dur);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start();
+      } catch (_) {}
+    }
+
+    function openAppPage(pageIndex) {
+      stopAllAudio();
+      Object.values(pageSources).forEach(cfg => {
+        const ifr = document.getElementById(cfg.iframeId);
+        if (ifr && ifr.contentWindow) {
+          try { ifr.contentWindow.postMessage({ type: 'stopAllAudio' }, '*'); } catch (_) {}
+        }
+      });
+
+      const sb = document.getElementById('view-smartboard');
+      const a4 = document.getElementById('view-a4');
+      const pageFrame1 = document.getElementById('view-page-frame');
+      const pageFrame2 = document.getElementById('view-page-frame-2');
+      const pageFrame3 = document.getElementById('view-page-frame-3');
+      const pageFrame4 = document.getElementById('view-page-frame-4');
+      const pageFrame5 = document.getElementById('view-page-frame-5');
+      const coverCtrls = document.getElementById('cover-controls');
+      const pageCtrls = document.getElementById('page-controls');
+      const subtitle = document.getElementById('app-header-subtitle');
+
+      currentPageIndex = pageIndex;
+      document.body.classList.remove('a4-mode');
+      sb.style.clipPath = '';
+      if (pageFrame1) pageFrame1.style.clipPath = '';
+      if (pageFrame2) pageFrame2.style.clipPath = '';
+      if (pageFrame3) pageFrame3.style.clipPath = '';
+      if (pageFrame4) pageFrame4.style.clipPath = '';
+      if (pageFrame5) pageFrame5.style.clipPath = '';
+
+      const inactiveCls = (idx) => idx === 0
+        ? 'px-2.5 py-1 rounded bg-[#294863] text-[#F7F3E8] font-bold border border-[#E8AE38]/50 hover:bg-[#365D7D] cursor-pointer'
+        : 'px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer';
+      const activeCls = 'px-2.5 py-1 rounded bg-[#D95326] text-white font-black ring-2 ring-[#E8AE38] cursor-pointer';
+
+      if (pageIndex === 0) {
+        if (pageFrame1) { pageFrame1.classList.add('hidden'); pageFrame1.style.zIndex = '10'; }
+        if (pageFrame2) { pageFrame2.classList.add('hidden'); pageFrame2.style.zIndex = '10'; }
+        if (pageFrame3) { pageFrame3.classList.add('hidden'); pageFrame3.style.zIndex = '10'; }
+        if (pageFrame4) { pageFrame4.classList.add('hidden'); pageFrame4.style.zIndex = '10'; }
+        if (pageFrame5) { pageFrame5.classList.add('hidden'); pageFrame5.style.zIndex = '10'; }
+        sb.style.zIndex = '10';
+        pageCtrls.classList.add('hidden');
+        coverCtrls.classList.remove('hidden');
+        switchMode('smartboard');
+        if (subtitle) subtitle.textContent = 'BEYOND THE OUTER RIM 7 • STARFLEET EDITION • ATİLLA TEACHER';
+      } else if (pageSources[pageIndex]) {
+        const cfg = pageSources[pageIndex];
+        sb.classList.add('hidden');
+        sb.style.zIndex = '10';
+        a4.classList.add('hidden');
+        coverCtrls.classList.add('hidden');
+        pageCtrls.classList.remove('hidden');
+
+        Object.entries(pageSources).forEach(([k, item]) => {
+          const fr = document.getElementById(item.frameId);
+          if (!fr) return;
+          if (Number(k) === pageIndex) {
+            fr.classList.remove('hidden');
+            fr.style.zIndex = '10';
+          } else {
+            fr.classList.add('hidden');
+            fr.style.zIndex = '10';
+          }
+        });
+
+        pendingIframeView = 'double';
+        if (subtitle) subtitle.textContent = cfg.subtitle;
+        ensurePageLoaded(pageIndex);
+        const iframe = document.getElementById(cfg.iframeId);
+        if (iframe && iframe.contentWindow) {
+          try { iframe.contentWindow.postMessage({ type: 'setPageView', mode: pendingIframeView }, '*'); } catch (_) {}
+        }
+      }
+
+      [0, 1, 2, 3, 4, 5].forEach(idx => {
+        const btn = document.getElementById('nav-page-' + idx);
+        if (btn) btn.className = (idx === pageIndex) ? activeCls : inactiveCls(idx);
+      });
+      if (window.location.protocol.startsWith('http')) {
+        try {
+          const url = new URL(window.location.href);
+          if (pageIndex === 0) url.searchParams.delete('page');
+          else url.searchParams.set('page', String(pageIndex));
+          history.replaceState(null, '', url.toString());
+        } catch (_) {}
+      }
+      updateCurlHandles();
+    }
+
+    function ensurePageLoaded(idx) {
+      const cfg = pageSources[idx];
+      if (!cfg) return;
+      const iframe = document.getElementById(cfg.iframeId);
+      if (!iframe) return;
+      if (!iframe.dataset.boundLoad) {
+        iframe.dataset.boundLoad = '1';
+        iframe.addEventListener('load', () => {
+          try {
+            if (iframe.contentWindow) {
+              iframe.contentWindow.postMessage({ type: 'setPageView', mode: pendingIframeView }, '*');
+            }
+          } catch (_) {}
+        });
+      }
+      if (!iframe.getAttribute('src')) {
+        iframe.setAttribute('src', cfg.src);
+      }
+    }
+
+    function togglePinQuiz() {
+      quizHidden = !quizHidden;
+      document.querySelectorAll('.pin-label').forEach(el => {
+        el.textContent = quizHidden ? '??? (Guess)' : el.getAttribute('data-word');
+      });
+      document.getElementById('pin-state-txt').textContent = quizHidden ? 'Quiz Mode (Hidden)' : 'On';
+    }
+
+    function switchMode(mode) {
+      const sb = document.getElementById('view-smartboard');
+      const a4 = document.getElementById('view-a4');
+      const bSb = document.getElementById('btn-mode-sb');
+      const bA4 = document.getElementById('btn-mode-a4');
+      if (mode === 'a4') {
+        document.body.classList.add('a4-mode');
+        sb.classList.add('hidden');
+        a4.classList.remove('hidden');
+        bA4.className = 'px-3 py-1 rounded-lg font-mono font-black bg-[#E8AE38] text-[#14181B] cursor-pointer';
+        bSb.className = 'px-3 py-1 rounded-lg font-mono font-bold bg-[#294863] text-[#F7F3E8] border border-[#E8AE38]/40 hover:bg-[#365D7D] cursor-pointer';
+      } else {
+        document.body.classList.remove('a4-mode');
+        a4.classList.add('hidden');
+        sb.classList.remove('hidden');
+        bSb.className = 'px-3 py-1 rounded-lg font-mono font-black bg-[#E8AE38] text-[#14181B] cursor-pointer';
+        bA4.className = 'px-3 py-1 rounded-lg font-mono font-bold bg-[#294863] text-[#F7F3E8] border border-[#E8AE38]/40 hover:bg-[#365D7D] cursor-pointer';
+      }
+      updateCurlHandles();
+    }
+
+    /* =================================================================== */
+    /* INTERACTIVE CORNER-DRAG LIVE PAGE-CURL PHYSICS ENGINE               */
+    /* =================================================================== */
+    let curlState = null;
+
+    function renderPageCurl(dir, rawX, rawY) {
+      if (!curlState) return;
+      const { W, H, topEl, canvas, isCover } = curlState;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, W, H);
+
+      const originX = dir === 'next' ? W : 0;
+      const px = dir === 'next'
+        ? Math.max(4, Math.min(W - 3, rawX))
+        : Math.max(3, Math.min(W - 4, rawX));
+      const py = Math.max(H * 0.14, Math.min(H - 3, rawY));
+
+      const dx = originX - px;
+      const dy = H - py;
+      const Mx = (originX + px) / 2;
+      const My = (H + py) / 2;
+
+      const Bx = Mx - (dy * dy) / (2 * dx);
+      const Ey = dy > 0.5 ? My - (dx * dx) / (2 * dy) : -1;
+
+      const clampedBx = Math.max(0, Math.min(W, Bx));
+
+      let flapPoly = [];
+      let foldA, foldB;
+
+      if (Ey >= 0) {
+        if (dir === 'next') {
+          topEl.style.clipPath = `polygon(0 0, 100% 0, 100% ${Ey.toFixed(1)}px, ${clampedBx.toFixed(1)}px 100%, 0 100%)`;
+        } else {
+          topEl.style.clipPath = `polygon(0 0, 100% 0, 100% 100%, ${clampedBx.toFixed(1)}px 100%, 0 ${Ey.toFixed(1)}px)`;
+        }
+        flapPoly = [
+          { x: clampedBx, y: H },
+          { x: px, y: py },
+          { x: originX, y: Ey }
+        ];
+        foldA = { x: clampedBx, y: H };
+        foldB = { x: originX, y: Ey };
+      } else {
+        const Tx = Math.max(0, Math.min(W, Mx + (dy * My) / dx));
+        const denom = dx * dx + dy * dy;
+        const t = ((originX - Mx) * dx + (0 - My) * dy) / denom;
+        const Ptx = originX - 2 * t * dx;
+        const Pty = -2 * t * dy;
+
+        if (dir === 'next') {
+          topEl.style.clipPath = `polygon(0 0, ${Tx.toFixed(1)}px 0, ${clampedBx.toFixed(1)}px 100%, 0 100%)`;
+        } else {
+          topEl.style.clipPath = `polygon(${Tx.toFixed(1)}px 0, 100% 0, 100% 100%, ${clampedBx.toFixed(1)}px 100%)`;
+        }
+        flapPoly = [
+          { x: clampedBx, y: H },
+          { x: px, y: py },
+          { x: Ptx, y: Pty },
+          { x: Tx, y: 0 }
+        ];
+        foldA = { x: clampedBx, y: H };
+        foldB = { x: Tx, y: 0 };
+      }
+
+      // 1. Cast drop shadow on the newly revealed underlying page
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(foldA.x, foldA.y);
+      ctx.lineTo(foldB.x, foldB.y);
+      ctx.lineTo(originX, 0);
+      ctx.lineTo(originX, H);
+      ctx.closePath();
+      ctx.clip();
+
+      ctx.beginPath();
+      ctx.moveTo(foldA.x, foldA.y);
+      ctx.lineTo(foldB.x, foldB.y);
+      ctx.strokeStyle = 'rgba(10, 16, 22, 0.36)';
+      ctx.lineWidth = 24;
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+      ctx.shadowBlur = 18;
+      ctx.stroke();
+      ctx.restore();
+
+      // 2. Draw turned-back page flap with curved shading gradient
+      ctx.save();
+      ctx.beginPath();
+      flapPoly.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.closePath();
+
+      const grad = ctx.createLinearGradient(Mx, My, px, py);
+      if (isCover) {
+        grad.addColorStop(0, '#1D3347');
+        grad.addColorStop(0.45, '#3A5D7A');
+        grad.addColorStop(0.85, '#294863');
+        grad.addColorStop(1, '#14181B');
+      } else {
+        grad.addColorStop(0, '#D4C9B3');
+        grad.addColorStop(0.45, '#FAF7F0');
+        grad.addColorStop(0.85, '#E9E0CE');
+        grad.addColorStop(1, '#CFC3AB');
+      }
+
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.38)';
+      ctx.shadowBlur = 16;
+      ctx.shadowOffsetX = dir === 'next' ? -6 : 6;
+      ctx.shadowOffsetY = -4;
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = isCover ? 'rgba(232, 174, 56, 0.7)' : 'rgba(29, 51, 71, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function animateCurlTo(fromX, fromY, toX, toY, durationMs, onComplete) {
+      const start = performance.now();
+      function step(now) {
+        if (!curlState) return;
+        const p = Math.min(1, (now - start) / durationMs);
+        const ease = 1 - Math.pow(1 - p, 3);
+        const cx = fromX + (toX - fromX) * ease;
+        const cy = fromY + (toY - fromY) * ease;
+        renderPageCurl(curlState.dir, cx, cy);
+        if (p < 1) {
+          requestAnimationFrame(step);
+        } else {
+          onComplete();
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function startCornerDrag(dir, e) {
+      if (curlState) return;
+      const pos = readyPages.indexOf(currentPageIndex);
+      const targetIdx = dir === 'next' ? readyPages[pos + 1] : readyPages[pos - 1];
+      if (targetIdx === undefined) return;
+
+      const wrapper = document.getElementById('book-stage-wrapper');
+      const rect = wrapper.getBoundingClientRect();
+      const W = rect.width;
+      const H = rect.height;
+
+      const topEl = getPageElement(currentPageIndex);
+      const underEl = getPageElement(targetIdx);
+
+      // Reveal target page underneath top page
+      if (pageSources[targetIdx]) ensurePageLoaded(targetIdx);
+      if (topEl === underEl) {
+        playPageFlipSound();
+        openAppPage(targetIdx);
+        return;
+      }
+      underEl.classList.remove('hidden');
+      underEl.style.zIndex = '10';
+      topEl.style.zIndex = '20';
+
+      const overlay = document.getElementById('flip-overlay');
+      const canvas = document.getElementById('curl-canvas');
+      canvas.width = Math.round(W);
+      canvas.height = Math.round(H);
+      overlay.classList.remove('hidden');
+      try { overlay.setPointerCapture(e.pointerId); } catch (_) {}
+
+      const startX = e.clientX - rect.left;
+      const startY = e.clientY - rect.top;
+
+      curlState = {
+        dir,
+        targetIdx,
+        rect,
+        W,
+        H,
+        topEl,
+        underEl,
+        overlay,
+        canvas,
+        isCover: currentPageIndex === 0,
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        lastX: startX,
+        lastY: startY,
+        animating: false
+      };
+
+      renderPageCurl(dir, startX, startY);
+    }
+
+    document.getElementById('curl-next').addEventListener('pointerdown', (e) => startCornerDrag('next', e));
+    document.getElementById('curl-prev').addEventListener('pointerdown', (e) => startCornerDrag('prev', e));
+
+    document.getElementById('flip-overlay').addEventListener('pointermove', (e) => {
+      if (!curlState || curlState.animating) return;
+      const x = e.clientX - curlState.rect.left;
+      const y = e.clientY - curlState.rect.top;
+      curlState.lastX = x;
+      curlState.lastY = y;
+      renderPageCurl(curlState.dir, x, y);
+    });
+
+    function finishCornerDrag(e) {
+      if (!curlState || curlState.animating) return;
+      curlState.animating = true;
+      const { dir, targetIdx, W, H, topEl, underEl, overlay, startClientX, startClientY, lastX, lastY } = curlState;
+
+      const moved = Math.hypot(e.clientX - startClientX, e.clientY - startClientY);
+      const pulledRatio = dir === 'next' ? (W - lastX) / W : lastX / W;
+      const shouldTurn = moved < 10 || pulledRatio > 0.22;
+
+      if (shouldTurn) {
+        playPageFlipSound();
+        const destX = dir === 'next' ? 4 : W - 4;
+        const destY = H - 20;
+        animateCurlTo(lastX, lastY, destX, destY, 300, () => {
+          overlay.classList.add('hidden');
+          topEl.style.clipPath = '';
+          curlState = null;
+          openAppPage(targetIdx);
+        });
+      } else {
+        const originX = dir === 'next' ? W - 3 : 3;
+        animateCurlTo(lastX, lastY, originX, H - 3, 210, () => {
+          overlay.classList.add('hidden');
+          topEl.style.clipPath = '';
+          topEl.style.zIndex = '10';
+          underEl.classList.add('hidden');
+          curlState = null;
+        });
+      }
+    }
+
+    document.getElementById('flip-overlay').addEventListener('pointerup', finishCornerDrag);
+    document.getElementById('flip-overlay').addEventListener('pointercancel', finishCornerDrag);
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    window.addEventListener('load', () => {
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        let p = parseInt(sp.get('page'), 10);
+        if (isNaN(p) && /^#page-(\d+)$/.test(window.location.hash)) {
+          p = parseInt(RegExp.$1, 10);
+        }
+        if (p >= 1 && p <= 5) openAppPage(p);
+      } catch (_) {}
+      setTimeout(() => { ensurePageLoaded(1); ensurePageLoaded(2); ensurePageLoaded(3); ensurePageLoaded(4); ensurePageLoaded(5); }, 600);
+    });
+
+    /* =================================================================== */
+    /* QR SHARE MODAL & DEEP-LINK GENERATOR                                */
+    /* =================================================================== */
+    let qrTargetPage = 0;
+
+    function getDefaultBaseUrl() {
+      if (window.location.protocol.startsWith('http')) {
+        const u = new URL(window.location.href);
+        u.search = '';
+        u.hash = '';
+        return u.toString();
+      }
+      return 'https://USERNAME.github.io/beyond-the-outer-rim-7/';
+    }
+
+    function openQrModal() {
+      const inp = document.getElementById('qr-base-url');
+      if (inp && !inp.dataset.edited) {
+        inp.value = getDefaultBaseUrl();
+      }
+      const notice = document.getElementById('qr-local-notice');
+      if (notice) {
+        notice.classList.toggle('hidden', window.location.protocol.startsWith('http'));
+      }
+      setQrTarget(typeof currentPageIndex === 'number' ? currentPageIndex : 0);
+      const modal = document.getElementById('qr-modal');
+      modal.classList.remove('hidden');
+    }
+
+    function closeQrModal() {
+      document.getElementById('qr-modal').classList.add('hidden');
+    }
+
+    function setQrTarget(p) {
+      qrTargetPage = p;
+      [0, 1, 2, 3, 4, 5].forEach(idx => {
+        const b = document.getElementById('qr-pill-' + idx);
+        if (!b) return;
+        b.className = idx === p
+          ? 'px-2.5 py-1 rounded text-xs font-bold cursor-pointer bg-[#E8AE38] text-[#14181B]'
+          : 'px-2.5 py-1 rounded text-xs font-bold cursor-pointer bg-[#294863] text-[#FDFCF9] border border-[#365D7D]';
+      });
+      renderQrCode();
+    }
+
+    function getEncodedQrUrl() {
+      const inp = document.getElementById('qr-base-url');
+      let base = (inp ? inp.value.trim() : '') || getDefaultBaseUrl();
+      base = base.split('?')[0].split('#')[0];
+      return qrTargetPage === 0 ? base : base + '?page=' + qrTargetPage;
+    }
+
+    function renderQrCode() {
+      const url = getEncodedQrUrl();
+      const preview = document.getElementById('qr-url-preview');
+      if (preview) preview.textContent = url;
+      const canvas = document.getElementById('qr-canvas');
+      if (!canvas || typeof qrcode !== 'function') return;
+
+      const qr = qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+      const count = qr.getModuleCount();
+      const size = 260;
+      const quiet = 2;
+      const tile = Math.floor(size / (count + quiet * 2));
+      const actualSize = tile * (count + quiet * 2);
+      canvas.width = actualSize;
+      canvas.height = actualSize;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, actualSize, actualSize);
+      ctx.fillStyle = '#14181B';
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect((c + quiet) * tile, (r + quiet) * tile, tile, tile);
+          }
+        }
+      }
+    }
+
+    function downloadQrPng() {
+      const canvas = document.getElementById('qr-canvas');
+      if (!canvas) return;
+      const a = document.createElement('a');
+      a.download = qrTargetPage === 0 ? 'beyond-the-outer-rim-7-QR.png' : `beyond-the-outer-rim-7-page-${qrTargetPage}-QR.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    }
+
+    function copyQrLink() {
+      const url = getEncodedQrUrl();
+      const fb = document.getElementById('qr-copy-fb');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          if (fb) { fb.textContent = '✓ Copied!'; setTimeout(() => fb.textContent = '', 2000); }
+        }).catch(() => {});
+      }
+    }
+
+    function openQrPoster() {
+      const url = encodeURIComponent(getEncodedQrUrl());
+      window.open('qr-poster.html?url=' + url, '_blank');
+    }
+
+    // Smartboard touch/pen tap fallback for Cover bar, hotspots, and footer navigation
+    (function setupCoverSmartboardTouchTap() {
+      let lastNativeClickAt = 0;
+      let lastSynthClickAt = 0;
+      let touchTap = null;
+      let penTap = null;
+
+      function scheduleTapFallback(tap, endX, endY) {
+        const upTime = Date.now();
+        const dist = Math.hypot(endX - tap.x, endY - tap.y);
+        const maxD = typeof tap.maxDist === 'number' ? tap.maxDist : dist;
+        if (dist <= 36 && maxD <= 45 && (upTime - tap.time) < 2500) {
+          setTimeout(() => {
+            if (lastNativeClickAt < upTime - 25 && tap.el && tap.el.isConnected) {
+              lastSynthClickAt = Date.now();
+              tap.el.click();
+            }
+          }, 80);
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.isTrusted) {
+          if (Date.now() - lastSynthClickAt < 450) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return;
+          }
+          lastNativeClickAt = Date.now();
+        }
+      }, true);
+
+      document.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) { touchTap = null; return; }
+        if (e.target.closest('input, textarea, #curl-prev, #curl-next, #flip-overlay')) return;
+        const tapEl = e.target.closest('button, .hotspot-btn, [onclick]');
+        if (!tapEl) return;
+        const t = e.touches[0];
+        touchTap = { x: t.clientX, y: t.clientY, maxDist: 0, el: tapEl, time: Date.now() };
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (!touchTap || !e.touches || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const d = Math.hypot(t.clientX - touchTap.x, t.clientY - touchTap.y);
+        if (d > touchTap.maxDist) touchTap.maxDist = d;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (!touchTap) return;
+        const tap = touchTap;
+        touchTap = null;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        scheduleTapFallback(tap, t.clientX, t.clientY);
+      }, { passive: true });
+
+      document.addEventListener('touchcancel', () => { touchTap = null; }, { passive: true });
+
+      document.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'pen') return;
+        if (e.target.closest('#curl-prev, #curl-next, #flip-overlay')) return;
+        const tapEl = e.target.closest('button, .hotspot-btn, [onclick]');
+        if (!tapEl) return;
+        penTap = { x: e.clientX, y: e.clientY, maxDist: 0, el: tapEl, time: Date.now() };
+      }, { passive: true });
+
+      document.addEventListener('pointerup', (e) => {
+        if (e.pointerType !== 'pen' || !penTap) return;
+        const tap = penTap;
+        penTap = null;
+        scheduleTapFallback(tap, e.clientX, e.clientY);
+      }, { passive: true });
+
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target.closest('[contenteditable]')) return;
+        if (e.target.closest('button, .hotspot-btn, [onclick]')) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

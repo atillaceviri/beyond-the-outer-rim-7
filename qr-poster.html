@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Classroom Poster &amp; Stickers — Beyond the Outer Rim 7 (Atilla Teacher)</title>
+  <script src="tailwindcss.min.js"></script>
+  <script src="qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: #162432;
+      font-family: Cambria, Georgia, "Times New Roman", serif;
+      color: #1E2328;
+    }
+    .font-oxford-sans { font-family: Calibri, "Segoe UI", Arial, sans-serif; }
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #FDFCF9;
+      padding: 12mm;
+      border-radius: 6px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8mm;
+    }
+    @media (max-width: 860px) {
+      .a4-sheet { width: 100%; min-height: auto; padding: 16px; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; padding: 0 !important; }
+      .a4-sheet {
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 8mm !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+      @page { size: A4 portrait; margin: 4mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Interactive Control Bar (Hidden in Print) -->
+  <div class="no-print max-w-[210mm] mx-auto mb-4 bg-[#14181B] text-[#FDFCF9] border-2 border-[#E8AE38] rounded-xl p-3 font-oxford-sans space-y-2 shadow-lg">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-0.5 rounded bg-[#C84B24] text-white text-xs font-bold uppercase tracking-wider">QR Poster Studio</span>
+        <span class="text-sm font-bold text-[#E8AE38]">Print Classroom Poster &amp; Notebook Stickers</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <button onclick="downloadMainQr()" class="px-3 py-1.5 rounded bg-[#3B6248] text-white font-bold cursor-pointer hover:opacity-90">⬇ Download QR PNG</button>
+        <button onclick="window.print()" class="px-3 py-1.5 rounded bg-[#E8AE38] text-[#14181B] font-bold cursor-pointer hover:opacity-90">🖨️ Print A4 Sheet</button>
+        <a href="index.html" class="px-3 py-1.5 rounded bg-[#294863] text-[#FDFCF9] border border-[#E8AE38]/60 font-bold no-underline">← Back to Book</a>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <label for="poster-url-input" class="font-bold text-[#E8AE38] shrink-0">GitHub Pages URL:</label>
+      <input id="poster-url-input" type="url" oninput="renderAllPosterQrs()" class="flex-1 min-w-[220px] px-2.5 py-1 rounded bg-[#FDFCF9] text-[#1D3347] font-mono text-xs border border-[#9AA8B6] outline-none" />
+      <button onclick="setQuickPage(0)" class="px-2 py-1 rounded bg-[#294863] text-white font-bold cursor-pointer">Full Book</button>
+      <button onclick="setQuickPage(1)" class="px-2 py-1 rounded bg-[#294863] text-white font-bold cursor-pointer">P1–2</button>
+      <button onclick="setQuickPage(2)" class="px-2 py-1 rounded bg-[#294863] text-white font-bold cursor-pointer">P3–4</button>
+      <button onclick="setQuickPage(3)" class="px-2 py-1 rounded bg-[#294863] text-white font-bold cursor-pointer">P5–6</button>
+      <button onclick="setQuickPage(4)" class="px-2 py-1 rounded bg-[#294863] text-white font-bold cursor-pointer">P7–8</button>
+      <button onclick="setQuickPage(5)" class="px-2 py-1 rounded bg-[#294863] text-white font-bold cursor-pointer">P9–10</button>
+    </div>
+  </div>
+
+  <!-- A4 Printable Sheet: Classroom Poster + 4 Cut-Out Student Stickers -->
+  <main class="a4-sheet">
+
+    <!-- TOP: MAIN CLASSROOM BOARD POSTER -->
+    <section class="border-4 border-[#1D3347] outline outline-2 outline-[#C8922A] -outline-offset-4 rounded-xl p-6 bg-white space-y-4">
+      <div class="flex items-center justify-between border-b-2 border-[#1D3347] pb-3">
+        <div>
+          <div class="font-oxford-sans text-xs font-bold uppercase tracking-[0.15em] text-[#C84B24]">
+            Grade 7 English &bull; Unit 1 Interactive Digital Student's Book
+          </div>
+          <h1 class="text-3xl font-bold text-[#1D3347] m-0 tracking-tight">
+            Beyond the Outer Rim 7
+          </h1>
+        </div>
+        <div class="font-oxford-sans text-right">
+          <div class="px-3 py-1 rounded bg-[#1D3347] text-[#E8AE38] text-xs font-bold uppercase">Pages 1–10 + Audio</div>
+          <div class="text-xs font-bold text-[#52606D] mt-1">Atilla Teacher</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 gap-5 items-center">
+        <div class="col-span-12 sm:col-span-7 space-y-3">
+          <div class="h-44 rounded-lg overflow-hidden border-2 border-[#1D3347] bg-[#14181B]">
+            <img src="cover_1_rebel.jpg" alt="Beyond the Outer Rim 7 Cover" class="w-full h-full object-cover block" />
+          </div>
+          <div class="bg-[#F7F3EA] border-l-4 border-[#C84B24] p-3 rounded-r text-sm leading-snug text-[#1D3347]">
+            <div class="font-oxford-sans font-bold text-[#C84B24] uppercase text-xs mb-1">📱 How to Open on Phone or Tablet</div>
+            <p class="m-0">
+              Open your <strong>Camera App</strong>, point it at the QR code, and tap the link to listen to all English tracks, play vocabulary games, and explore the digital book anywhere!
+            </p>
+          </div>
+        </div>
+
+        <div class="col-span-12 sm:col-span-5 flex flex-col items-center justify-center bg-[#F3F6F9] border-2 border-[#1D3347] rounded-xl p-4 space-y-2">
+          <canvas id="poster-qr-main" class="block bg-white p-1 rounded border border-[#CFD8E0]"></canvas>
+          <div id="poster-url-caption" class="font-oxford-sans text-[10px] font-bold text-[#294863] break-all text-center"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUT LINE DIVIDER -->
+    <div class="flex items-center gap-3 font-oxford-sans text-[10px] font-bold uppercase tracking-widest text-[#52606D]">
+      <div class="flex-1 border-t-2 border-dashed border-[#9AA8B6]"></div>
+      <span>✂ Cut Out Student Notebook QR Stickers Below</span>
+      <div class="flex-1 border-t-2 border-dashed border-[#9AA8B6]"></div>
+    </div>
+
+    <!-- BOTTOM: 4 CUT-OUT BOOK COVER / NOTEBOOK QR STICKERS -->
+    <section class="grid grid-cols-2 gap-4">
+      <div class="border-2 border-dashed border-[#1D3347] rounded-lg p-3 bg-white flex items-center gap-3">
+        <canvas class="sticker-qr shrink-0 bg-white border border-[#CFD8E0] rounded"></canvas>
+        <div class="space-y-1 min-w-0">
+          <div class="font-oxford-sans text-[9.5px] font-bold uppercase tracking-wider text-[#C84B24]">Unit 1 Digital Book</div>
+          <div class="text-sm font-bold text-[#1D3347] leading-tight">Beyond the Outer Rim 7</div>
+          <div class="font-oxford-sans text-[10px] text-[#52606D]">Scan to listen &amp; practise Pages 1–10!</div>
+          <div class="font-oxford-sans text-[9.5px] font-bold text-[#294863]">Atilla Teacher</div>
+        </div>
+      </div>
+
+      <div class="border-2 border-dashed border-[#1D3347] rounded-lg p-3 bg-white flex items-center gap-3">
+        <canvas class="sticker-qr shrink-0 bg-white border border-[#CFD8E0] rounded"></canvas>
+        <div class="space-y-1 min-w-0">
+          <div class="font-oxford-sans text-[9.5px] font-bold uppercase tracking-wider text-[#C84B24]">Unit 1 Digital Book</div>
+          <div class="text-sm font-bold text-[#1D3347] leading-tight">Beyond the Outer Rim 7</div>
+          <div class="font-oxford-sans text-[10px] text-[#52606D]">Scan to listen &amp; practise Pages 1–10!</div>
+          <div class="font-oxford-sans text-[9.5px] font-bold text-[#294863]">Atilla Teacher</div>
+        </div>
+      </div>
+
+      <div class="border-2 border-dashed border-[#1D3347] rounded-lg p-3 bg-white flex items-center gap-3">
+        <canvas class="sticker-qr shrink-0 bg-white border border-[#CFD8E0] rounded"></canvas>
+        <div class="space-y-1 min-w-0">
+          <div class="font-oxford-sans text-[9.5px] font-bold uppercase tracking-wider text-[#C84B24]">Unit 1 Digital Book</div>
+          <div class="text-sm font-bold text-[#1D3347] leading-tight">Beyond the Outer Rim 7</div>
+          <div class="font-oxford-sans text-[10px] text-[#52606D]">Scan to listen &amp; practise Pages 1–10!</div>
+          <div class="font-oxford-sans text-[9.5px] font-bold text-[#294863]">Atilla Teacher</div>
+        </div>
+      </div>
+
+      <div class="border-2 border-dashed border-[#1D3347] rounded-lg p-3 bg-white flex items-center gap-3">
+        <canvas class="sticker-qr shrink-0 bg-white border border-[#CFD8E0] rounded"></canvas>
+        <div class="space-y-1 min-w-0">
+          <div class="font-oxford-sans text-[9.5px] font-bold uppercase tracking-wider text-[#C84B24]">Unit 1 Digital Book</div>
+          <div class="text-sm font-bold text-[#1D3347] leading-tight">Beyond the Outer Rim 7</div>
+          <div class="font-oxford-sans text-[10px] text-[#52606D]">Scan to listen &amp; practise Pages 1–10!</div>
+          <div class="font-oxford-sans text-[9.5px] font-bold text-[#294863]">Atilla Teacher</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function drawQrToCanvas(canvas, url, targetSize) {
+      if (!canvas || typeof qrcode !== 'function' || !url) return;
+      const qr = qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+      const count = qr.getModuleCount();
+      const quiet = 2;
+      const tile = Math.max(2, Math.floor(targetSize / (count + quiet * 2)));
+      const actual = tile * (count + quiet * 2);
+      canvas.width = actual;
+      canvas.height = actual;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, actual, actual);
+      ctx.fillStyle = '#14181B';
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect((c + quiet) * tile, (r + quiet) * tile, tile, tile);
+          }
+        }
+      }
+    }
+
+    function getInitialPosterUrl() {
+      const sp = new URLSearchParams(window.location.search);
+      const paramUrl = sp.get('url');
+      if (paramUrl) return paramUrl;
+      if (window.location.protocol.startsWith('http')) {
+        return window.location.href.replace(/qr-poster\.html.*$/i, 'index.html');
+      }
+      return 'https://USERNAME.github.io/beyond-the-outer-rim-7/';
+    }
+
+    function renderAllPosterQrs() {
+      const inp = document.getElementById('poster-url-input');
+      const url = (inp.value || '').trim() || 'https://USERNAME.github.io/beyond-the-outer-rim-7/';
+      document.getElementById('poster-url-caption').textContent = url;
+      drawQrToCanvas(document.getElementById('poster-qr-main'), url, 230);
+      document.querySelectorAll('.sticker-qr').forEach(cv => drawQrToCanvas(cv, url, 112));
+    }
+
+    function setQuickPage(p) {
+      const inp = document.getElementById('poster-url-input');
+      const base = (inp.value || '').split('?')[0].split('#')[0] || 'https://USERNAME.github.io/beyond-the-outer-rim-7/';
+      inp.value = p === 0 ? base : base + '?page=' + p;
+      renderAllPosterQrs();
+    }
+
+    function downloadMainQr() {
+      const canvas = document.getElementById('poster-qr-main');
+      if (!canvas) return;
+      const a = document.createElement('a');
+      a.download = 'beyond-the-outer-rim-7-classroom-QR.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    }
+
+    window.addEventListener('load', () => {
+      document.getElementById('poster-url-input').value = getInitialPosterUrl();
+      renderAllPosterQrs();
+    });
+  </script>
+</body>
+</html>

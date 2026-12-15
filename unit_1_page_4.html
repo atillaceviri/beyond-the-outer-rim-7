@@ -1,0 +1,2533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1: Beyond the Outer Rim — Pages 7–8 (Atilla Teacher)</title>
+  <script src="tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --navy-ink: #1D3347;
+      --slate-blue: #294863;
+      --gold-accent: #C8922A;
+      --gold-bright: #E8AE38;
+      --terracotta: #C84B24;
+      --sage-green: #3B6248;
+      --paper-white: #FDFCF9;
+      --paper-tint: #F7F3EA;
+      --cool-tint: #F3F6F9;
+      --charcoal: #1E2328;
+      --muted-grey: #52606D;
+      --line-grey: #CFD8E0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper-white);
+      color: var(--charcoal);
+      font-family: Cambria, Georgia, "Times New Roman", serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-oxford-sans {
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    }
+
+    .paper-grain {
+      background-image: radial-gradient(rgba(29, 51, 71, 0.035) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+
+    .zbook-shell {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 22px;
+      background-color: var(--paper-white);
+    }
+
+    @media (min-width: 1024px) {
+      .zbook-shell { height: 100vh; }
+    }
+
+    .ox-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background-color: #E8EDF1;
+      border: 1px solid #CFD8E0;
+      color: #1D3347;
+      flex-shrink: 0;
+    }
+
+    /* Pill / Choice Buttons */
+    .tf-btn {
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid #CFD8E0;
+      background-color: #F3F6F9;
+      color: #1D3347;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tf-btn:hover { background-color: #E8EDF1; }
+    .tf-btn.selected {
+      background-color: #1D3347;
+      border-color: #1D3347;
+      color: #FDFCF9;
+      font-weight: 700;
+    }
+    .tf-btn.quiz-ok {
+      background-color: #3B6248 !important;
+      border-color: #3B6248 !important;
+      color: #FFFFFF !important;
+      font-weight: 700;
+    }
+    .tf-btn.quiz-err {
+      background-color: #C84B24 !important;
+      border-color: #C84B24 !important;
+      color: #FFFFFF !important;
+      font-weight: 700;
+    }
+    .tf-btn.key-answer {
+      background-color: #3B6248 !important;
+      color: #FFFFFF !important;
+      border-color: #3B6248 !important;
+      font-weight: 700;
+      box-shadow: 0 0 0 2px rgba(59, 98, 72, 0.25);
+    }
+
+    .btn-reveal-one {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 4px;
+      border: 1px solid #CFD8E0;
+      background-color: #F3F6F9;
+      color: #294863;
+      font-size: 10px;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: all 0.15s ease;
+    }
+    .btn-reveal-one:hover,
+    .btn-reveal-one.active {
+      opacity: 1;
+      background-color: #3B6248;
+      border-color: #3B6248;
+      color: #FFFFFF;
+    }
+
+    /* Activity 1: Time-Warp Word Scramble Tiles */
+    .scramble-row {
+      border: 1px solid #CFD8E0;
+      background-color: #FFFFFF;
+      border-radius: 6px;
+      padding: 4px 7px;
+      transition: all 0.15s ease;
+    }
+    .scramble-row.row-ok {
+      border-color: #3B6248 !important;
+      background-color: rgba(59, 98, 72, 0.08) !important;
+    }
+    .scramble-row.row-err {
+      border-color: #C84B24 !important;
+      background-color: rgba(200, 75, 36, 0.08) !important;
+    }
+    .scramble-row.key-filled {
+      border-color: #3B6248 !important;
+      background-color: rgba(59, 98, 72, 0.11) !important;
+    }
+    .scramble-slots {
+      min-height: 22px;
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      border-bottom: 1.5px dotted #9AA8B6;
+      padding-bottom: 2px;
+    }
+    .scramble-placeholder {
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 10.5px;
+      color: #7B8794;
+      font-style: italic;
+      pointer-events: none;
+    }
+    .scramble-slots.has-tiles .scramble-placeholder {
+      display: none;
+    }
+    .scramble-bank {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+    }
+    .scramble-tile {
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 4px;
+      border: 1px solid #9AA8B6;
+      background-color: #F3F6F9;
+      color: #1D3347;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      line-height: 1.25;
+    }
+    .scramble-tile:hover {
+      border-color: #C8922A;
+      background-color: #FDF6E2;
+    }
+    .scramble-slots .scramble-tile {
+      background-color: #1D3347;
+      border-color: #1D3347;
+      color: #E8AE38;
+    }
+    .scramble-row.row-ok .scramble-slots .scramble-tile {
+      background-color: #3B6248;
+      border-color: #3B6248;
+      color: #FFFFFF;
+    }
+    .scramble-key-preview {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #2A4B35;
+      font-family: Cambria, Georgia, serif;
+    }
+    .scramble-row.key-filled .scramble-key-preview {
+      display: inline;
+    }
+    .scramble-row.key-filled .scramble-slots > .scramble-tile,
+    .scramble-row.key-filled .scramble-placeholder,
+    .scramble-row.key-filled .scramble-bank {
+      display: none;
+    }
+
+    /* Activity 3: Bridge Radar Sequence Cards */
+    .radar-card {
+      border: 1.5px solid #CFD8E0;
+      background-color: #FFFFFF;
+      border-radius: 6px;
+      padding: 6px 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .radar-card:hover {
+      border-color: #C8922A;
+      background-color: #FDFCF9;
+    }
+    .radar-card.has-order {
+      border-color: #1D3347;
+      background-color: #F3F6F9;
+    }
+    .radar-card.radar-ok {
+      border-color: #3B6248 !important;
+      background-color: rgba(59, 98, 72, 0.13) !important;
+    }
+    .radar-card.radar-err {
+      border-color: #C84B24 !important;
+      background-color: rgba(200, 75, 36, 0.11) !important;
+    }
+    .radar-card.key-filled {
+      border-color: #3B6248 !important;
+      background-color: rgba(59, 98, 72, 0.15) !important;
+    }
+    .radar-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background-color: #E8EDF1;
+      border: 1.5px solid #9AA8B6;
+      color: #1D3347;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .radar-card.has-order .radar-badge {
+      background-color: #1D3347;
+      border-color: #E8AE38;
+      color: #E8AE38;
+    }
+    .radar-card.radar-ok .radar-badge,
+    .radar-card.key-filled .radar-badge {
+      background-color: #3B6248 !important;
+      border-color: #3B6248 !important;
+      color: #FFFFFF !important;
+    }
+    .radar-card.radar-err .radar-badge {
+      background-color: #C84B24 !important;
+      border-color: #C84B24 !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Activity 4: Bridge Role-Play Studio */
+    .rp-line {
+      border: 1px solid #CFD8E0;
+      border-left-width: 3px;
+      border-radius: 5px;
+      padding: 4px 8px;
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .rp-line[data-role="captain"] { border-left-color: #1D3347; }
+    .rp-line[data-role="officer"] { border-left-color: #3B6248; }
+    .rp-line[data-role="pilot"]   { border-left-color: #C84B24; }
+    .rp-line.rp-dim { opacity: 0.34; }
+    .rp-line.rp-focus {
+      background-color: #FDF6E2;
+      border-color: #C8922A;
+      box-shadow: 0 0 0 1px rgba(200, 146, 42, 0.3);
+    }
+    .rp-line.rp-speaking {
+      background-color: #FEF3C7 !important;
+      border-color: #C84B24 !important;
+      box-shadow: 0 0 0 2px rgba(200, 75, 36, 0.25);
+    }
+    .rp-mask-phrase {
+      display: inline;
+      font-weight: 700;
+      color: #1D3347;
+      border-radius: 4px;
+      padding: 0;
+      transition: all 0.12s ease;
+    }
+    .rp-mask-phrase .rp-q { display: none; }
+    .rp-line.role-masked .rp-mask-phrase:not(.rp-unmasked) {
+      background-color: #1D3347;
+      color: #E8AE38;
+      padding: 0 7px;
+      cursor: pointer;
+    }
+    .rp-line.role-masked .rp-mask-phrase:not(.rp-unmasked) .rp-raw { display: none; }
+    .rp-line.role-masked .rp-mask-phrase:not(.rp-unmasked) .rp-q { display: inline; font-family: Calibri, sans-serif; font-size: 10.5px; letter-spacing: 0.04em; }
+
+    /* Explicit Fullscreen Modal Display & Layering Guarantees */
+    #zoom-modal.hidden, #teach-vocab-modal.hidden, #teach-grammar-modal.hidden {
+      display: none !important;
+    }
+    #zoom-modal:not(.hidden), #teach-vocab-modal:not(.hidden), #teach-grammar-modal:not(.hidden) {
+      display: flex !important;
+      position: fixed !important;
+      inset: 0 !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 9999 !important;
+    }
+
+    /* Smartboard IR touchscreen reliability */
+    button, [onclick], .ox-badge, h2, .btn-fs-trigger, .btn-reveal-one, .tf-btn, .scramble-tile, .radar-card, .rp-mask-phrase, label {
+      touch-action: none;
+      -webkit-tap-highlight-color: rgba(200, 146, 42, 0.22);
+    }
+
+    #main-spread section[id^="sec-"], #timeline-era-strip, #bridge-scene-strip {
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(200, 146, 42, 0.22);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    #main-spread section[id^="sec-"]:hover, #timeline-era-strip:hover, #bridge-scene-strip:hover {
+      background-color: rgba(232, 174, 56, 0.045);
+      box-shadow: inset 0 0 0 1px rgba(200, 146, 42, 0.35);
+    }
+
+    /* Fullscreen Modal Stage Canvas Scaling */
+    #zoom-body > section, #zoom-body > .zoom-bridge-strip {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    #zoom-body > .zoom-bridge-strip { margin-bottom: 12px; }
+    #zoom-body > section {
+      background: #FDFCF9;
+      border: 1.5px solid #CFD8E0;
+      border-radius: 12px;
+      padding: 20px 28px;
+      box-shadow: 0 12px 36px rgba(29, 51, 71, 0.10);
+    }
+    #zoom-body section h2 { font-size: 22px !important; margin-bottom: 3px !important; }
+    #zoom-body .sec-instruction { font-size: 14.5px !important; }
+    #zoom-body .ox-badge { width: 48px; height: 48px; }
+    #zoom-body .ox-badge svg { width: 22px; height: 22px; }
+    #zoom-body .scramble-row { padding: 8px 12px; }
+    #zoom-body .scramble-slots { min-height: 30px; }
+    #zoom-body .scramble-tile { font-size: 15px !important; padding: 3px 11px !important; }
+    #zoom-body .scramble-key-preview { font-size: 15.5px; }
+    #zoom-body .tf-btn { font-size: 15px; padding: 3px 12px; }
+    #zoom-body .btn-reveal-one { height: 26px; padding: 0 8px; font-size: 12.5px; }
+    #zoom-body .radar-card { padding: 12px 14px; font-size: 15px; }
+    #zoom-body .radar-badge { width: 32px; height: 32px; font-size: 15px; }
+    #zoom-body .rp-line { padding: 8px 14px; font-size: 15.5px !important; }
+
+    /* =================================================================== */
+    /* OPEN PRINTED OXFORD BOOK SPREAD (TWO PAGES SIDE-BY-SIDE SPINE)       */
+    /* =================================================================== */
+    @media (min-width: 1024px) {
+      body:not(.view-single-mode) .spread-grid {
+        position: relative;
+        gap: 0 !important;
+      }
+      body:not(.view-single-mode) .spread-grid::after {
+        content: "";
+        position: absolute;
+        top: 6px;
+        bottom: 6px;
+        left: 50%;
+        width: 34px;
+        transform: translateX(-50%);
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(29, 51, 71, 0.055) 38%,
+          rgba(20, 24, 27, 0.14) 50%,
+          rgba(29, 51, 71, 0.055) 62%,
+          transparent 100%
+        );
+        pointer-events: none;
+        z-index: 5;
+      }
+      body:not(.view-single-mode) .left-spread {
+        padding-right: 26px !important;
+        border-right: 1px solid rgba(29, 51, 71, 0.18) !important;
+      }
+      body:not(.view-single-mode) .right-spread {
+        padding-left: 26px !important;
+      }
+    }
+
+    /* =================================================================== */
+    /* NATIVE LOSSLESS SINGLE-PAGE BOOK-LEAF VIEW MODE                     */
+    /* =================================================================== */
+    @keyframes singlePageIn {
+      from { opacity: 0.35; transform: translateX(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    body.view-single-mode .zbook-shell {
+      background-color: #162432;
+      padding: 0 !important;
+    }
+    body.view-single-mode .zbook-shell > header {
+      background-color: var(--paper-white);
+      padding: 8px 22px 6px;
+      border-bottom: 1.5px solid #1D3347;
+    }
+    body.view-single-mode .zbook-shell > footer {
+      background-color: var(--paper-white);
+      padding: 6px 22px 8px;
+      border-top: 1.5px solid #1D3347;
+    }
+    body.view-single-mode .spread-grid {
+      display: flex !important;
+      justify-content: center;
+      align-items: stretch;
+      position: relative;
+      padding: 12px 56px;
+      overflow: hidden;
+    }
+    body.view-single-left .right-spread,
+    body.view-single-right .left-spread {
+      display: none !important;
+    }
+    body.view-single-mode .left-spread,
+    body.view-single-mode .right-spread {
+      width: 100%;
+      max-width: 860px;
+      height: 100%;
+      background-color: var(--paper-white);
+      border: 1px solid #C8D1DA;
+      border-left: 3px solid #D6CBB4;
+      border-radius: 2px 7px 7px 2px;
+      box-shadow: -8px 0 0 #0F1821, -11px 0 0 #D6CBB4, 0 14px 36px rgba(0, 0, 0, 0.42);
+      padding: 14px 26px !important;
+      border-right: 1px solid #C8D1DA !important;
+      overflow-y: auto;
+      justify-content: flex-start !important;
+      gap: 10px !important;
+      animation: singlePageIn 0.2s ease;
+    }
+    body.view-single-mode h1,
+    body.view-single-mode .page-title { font-size: 20px !important; line-height: 1.2 !important; }
+    body.view-single-mode section h2 { font-size: 15px !important; }
+    body.view-single-mode .sec-instruction { font-size: 12.5px !important; }
+    body.view-single-mode .ox-badge { width: 40px; height: 40px; }
+    body.view-single-mode .ox-badge svg { width: 18px; height: 18px; }
+    body.view-single-mode .era-photo-box { height: 78px !important; }
+    body.view-single-mode .bridge-hero-box { height: 90px !important; }
+
+    .single-side-btn { display: none; }
+    body.view-single-mode .single-side-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background-color: #1D3347;
+      color: #E8AE38;
+      border: 1.5px solid #C8922A;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      transition: all 0.15s ease;
+      z-index: 20;
+    }
+    body.view-single-mode .single-side-btn:hover { background-color: #294863; }
+    body.view-single-mode #btn-single-prev { left: 10px; }
+    body.view-single-mode #btn-single-next { right: 10px; }
+    body.view-single-left #btn-single-prev { opacity: 0.32; pointer-events: none; }
+    body.view-single-right #btn-single-next { opacity: 0.32; pointer-events: none; }
+
+    @media print {
+      .no-print, .single-side-btn, .btn-reveal-one { display: none !important; }
+      .print-only { display: block !important; }
+      body.view-single-left .right-spread,
+      body.view-single-right .left-spread { display: block !important; }
+      body.view-single-mode .left-spread,
+      body.view-single-mode .right-spread {
+        max-width: none !important;
+        height: auto !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+      html, body { height: auto !important; overflow: visible !important; background: #FFFFFF !important; }
+      .zbook-shell { height: auto !important; min-height: 0 !important; padding: 0 !important; background-color: #FFFFFF !important; display: block !important; }
+      .spread-grid { display: block !important; }
+      .spread-grid::after { display: none !important; }
+      #folio-page-num-right { display: none !important; }
+      .left-spread, .right-spread { border: none !important; padding: 0 !important; margin-bottom: 10px !important; }
+      .rp-line.role-masked .rp-mask-phrase .rp-raw { display: inline !important; }
+      .rp-line.role-masked .rp-mask-phrase .rp-q { display: none !important; }
+      @page { size: A4 portrait; margin: 8mm; }
+    }
+  </style>
+</head>
+<body class="paper-grain antialiased">
+
+  <div class="zbook-shell">
+
+    <!-- ================================================================= -->
+    <!-- 1. INTEGRATED OXFORD RUNNING HEADER + Z-KİTAP CONTROLS            -->
+    <!-- ================================================================= -->
+    <header class="shrink-0 pb-1.5 border-b border-[#1D3347] relative flex flex-wrap items-center justify-between gap-2">
+      <div class="font-oxford-sans flex flex-wrap items-center gap-2 text-[12px] xl:text-[13px]">
+        <span class="font-bold text-[#1D3347]">Unit 1: Beyond the Outer Rim</span>
+        <span class="text-[#CFD8E0]">|</span>
+        <span class="font-semibold text-[#C84B24]">Pages 7–8: Future &ldquo;Will&rdquo; &amp; Bridge</span>
+        <span class="text-[#CFD8E0] hidden sm:inline">&bull;</span>
+        <span class="text-[#52606D] font-medium hidden sm:inline">Atilla Teacher &bull; Grade 7 (CEFR A2)</span>
+      </div>
+
+      <!-- Compact Z-Kitap Teacher Pills (Hidden in Print) -->
+      <div class="no-print font-oxford-sans flex flex-wrap items-center gap-1.5 text-[11px]">
+        <div class="inline-flex items-center rounded border border-[#1D3347] overflow-hidden bg-[#E8EDF1]">
+          <button id="btn-view-double" onclick="setPageViewMode('double')" class="px-2 py-1 font-bold cursor-pointer bg-[#1D3347] text-[#E8AE38] transition" title="Show two pages side by side">📖 Two Pages</button>
+          <button id="btn-view-single" onclick="setPageViewMode('left')" class="px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#DCE4EC] transition" title="Show single page in full clarity">📄 Single Page</button>
+        </div>
+        <div id="single-page-switcher" class="hidden inline-flex items-center rounded border border-[#C8922A] overflow-hidden bg-[#FDF6E2]">
+          <button id="btn-subpage-left" onclick="setPageViewMode('left')" class="px-2 py-1 font-bold cursor-pointer bg-[#C8922A] text-[#14181B] transition">◀ Page 7 (1G)</button>
+          <button id="btn-subpage-right" onclick="setPageViewMode('right')" class="px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#F5E7C4] transition">Page 8 (1H) ▶</button>
+        </div>
+        <button onclick="openTeachGrammar(0)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] font-bold hover:opacity-90 cursor-pointer transition" title="Interactive Future Will mini-lesson">
+          🎓 Teach Grammar
+        </button>
+        <button onclick="openTeachVocab(0)" class="px-2.5 py-1 rounded bg-[#C84B24] text-white font-bold hover:opacity-90 cursor-pointer transition" title="Bridge & Future vocabulary flashcards">
+          🎓 Teach Words
+        </button>
+        <button onclick="toggleAudio14()" id="btn-audio-main" class="px-2.5 py-1 rounded bg-[#3B6248] text-white font-bold hover:opacity-90 cursor-pointer transition">
+          🔊 Listen 1.4
+        </button>
+        <button onclick="toggleAnswerKeys()" class="px-2.5 py-1 rounded bg-[#1D3347] text-[#E8AE38] font-bold border border-[#C8922A] hover:opacity-90 cursor-pointer transition">
+          👁 Answer Key: <span id="keys-state">Off</span>
+        </button>
+        <button onclick="window.print()" class="px-2.5 py-1 rounded bg-[#C8922A] text-[#14181B] font-bold hover:opacity-90 cursor-pointer transition">
+          🖨️ Print A4
+        </button>
+      </div>
+
+      <span class="absolute bottom-[-1.5px] left-0 w-20 h-[2.5px] bg-[#C8922A]"></span>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- 2. FULL-HEIGHT 16:9 TWO-COLUMN OPEN-BOOK SPREAD                   -->
+    <!-- ================================================================= -->
+    <main id="main-spread" class="spread-grid flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 py-1.5">
+      <button id="btn-single-prev" onclick="stepSinglePage(-1)" class="single-side-btn no-print" title="Page 7 (1G)">‹</button>
+      <button id="btn-single-next" onclick="stepSinglePage(1)" class="single-side-btn no-print" title="Page 8 (1H)">›</button>
+
+      <!-- =============================================================== -->
+      <!-- LEFT PAGE SPREAD (PAGE 07): FUTURE WILL TIMELINE & GAMES        -->
+      <!-- =============================================================== -->
+      <div class="left-spread lg:col-span-6 flex flex-col justify-between min-h-0 lg:pr-5 lg:border-r lg:border-[#CFD8E0] gap-2">
+
+        <!-- Lesson 1G Title & Time Marker Row -->
+        <div class="grid grid-cols-12 gap-3 items-center shrink-0">
+          <div class="col-span-6">
+            <div class="font-oxford-sans text-[9.5px] font-bold tracking-[0.08em] uppercase text-[#C84B24]">
+              Lesson 1G &bull; Grammar 3: Future &ldquo;Will / Won’t&rdquo;
+            </div>
+            <h1 class="text-lg xl:text-xl font-bold tracking-tight text-[#1D3347] m-0 leading-tight">
+              Space Timeline: 1969 ➔ 2250
+            </h1>
+          </div>
+          <div class="col-span-6 pl-2.5 border-l-2 border-[#C8922A]">
+            <div class="font-oxford-sans text-[9.5px] font-bold tracking-[0.08em] uppercase text-[#294863]">
+              Grammar Focus
+            </div>
+            <p class="text-[11px] italic text-[#1D3347] leading-tight m-0">
+              Use <strong>will / won’t + verb (V1)</strong> for future predictions &amp; instant decisions!
+            </p>
+          </div>
+        </div>
+
+        <!-- 1969 Past vs 2250 Future Timeline Cards + 3-Col Rule Bar -->
+        <div class="shrink-0 space-y-1">
+          <div id="timeline-era-strip" onclick="openZoom('sec-word-scramble')" class="grid grid-cols-2 gap-2.5" title="Tap to open Activity 1 fullscreen">
+            <figure class="m-0 border border-[#52606D]/50 bg-[#14181B] rounded overflow-hidden shadow-sm">
+              <div class="era-photo-box relative h-[70px] overflow-hidden">
+                <img src="p7_apollo_1969.jpg" alt="Apollo 11 Moon landing 1969" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+                <span class="font-oxford-sans absolute top-1 left-1.5 px-1.5 py-0.5 rounded bg-[#52606D] text-white text-[8.5px] font-bold tracking-wider">1969 &bull; PAST (-ed)</span>
+                <div class="font-oxford-sans absolute bottom-1 left-2 right-2 text-[10px] text-[#FDFCF9] font-semibold">
+                  Astronauts <strong>landed</strong> on the Moon.
+                </div>
+              </div>
+            </figure>
+
+            <figure class="m-0 border border-[#C8922A]/70 bg-[#14181B] rounded overflow-hidden shadow-sm">
+              <div class="era-photo-box relative h-[70px] overflow-hidden">
+                <img src="p7_future_2250.jpg" alt="Deep space starport 2250" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
+                <span class="font-oxford-sans absolute top-1 left-1.5 px-1.5 py-0.5 rounded bg-[#C84B24] text-white text-[8.5px] font-bold tracking-wider">2250 &bull; FUTURE (will)</span>
+                <div class="font-oxford-sans absolute bottom-1 left-2 right-2 text-[10px] text-[#E8AE38] font-semibold">
+                  Cadets <strong>will explore</strong> new galaxies!
+                </div>
+              </div>
+            </figure>
+          </div>
+
+          <div onclick="openTeachGrammar(0)" class="grammar-focus-box bg-[#F7F3EA] border border-[#E5DEC9] border-l-[3px] border-l-[#C84B24] rounded-r px-2.5 py-1 font-oxford-sans text-[10px] text-[#1D3347] grid grid-cols-3 gap-2 leading-tight cursor-pointer hover:border-[#C8922A] transition" title="Tap to open Future Will mini-lesson">
+            <div><strong class="text-[#3B6248] uppercase text-[8.5px]">+ Positive:</strong> We <strong>will explore</strong> Mars.</div>
+            <div class="border-l border-[#E5DEC9] pl-2"><strong class="text-[#C84B24] uppercase text-[8.5px]">- Negative:</strong> Robots <strong>won’t need</strong> air.</div>
+            <div class="border-l border-[#E5DEC9] pl-2"><strong class="text-[#294863] uppercase text-[8.5px]">? Question:</strong> <strong>Will</strong> humans live there?</div>
+          </div>
+        </div>
+
+        <!-- 1. TIME-WARP SCRAMBLE: WORD-TILE SENTENCE BUILDER -->
+        <section id="sec-word-scramble" data-activity-idx="0" class="scramble-activity space-y-1 shrink-0">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div onclick="openZoom('sec-word-scramble')" class="ox-badge font-oxford-sans cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M4 7h6M4 12h10M4 17h16M15 7l4 4-4 4"/>
+                </svg>
+                <span class="text-[8px] font-bold">Tiles</span>
+              </div>
+              <div>
+                <h2 onclick="openZoom('sec-word-scramble')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
+                  1. Time-Warp Scramble: Build the Future
+                </h2>
+                <p class="sec-instruction font-oxford-sans text-[11px] text-[#52606D] italic m-0">
+                  Tap the word tiles in the correct order to build Future <strong>will / won’t</strong> sentences.
+                </p>
+              </div>
+            </div>
+            <div class="no-print font-oxford-sans flex items-center gap-1 shrink-0">
+              <button onclick="openTeachGrammar(0)" class="px-2 py-0.5 rounded bg-[#294863] text-white text-[10px] font-bold cursor-pointer hover:opacity-90">🎓 Teach</button>
+              <button onclick="checkScramble(this)" class="px-2 py-0.5 rounded bg-[#3B6248] text-white text-[10px] font-bold cursor-pointer">✓ Check</button>
+              <button onclick="resetScramble(this)" class="px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">↺ Reset</button>
+              <button onclick="toggleSectionKeys(this)" class="btn-sec-keys px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">👁 Answers</button>
+              <button onclick="openZoom('sec-word-scramble')" class="btn-fs-trigger px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold border border-[#C8922A] cursor-pointer hover:opacity-90">⛶ Fullscreen</button>
+              <span class="scramble-score hidden px-1.5 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold"></span>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <!-- Sentence a -->
+            <div class="scramble-row qa-item" data-answer="Humans will live on Mars in 2150.">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-bold text-[11.5px] text-[#1D3347] shrink-0">a)</span>
+                <div class="scramble-slots">
+                  <span class="scramble-placeholder">Tap tiles below in order...</span>
+                  <span class="scramble-key-preview">Humans will live on Mars in 2150.</span>
+                </div>
+                <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+              </div>
+              <div class="scramble-bank no-print">
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="0">will</button>
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="1">live</button>
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="2">Humans</button>
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="3">on Mars</button>
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="4">in 2150.</button>
+              </div>
+              <div class="print-only hidden text-[10.5px] text-[#52606D] mt-0.5">(will / live / Humans / on Mars / in 2150.) _____________________________________________________</div>
+            </div>
+
+            <!-- Sentence b -->
+            <div class="scramble-row qa-item" data-answer="People won't drive old cars in space.">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-bold text-[11.5px] text-[#1D3347] shrink-0">b)</span>
+                <div class="scramble-slots">
+                  <span class="scramble-placeholder">Tap tiles below in order...</span>
+                  <span class="scramble-key-preview">People won't drive old cars in space.</span>
+                </div>
+                <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+              </div>
+              <div class="scramble-bank no-print">
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="0">drive</button>
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="1">People</button>
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="2">won't</button>
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="3">old cars</button>
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="4">in space.</button>
+              </div>
+              <div class="print-only hidden text-[10.5px] text-[#52606D] mt-0.5">(drive / People / won't / old cars / in space.) _________________________________________________</div>
+            </div>
+
+            <!-- Sentence c -->
+            <div class="scramble-row qa-item" data-answer="Will smart robots repair starships?">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-bold text-[11.5px] text-[#1D3347] shrink-0">c)</span>
+                <div class="scramble-slots">
+                  <span class="scramble-placeholder">Tap tiles below in order...</span>
+                  <span class="scramble-key-preview">Will smart robots repair starships?</span>
+                </div>
+                <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+              </div>
+              <div class="scramble-bank no-print">
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="0">robots</button>
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="1">Will</button>
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="2">starships?</button>
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="3">repair</button>
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="4">smart</button>
+              </div>
+              <div class="print-only hidden text-[10.5px] text-[#52606D] mt-0.5">(robots / Will / starships? / repair / smart) __________________________________________________</div>
+            </div>
+
+            <!-- Sentence d -->
+            <div class="scramble-row qa-item" data-answer="I believe we will discover new worlds.">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="font-bold text-[11.5px] text-[#1D3347] shrink-0">d)</span>
+                <div class="scramble-slots">
+                  <span class="scramble-placeholder">Tap tiles below in order...</span>
+                  <span class="scramble-key-preview">I believe we will discover new worlds.</span>
+                </div>
+                <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+              </div>
+              <div class="scramble-bank no-print">
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="0">new worlds.</button>
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="1">believe</button>
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="2">we will</button>
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="3">I</button>
+                <button onclick="tapScrambleTile(this)" class="scramble-tile" data-idx="4">discover</button>
+              </div>
+              <div class="print-only hidden text-[10.5px] text-[#52606D] mt-0.5">(new worlds. / believe / we will / I / discover) ________________________________________________</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 2250 PREDICTION LAB: LIVE CLASS VOTE & TRAP QUIZ -->
+        <section id="sec-crystal-ball" data-activity-idx="1" class="prediction-lab space-y-1.5 pt-1.5 border-t border-[#CFD8E0] shrink-0" data-topic-idx="0" data-will="0" data-wont="0" data-verb="will">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div onclick="openZoom('sec-crystal-ball')" class="ox-badge font-oxford-sans cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <circle cx="12" cy="11" r="7"/><path d="M8 21h8M10 18h4"/>
+                </svg>
+                <span class="text-[8px] font-bold">Lab</span>
+              </div>
+              <div>
+                <h2 onclick="openZoom('sec-crystal-ball')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
+                  2. 2250 Prediction Lab: Spin, Vote &amp; Check
+                </h2>
+                <p class="sec-instruction font-oxford-sans text-[11px] text-[#52606D] italic m-0">
+                  Spin a 2250 topic to vote as a class, then tap the correct verb in grammar traps a–c.
+                </p>
+              </div>
+            </div>
+            <div class="no-print font-oxford-sans flex items-center gap-1 shrink-0">
+              <button onclick="checkPredictionTraps(this)" class="px-2 py-0.5 rounded bg-[#3B6248] text-white text-[10px] font-bold cursor-pointer">✓ Check</button>
+              <button onclick="resetPredictionLab(this)" class="px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">↺ Clear</button>
+              <button onclick="toggleSectionKeys(this)" class="btn-sec-keys px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">👁 Answers</button>
+              <button onclick="openZoom('sec-crystal-ball')" class="btn-fs-trigger px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold border border-[#C8922A] cursor-pointer hover:opacity-90">⛶ Fullscreen</button>
+            </div>
+          </div>
+
+          <!-- Part A: Interactive 2250 Topic Spinner & Class Vote -->
+          <div class="no-print bg-[#1D3347] text-[#FDFCF9] rounded-lg border border-[#C8922A] p-2 font-oxford-sans space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <button onclick="spinPredictionTopic(this)" class="px-2 py-1 rounded bg-[#E8AE38] text-[#14181B] text-[10.5px] font-bold cursor-pointer hover:opacity-90 shrink-0">
+                  🎲 Spin Topic
+                </button>
+                <span class="pred-topic-label text-[12px] font-bold text-[#E8AE38] truncate">1. Schools on the Moon</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="castPredVote(this, 'will')" class="px-2 py-0.5 rounded bg-[#3B6248] text-white text-[10.5px] font-bold cursor-pointer hover:opacity-90">
+                  👍 WILL (<span class="cnt-will">0</span>)
+                </button>
+                <button onclick="castPredVote(this, 'wont')" class="px-2 py-0.5 rounded bg-[#C84B24] text-white text-[10.5px] font-bold cursor-pointer hover:opacity-90">
+                  👎 WON’T (<span class="cnt-wont">0</span>)
+                </button>
+                <button onclick="resetPredVotes(this)" class="px-1.5 py-0.5 rounded bg-[#294863] text-[#FDFCF9] text-[10px] font-bold cursor-pointer" title="Reset votes">↺</button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <div class="flex-1 h-2.5 rounded-full bg-[#0F1821] overflow-hidden flex border border-[#365D7D]">
+                <div class="bar-will h-full bg-[#3B6248] transition-all duration-200" style="width: 50%"></div>
+                <div class="bar-wont h-full bg-[#C84B24] transition-all duration-200" style="width: 50%"></div>
+              </div>
+              <span class="text-[11px] font-bold text-[#F7F3EA] shrink-0">
+                &ldquo;I think we
+                <button onclick="togglePredModelVerb(this)" class="pred-verb-pill px-1.5 py-0 rounded bg-[#E8AE38] text-[#14181B] font-bold cursor-pointer">will</button>
+                have <span class="pred-topic-lower text-[#E8AE38] underline">schools on the Moon</span> in 2250!&rdquo;
+              </span>
+            </div>
+          </div>
+
+          <!-- Part B: 3 Quick Future Rule Traps -->
+          <div class="bg-[#F3F6F9] border-l-[3px] border-[#294863] px-2.5 py-1.5 text-[11.5px] space-y-1">
+            <div class="qa-item flex items-center justify-between gap-2 pb-0.5 border-b border-[#CFD8E0]/60" data-tf-answer="fly">
+              <span><strong>a)</strong> Captain Vance will
+                <button onclick="pickChoice(this)" class="tf-btn font-oxford-sans text-[10.5px]">fly</button> /
+                <button onclick="pickChoice(this)" class="tf-btn font-oxford-sans text-[10.5px]">flies</button>
+                a fast cruiser to Jupiter.
+              </span>
+              <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+            </div>
+            <div class="qa-item flex items-center justify-between gap-2 pb-0.5 border-b border-[#CFD8E0]/60" data-tf-answer="won’t">
+              <span><strong>b)</strong> Astromech droids
+                <button onclick="pickChoice(this)" class="tf-btn font-oxford-sans text-[10.5px]">will</button> /
+                <button onclick="pickChoice(this)" class="tf-btn font-oxford-sans text-[10.5px]">won’t</button>
+                need oxygen masks in space.
+              </span>
+              <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+            </div>
+            <div class="qa-item flex items-center justify-between gap-2" data-tf-answer="Will">
+              <span><strong>c)</strong>
+                <button onclick="pickChoice(this)" class="tf-btn font-oxford-sans text-[10.5px]">Will</button> /
+                <button onclick="pickChoice(this)" class="tf-btn font-oxford-sans text-[10.5px]">Does</button>
+                cadets visit Starport K-9 in 2250?
+              </span>
+              <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
+            </div>
+            <div class="pred-feedback no-print hidden pt-1 border-t border-[#CFD8E0] text-[10.5px] font-oxford-sans font-bold"></div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- RIGHT PAGE SPREAD (PAGE 08): RED ALERT ON THE BRIDGE            -->
+      <!-- =============================================================== -->
+      <div class="right-spread lg:col-span-6 flex flex-col justify-between min-h-0 gap-2">
+
+        <!-- Lesson 1H Sub-Header -->
+        <div class="flex items-center justify-between gap-3 shrink-0 pb-1 border-b border-[#CFD8E0]">
+          <div>
+            <div class="font-oxford-sans text-[9.5px] font-bold tracking-[0.08em] uppercase text-[#C84B24]">
+              Lesson 1H &bull; Listening &amp; Speaking
+            </div>
+            <div class="page-title text-lg xl:text-xl font-bold tracking-tight text-[#1D3347] m-0 leading-tight">
+              Red Alert on the Bridge!
+            </div>
+          </div>
+          <span class="font-oxford-sans px-2 py-0.5 rounded bg-[#F3F6F9] border border-[#CFD8E0] text-[10px] font-bold text-[#294863]">
+            PAGE 08
+          </span>
+        </div>
+
+        <!-- Bridge Observation Screen Scene Banner -->
+        <div id="bridge-scene-strip" onclick="openZoom('sec-bridge-radar')" class="shrink-0" title="Tap to open Bridge Radar fullscreen">
+          <figure class="m-0 border border-[#1D3347]/60 bg-[#14181B] rounded overflow-hidden shadow-sm">
+            <div class="bridge-hero-box relative h-[86px] overflow-hidden">
+              <img src="cover_2_starfleet.jpg" alt="Starfleet Exploration Cruiser Bridge" class="w-full h-full object-cover object-center" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+              <span class="font-oxford-sans absolute top-1.5 left-2 px-1.5 py-0.5 rounded bg-[#C84B24] text-white text-[8.5px] font-bold tracking-wider">⚠ RED ALERT &bull; SECTOR 7</span>
+              <figcaption class="font-oxford-sans absolute bottom-1 left-2 right-2 flex items-center justify-between text-[10px] text-[#FDFCF9]">
+                <span class="font-bold text-[#E8AE38]">Fig. 1.4 &bull; Starfleet Cruiser Bridge — Rescue Plan</span>
+                <span class="opacity-90">Track 1.4 &bull; 3 Crew Voices</span>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+
+        <!-- 3. BRIDGE RADAR: LISTEN & ORDER THE RESCUE -->
+        <section id="sec-bridge-radar" data-activity-idx="2" class="bridge-radar space-y-1.5 shrink-0">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div onclick="openZoom('sec-bridge-radar')" class="ox-badge font-oxford-sans cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"/><path d="M12 12l5-5M12 3v3M21 12h-3"/>
+                </svg>
+                <span class="text-[8px] font-bold">Radar</span>
+              </div>
+              <div>
+                <h2 onclick="openZoom('sec-bridge-radar')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
+                  3. Bridge Radar: Order the Rescue
+                </h2>
+                <p class="sec-instruction font-oxford-sans text-[11px] text-[#52606D] italic m-0">
+                  Listen to Track 1.4, then tap the 4 rescue commands in order (<strong>1 ➔ 4</strong>).
+                </p>
+              </div>
+            </div>
+            <div class="no-print font-oxford-sans flex items-center gap-1 shrink-0">
+              <button onclick="openTeachVocab(0)" class="px-2 py-0.5 rounded bg-[#C84B24] text-white text-[10px] font-bold cursor-pointer hover:opacity-90">🎓 Words</button>
+              <button onclick="toggleAudio14()" class="btn-play-14 px-2 py-0.5 rounded bg-[#3B6248] text-white text-[10px] font-bold cursor-pointer">▶ Play 1.4</button>
+              <button onclick="toggleScript14(this)" class="btn-script-14 px-2 py-0.5 rounded bg-[#FDF6E2] text-[#1D3347] border border-[#C8922A] text-[10px] font-bold cursor-pointer">📄 Script</button>
+              <button onclick="checkRadarOrder(this)" class="px-2 py-0.5 rounded bg-[#1D3347] text-white text-[10px] font-bold cursor-pointer">🚀 Launch Check</button>
+              <button onclick="resetRadarOrder(this)" class="px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">↺ Reset</button>
+              <button onclick="toggleSectionKeys(this)" class="btn-sec-keys px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">👁 Answers</button>
+              <button onclick="openZoom('sec-bridge-radar')" class="btn-fs-trigger px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold border border-[#C8922A] cursor-pointer hover:opacity-90">⛶ Fullscreen</button>
+            </div>
+          </div>
+
+          <div class="radar-script-box no-print hidden bg-[#F7F3EA] border border-[#C8922A] rounded px-2.5 py-1.5 text-[11px] leading-snug text-[#1D3347] italic">
+            <strong>Track 1.4 Script:</strong> &ldquo;First, we <strong>will raise the energy shields</strong> to protect the cruiser from the asteroid storm. Next, Science Officer Maya <strong>will scan Moon K-9</strong> to locate Pilot Kaya’s distress signal. Then, we <strong>will send our droid R2-K7</strong> down to repair the damaged ion engine. Finally, we <strong>will jump to warp speed</strong> and return safely to Starfleet Academy!&rdquo;
+          </div>
+
+          <!-- 2x2 Scrambled Rescue Order Cards -->
+          <div class="grid grid-cols-2 gap-2 font-oxford-sans">
+            <div onclick="tapRadarCard(this)" class="radar-card qa-item" data-step-ans="3" data-order="">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="radar-badge">—</span>
+                <div class="min-w-0">
+                  <div class="text-[11.5px] font-bold text-[#1D3347] truncate">🤖 Send Droid R2-K7</div>
+                  <div class="text-[10px] text-[#52606D] truncate">Repair Kaya’s damaged ion engine.</div>
+                </div>
+              </div>
+              <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide step">👁</button>
+            </div>
+
+            <div onclick="tapRadarCard(this)" class="radar-card qa-item" data-step-ans="1" data-order="">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="radar-badge">—</span>
+                <div class="min-w-0">
+                  <div class="text-[11.5px] font-bold text-[#1D3347] truncate">🛡️ Raise Energy Shields</div>
+                  <div class="text-[10px] text-[#52606D] truncate">Protect ship from the asteroid storm.</div>
+                </div>
+              </div>
+              <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide step">👁</button>
+            </div>
+
+            <div onclick="tapRadarCard(this)" class="radar-card qa-item" data-step-ans="4" data-order="">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="radar-badge">—</span>
+                <div class="min-w-0">
+                  <div class="text-[11.5px] font-bold text-[#1D3347] truncate">✨ Jump to Warp Speed</div>
+                  <div class="text-[10px] text-[#52606D] truncate">Return safely to Starfleet Academy.</div>
+                </div>
+              </div>
+              <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide step">👁</button>
+            </div>
+
+            <div onclick="tapRadarCard(this)" class="radar-card qa-item" data-step-ans="2" data-order="">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="radar-badge">—</span>
+                <div class="min-w-0">
+                  <div class="text-[11.5px] font-bold text-[#1D3347] truncate">📡 Scan Moon K-9</div>
+                  <div class="text-[10px] text-[#52606D] truncate">Locate Pilot Kaya’s distress signal.</div>
+                </div>
+              </div>
+              <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide step">👁</button>
+            </div>
+          </div>
+
+          <div class="radar-feedback no-print hidden text-[11px] font-oxford-sans font-bold px-2.5 py-1 rounded bg-[#F3F6F9] border border-[#CFD8E0]"></div>
+        </section>
+
+        <!-- 4. BRIDGE CREW ROLE-PLAY STUDIO -->
+        <section id="sec-bridge-roleplay" data-activity-idx="3" class="roleplay-studio space-y-1.5 pt-1.5 border-t border-[#CFD8E0] shrink-0" data-active-role="all" data-masked="0">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div onclick="openZoom('sec-bridge-roleplay')" class="ox-badge font-oxford-sans cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/>
+                </svg>
+                <span class="text-[8px] font-bold">Speak</span>
+              </div>
+              <div>
+                <h2 onclick="openZoom('sec-bridge-roleplay')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
+                  4. Bridge Crew Role-Play Studio
+                </h2>
+                <p class="sec-instruction font-oxford-sans text-[11px] text-[#52606D] italic m-0">
+                  Choose a crew role, play lines with 3 voices, or mask phrases to practise from memory!
+                </p>
+              </div>
+            </div>
+            <div class="no-print font-oxford-sans flex items-center gap-1 shrink-0">
+              <button onclick="openZoom('sec-bridge-roleplay')" class="btn-fs-trigger px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold border border-[#C8922A] cursor-pointer hover:opacity-90">⛶ Fullscreen</button>
+            </div>
+          </div>
+
+          <!-- Role-Play Studio Controls Bar -->
+          <div class="no-print font-oxford-sans flex flex-wrap items-center justify-between gap-1.5 bg-[#F3F6F9] border border-[#CFD8E0] rounded px-2 py-1 text-[10.5px]">
+            <div class="flex flex-wrap items-center gap-1">
+              <button onclick="setRoleFilter(this, 'all')" data-role-btn="all" class="rp-role-btn px-2 py-0.5 rounded font-bold cursor-pointer bg-[#1D3347] text-[#E8AE38]">👥 All</button>
+              <button onclick="setRoleFilter(this, 'captain')" data-role-btn="captain" class="rp-role-btn px-2 py-0.5 rounded font-bold cursor-pointer bg-white text-[#1D3347] border border-[#CFD8E0]">🎖️ Captain</button>
+              <button onclick="setRoleFilter(this, 'officer')" data-role-btn="officer" class="rp-role-btn px-2 py-0.5 rounded font-bold cursor-pointer bg-white text-[#3B6248] border border-[#CFD8E0]">🔬 Officer</button>
+              <button onclick="setRoleFilter(this, 'pilot')" data-role-btn="pilot" class="rp-role-btn px-2 py-0.5 rounded font-bold cursor-pointer bg-white text-[#C84B24] border border-[#CFD8E0]">🕹️ Pilot</button>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="toggleRoleMask(this)" class="btn-rp-mask px-2 py-0.5 rounded bg-[#FDF6E2] text-[#1D3347] border border-[#C8922A] font-bold cursor-pointer">🙈 Mask Words</button>
+              <button onclick="playAllRoleLines(this)" class="btn-rp-playall px-2 py-0.5 rounded bg-[#3B6248] text-white font-bold cursor-pointer">🔊 Play All</button>
+            </div>
+          </div>
+
+          <!-- 6 Role-Play Dialogue Rows -->
+          <div class="space-y-1 text-[11.5px]">
+            <div class="rp-line" data-role="captain" data-audio="audio/p8_line_1.mp3">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-oxford-sans px-1.5 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[9.5px] font-bold uppercase shrink-0">Captain</span>
+                <span>&ldquo;Red alert, crew! An asteroid storm is ahead. What <span onclick="revealMaskedPhrase(this)" class="rp-mask-phrase"><span class="rp-raw">will we do</span><span class="rp-q">[ ??? ]</span></span>?&rdquo;</span>
+              </div>
+              <button onclick="playSingleRoleLine(this)" class="no-print shrink-0 px-1.5 py-0.5 rounded bg-[#EEF2F6] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer hover:border-[#C8922A]" title="Listen line">🔊</button>
+            </div>
+
+            <div class="rp-line" data-role="officer" data-audio="audio/p8_line_2.mp3">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-oxford-sans px-1.5 py-0.5 rounded bg-[#3B6248] text-white text-[9.5px] font-bold uppercase shrink-0">Officer</span>
+                <span>&ldquo;I think we <span onclick="revealMaskedPhrase(this)" class="rp-mask-phrase"><span class="rp-raw">will raise</span><span class="rp-q">[ ??? ]</span></span> the shields first, Captain!&rdquo;</span>
+              </div>
+              <button onclick="playSingleRoleLine(this)" class="no-print shrink-0 px-1.5 py-0.5 rounded bg-[#EEF2F6] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer hover:border-[#C8922A]" title="Listen line">🔊</button>
+            </div>
+
+            <div class="rp-line" data-role="pilot" data-audio="audio/p8_line_3.mp3">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-oxford-sans px-1.5 py-0.5 rounded bg-[#C84B24] text-white text-[9.5px] font-bold uppercase shrink-0">Pilot</span>
+                <span>&ldquo;Don’t worry! I <span onclick="revealMaskedPhrase(this)" class="rp-mask-phrase"><span class="rp-raw">won’t hit</span><span class="rp-q">[ ??? ]</span></span> the asteroids. I <span onclick="revealMaskedPhrase(this)" class="rp-mask-phrase"><span class="rp-raw">will fly</span><span class="rp-q">[ ??? ]</span></span> around them.&rdquo;</span>
+              </div>
+              <button onclick="playSingleRoleLine(this)" class="no-print shrink-0 px-1.5 py-0.5 rounded bg-[#EEF2F6] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer hover:border-[#C8922A]" title="Listen line">🔊</button>
+            </div>
+
+            <div class="rp-line" data-role="captain" data-audio="audio/p8_line_4.mp3">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-oxford-sans px-1.5 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[9.5px] font-bold uppercase shrink-0">Captain</span>
+                <span>&ldquo;Great! <span onclick="revealMaskedPhrase(this)" class="rp-mask-phrase"><span class="rp-raw">Will our scanner find</span><span class="rp-q">[ ??? ]</span></span> Pilot Kaya on Moon K-9?&rdquo;</span>
+              </div>
+              <button onclick="playSingleRoleLine(this)" class="no-print shrink-0 px-1.5 py-0.5 rounded bg-[#EEF2F6] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer hover:border-[#C8922A]" title="Listen line">🔊</button>
+            </div>
+
+            <div class="rp-line" data-role="officer" data-audio="audio/p8_line_5.mp3">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-oxford-sans px-1.5 py-0.5 rounded bg-[#3B6248] text-white text-[9.5px] font-bold uppercase shrink-0">Officer</span>
+                <span>&ldquo;Yes, <span onclick="revealMaskedPhrase(this)" class="rp-mask-phrase"><span class="rp-raw">it will</span><span class="rp-q">[ ??? ]</span></span>! I believe our droid <span onclick="revealMaskedPhrase(this)" class="rp-mask-phrase"><span class="rp-raw">will fix</span><span class="rp-q">[ ??? ]</span></span> her engine quickly.&rdquo;</span>
+              </div>
+              <button onclick="playSingleRoleLine(this)" class="no-print shrink-0 px-1.5 py-0.5 rounded bg-[#EEF2F6] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer hover:border-[#C8922A]" title="Listen line">🔊</button>
+            </div>
+
+            <div class="rp-line" data-role="pilot" data-audio="audio/p8_line_6.mp3">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-oxford-sans px-1.5 py-0.5 rounded bg-[#C84B24] text-white text-[9.5px] font-bold uppercase shrink-0">Pilot</span>
+                <span>&ldquo;Full speed ahead! We <span onclick="revealMaskedPhrase(this)" class="rp-mask-phrase"><span class="rp-raw">will rescue</span><span class="rp-q">[ ??? ]</span></span> the crew and return home safely!&rdquo;</span>
+              </div>
+              <button onclick="playSingleRoleLine(this)" class="no-print shrink-0 px-1.5 py-0.5 rounded bg-[#EEF2F6] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer hover:border-[#C8922A]" title="Listen line">🔊</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- ================================================================= -->
+    <!-- 3. BOTTOM OXFORD TEXTBOOK FOLIO                                   -->
+    <!-- ================================================================= -->
+    <footer class="font-oxford-sans shrink-0 pt-1.5 pl-10 border-t border-[#1D3347] flex items-center justify-between text-[11px] text-[#52606D]">
+      <div class="flex items-center gap-2">
+        <span id="folio-page-num" class="px-1.5 py-0.5 bg-[#1D3347] text-[#FDFCF9] font-bold tracking-wider">07</span>
+        <span id="folio-page-label" class="font-bold text-[#1D3347]">Unit 1: Beyond the Outer Rim &bull; Pages 7–8</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <span>Atilla Teacher &mdash; Grade 7 Student’s Book</span>
+        <span id="folio-page-num-right" class="px-1.5 py-0.5 bg-[#1D3347] text-[#FDFCF9] font-bold tracking-wider">08</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- TEACH WORDS PRESENTATION STAGE (LESSON 1G/1H VOCABULARY SLIDES)     -->
+  <!-- =================================================================== -->
+  <div id="teach-vocab-modal" class="no-print hidden fixed inset-0 z-50 w-full h-full bg-[#FDFCF9] paper-grain flex flex-col justify-between" style="display: none;">
+    <div class="font-oxford-sans shrink-0 bg-[#1D3347] text-[#FDFCF9] px-5 py-2.5 border-b-2 border-[#C8922A] flex flex-wrap items-center justify-between gap-2 shadow-md">
+      <div class="flex items-center gap-2.5">
+        <span id="tv-step-badge" class="px-2.5 py-0.5 rounded bg-[#C84B24] text-white text-[11px] font-bold tracking-wider">WORD 1 / 6</span>
+        <span class="font-bold text-sm sm:text-base text-[#E8AE38]">Lessons 1G–1H: Future &amp; Bridge Vocabulary</span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="stepTeachVocab(-1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">◀ Prev</button>
+        <div class="hidden sm:flex items-center gap-1">
+          <button onclick="openTeachVocab(0)" id="tv-pill-0" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">1</button>
+          <button onclick="openTeachVocab(1)" id="tv-pill-1" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">2</button>
+          <button onclick="openTeachVocab(2)" id="tv-pill-2" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">3</button>
+          <button onclick="openTeachVocab(3)" id="tv-pill-3" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">4</button>
+          <button onclick="openTeachVocab(4)" id="tv-pill-4" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">5</button>
+          <button onclick="openTeachVocab(5)" id="tv-pill-5" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">6</button>
+        </div>
+        <button onclick="stepTeachVocab(1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">Next ▶</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTeachTrHint()" class="btn-tr-hint px-2.5 py-1 rounded bg-[#14181B] text-[#E8AE38] border border-[#C8922A] text-xs font-bold cursor-pointer">TR Hint: Off</button>
+        <button onclick="closeTeachVocab()" class="px-3 py-1 rounded bg-[#C84B24] text-white text-xs font-bold hover:opacity-90 cursor-pointer">✕ Back to Page</button>
+      </div>
+    </div>
+
+    <div class="flex-1 min-h-0 overflow-y-auto px-6 sm:px-10 py-6 flex items-center justify-center">
+      <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-5 space-y-3">
+          <div class="aspect-square rounded-xl overflow-hidden border-2 border-[#C8922A] bg-[#0B1219] shadow-md">
+            <img id="tv-img" src="p7_future_2250.jpg" alt="Vocabulary flashcard" class="w-full h-full object-cover block" />
+          </div>
+          <button onclick="playCurrentTeachWord()" class="font-oxford-sans w-full py-2.5 rounded-lg bg-[#3B6248] text-white font-bold text-sm hover:opacity-90 cursor-pointer shadow">
+            🔊 Listen &amp; Repeat
+          </button>
+        </div>
+
+        <div class="md:col-span-7 space-y-3.5">
+          <div id="tv-cat" class="font-oxford-sans inline-block px-2.5 py-0.5 rounded bg-[#E8EDF1] border border-[#CFD8E0] text-[#294863] text-xs font-bold uppercase tracking-wider"></div>
+          <div>
+            <h2 id="tv-word" class="text-4xl sm:text-5xl font-bold text-[#1D3347] tracking-tight m-0"></h2>
+            <div id="tv-stress" class="font-oxford-sans text-sm sm:text-base font-bold text-[#C84B24] mt-1"></div>
+          </div>
+          <p id="tv-def" class="text-lg sm:text-xl text-[#1E2328] leading-snug m-0"></p>
+          <div class="bg-[#F7F3EA] border-l-4 border-[#C8922A] p-3.5 rounded-r-lg">
+            <div class="font-oxford-sans text-[10px] font-bold uppercase tracking-wider text-[#294863] mb-0.5">Example on the Bridge</div>
+            <div id="tv-ex" class="text-base sm:text-lg italic text-[#1D3347] font-semibold"></div>
+          </div>
+          <div id="tv-tr-box" class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans space-y-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[#C84B24]">Turkish Teacher Hint</div>
+            <div id="tv-tr-meaning" class="text-sm font-bold text-[#1D3347]"></div>
+            <div id="tv-tr-ex" class="text-xs italic text-[#52606D]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="font-oxford-sans shrink-0 px-5 py-1.5 border-t border-[#CFD8E0] bg-[#F3F6F9] flex items-center justify-between text-[11px] text-[#52606D]">
+      <span>Lessons 1G–1H &bull; Teach Words Before Practice (Atilla Teacher)</span>
+      <span>Tip: Use <strong>← / →</strong> to move between flashcards, or press <strong>ESC</strong> to return to the page.</span>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- TEACH GRAMMAR PRESENTATION STAGE (5-STEP FUTURE WILL MINI-LESSON)   -->
+  <!-- =================================================================== -->
+  <div id="teach-grammar-modal" class="no-print hidden fixed inset-0 z-50 w-full h-full bg-[#FDFCF9] paper-grain flex flex-col justify-between" style="display: none;">
+    <div class="font-oxford-sans shrink-0 bg-[#1D3347] text-[#FDFCF9] px-5 py-2.5 border-b-2 border-[#C8922A] flex flex-wrap items-center justify-between gap-2 shadow-md">
+      <div class="flex items-center gap-2.5">
+        <span id="tg-step-badge" class="px-2.5 py-0.5 rounded bg-[#294863] border border-[#E8AE38] text-[#E8AE38] text-[11px] font-bold tracking-wider">STEP 1 / 5</span>
+        <span class="font-bold text-sm sm:text-base text-[#E8AE38]">Lesson 1G: Future &ldquo;Will / Won’t&rdquo; Mini-Lesson</span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="stepTeachGrammar(-1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">◀ Prev</button>
+        <div class="hidden sm:flex items-center gap-1">
+          <button onclick="openTeachGrammar(0)" id="tg-pill-0" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">1</button>
+          <button onclick="openTeachGrammar(1)" id="tg-pill-1" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">2</button>
+          <button onclick="openTeachGrammar(2)" id="tg-pill-2" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">3</button>
+          <button onclick="openTeachGrammar(3)" id="tg-pill-3" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">4</button>
+          <button onclick="openTeachGrammar(4)" id="tg-pill-4" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">5</button>
+        </div>
+        <button onclick="stepTeachGrammar(1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">Next ▶</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTeachTrHint()" class="btn-tr-hint px-2.5 py-1 rounded bg-[#14181B] text-[#E8AE38] border border-[#C8922A] text-xs font-bold cursor-pointer">TR Hint: Off</button>
+        <button onclick="closeTeachGrammar()" class="px-3 py-1 rounded bg-[#C84B24] text-white text-xs font-bold hover:opacity-90 cursor-pointer">✕ Start Practice</button>
+      </div>
+    </div>
+
+    <div id="tg-body" class="flex-1 min-h-0 overflow-y-auto px-6 sm:px-10 py-6 flex items-center justify-center"></div>
+
+    <div class="font-oxford-sans shrink-0 px-5 py-1.5 border-t border-[#CFD8E0] bg-[#F3F6F9] flex items-center justify-between text-[11px] text-[#52606D]">
+      <span>Lesson 1G &bull; Future &ldquo;Will / Won’t&rdquo; Step-by-Step Guide (Atilla Teacher)</span>
+      <span>Tip: Use <strong>← / →</strong> to step through slides, or press <strong>ESC</strong> to start practice.</span>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- TRUE FULLSCREEN INTERACTIVE SMARTBOARD ACTIVITY STAGE               -->
+  <!-- =================================================================== -->
+  <div id="zoom-modal" class="no-print hidden fixed inset-0 z-50 w-full h-full bg-[#FDFCF9] paper-grain flex flex-col justify-between">
+    <div class="font-oxford-sans shrink-0 bg-[#1D3347] text-[#FDFCF9] px-5 py-2.5 border-b-2 border-[#C8922A] flex flex-wrap items-center justify-between gap-2 shadow-md">
+      <div class="flex items-center gap-2.5">
+        <span id="zoom-step-badge" class="px-2.5 py-0.5 rounded bg-[#C84B24] text-white text-[11px] font-bold tracking-wider">ACTIVITY 1 / 4</span>
+        <span id="zoom-title" class="font-bold text-sm sm:text-base text-[#E8AE38]"></span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="stepZoom(-1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">◀ Prev</button>
+        <div class="hidden sm:flex items-center gap-1">
+          <button onclick="openZoomByIndex(0)" id="zpill-0" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">1</button>
+          <button onclick="openZoomByIndex(1)" id="zpill-1" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">2</button>
+          <button onclick="openZoomByIndex(2)" id="zpill-2" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">3</button>
+          <button onclick="openZoomByIndex(3)" id="zpill-3" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">4</button>
+        </div>
+        <button onclick="stepZoom(1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">Next ▶</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleAnswerKeys()" class="px-2.5 py-1 rounded bg-[#14181B] text-[#E8AE38] border border-[#C8922A] text-xs font-bold cursor-pointer">
+          👁 Answer Key: <span id="zoom-keys-state">Off</span>
+        </button>
+        <button onclick="closeZoom()" class="px-3 py-1 rounded bg-[#C84B24] text-white text-xs font-bold hover:opacity-90 cursor-pointer">
+          ✕ Back to Page
+        </button>
+      </div>
+    </div>
+
+    <div id="zoom-body" class="flex-1 min-h-0 overflow-y-auto px-6 sm:px-10 py-4 flex flex-col justify-center"></div>
+
+    <div class="font-oxford-sans shrink-0 px-5 py-1.5 border-t border-[#CFD8E0] bg-[#F3F6F9] flex items-center justify-between text-[11px] text-[#52606D]">
+      <span>Unit 1: Beyond the Outer Rim &bull; Pages 7–8 (Atilla Teacher)</span>
+      <span>Tip: Use <strong>← / →</strong> arrow keys to switch activities, or press <strong>ESC</strong> to return to the page.</span>
+    </div>
+  </div>
+
+  <script>
+    const audio14Text = "Track 1.4. Red Alert on the Bridge! Attention, cadets! Captain Vance is giving the rescue plan for Sector 7. Listen carefully to the four steps in order. First, we will raise the energy shields to protect the cruiser from the asteroid storm. Next, Science Officer Maya will scan Moon K-9 to locate Pilot Kaya's distress signal. Then, we will send our droid R2-K7 down to repair the damaged ion engine. Finally, we will jump to warp speed and return safely to Starfleet Academy!";
+
+    let isPlaying14 = false;
+    let isPlayingAllLines = false;
+    let activeZoomSecId = null;
+    let activeAudio = null;
+
+    function updateAudioUi(playing14, playingAll) {
+      isPlaying14 = !!playing14;
+      isPlayingAllLines = !!playingAll;
+      const mainBtn = document.getElementById('btn-audio-main');
+      if (mainBtn) mainBtn.textContent = isPlaying14 ? '⏹ Stop (1.4)' : '🔊 Listen 1.4';
+      document.querySelectorAll('.btn-play-14').forEach(b => {
+        b.textContent = isPlaying14 ? '⏹ Stop' : '▶ Play 1.4';
+      });
+      document.querySelectorAll('.btn-rp-playall').forEach(b => {
+        b.textContent = isPlayingAllLines ? '⏹ Stop All' : '🔊 Play All';
+      });
+    }
+
+    function stopAllAudio() {
+      isPlayingAllLines = false;
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+        } catch (_) {}
+        activeAudio = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.querySelectorAll('.rp-line.rp-speaking').forEach(el => el.classList.remove('rp-speaking'));
+      updateAudioUi(false, false);
+    }
+
+    function pickBestEnglishVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => /Natural|Neural|Online/i.test(v.name) && /^en-(GB|US)/i.test(v.lang))
+        || voices.find(v => /Google/i.test(v.name) && /^en/i.test(v.lang))
+        || voices.find(v => /^en-(GB|US)/i.test(v.lang))
+        || voices.find(v => /^en/i.test(v.lang))
+        || null;
+    }
+
+    function speakText(text, onEndCallback) {
+      if (!('speechSynthesis' in window)) {
+        if (onEndCallback) onEndCallback();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const best = pickBestEnglishVoice();
+      if (best) u.voice = best;
+      u.lang = best ? best.lang : 'en-GB';
+      u.rate = 0.92;
+      if (onEndCallback) u.onend = onEndCallback;
+      window.speechSynthesis.speak(u);
+    }
+
+    function playAudioClip(filePath, fallbackText, onEndCallback) {
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+        } catch (_) {}
+        activeAudio = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      if (filePath) {
+        try {
+          const audio = new Audio(filePath);
+          activeAudio = audio;
+          let fellBack = false;
+          const fallbackOnce = () => {
+            if (fellBack) return;
+            fellBack = true;
+            if (activeAudio === audio) activeAudio = null;
+            speakText(fallbackText, onEndCallback);
+          };
+          audio.onerror = fallbackOnce;
+          audio.onended = () => {
+            if (activeAudio === audio) activeAudio = null;
+            if (onEndCallback) onEndCallback();
+          };
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') p.catch(fallbackOnce);
+          return;
+        } catch (_) {}
+      }
+      speakText(fallbackText, onEndCallback);
+    }
+
+    function toggleAudio14() {
+      if (isPlaying14) { stopAllAudio(); return; }
+      stopAllAudio();
+      updateAudioUi(true, false);
+      playAudioClip('audio/track_1_4_bridge.mp3', audio14Text, () => updateAudioUi(false, false));
+    }
+
+    function speakWord(w) {
+      stopAllAudio();
+      const slug = String(w || '').trim().toLowerCase();
+      playAudioClip('audio/p7_vocab_' + slug + '.mp3', w);
+    }
+
+    /* =================================================================== */
+    /* HELPER: KEY MARKERS                                                 */
+    /* =================================================================== */
+    function clearItemKeyMarker(el) {
+      const item = el ? el.closest('.qa-item') : null;
+      if (!item) return;
+      const revBtn = item.querySelector('.btn-reveal-one');
+      if (revBtn) revBtn.classList.remove('active');
+      const sec = item.closest('section');
+      if (sec) updateSectionKeysBtn(sec);
+    }
+
+    /* =================================================================== */
+    /* ACTIVITY 1: TIME-WARP WORD SCRAMBLE                                */
+    /* =================================================================== */
+    function syncRowHasTiles(row) {
+      const slots = row.querySelector('.scramble-slots');
+      if (slots) slots.classList.toggle('has-tiles', slots.querySelectorAll('.scramble-tile').length > 0);
+    }
+
+    function clearScrambleGrades(sec) {
+      sec.querySelectorAll('.scramble-row').forEach(r => r.classList.remove('row-ok', 'row-err'));
+      const sc = sec.querySelector('.scramble-score');
+      if (sc) sc.classList.add('hidden');
+    }
+
+    function tapScrambleTile(tile) {
+      const row = tile.closest('.scramble-row');
+      const sec = tile.closest('.scramble-activity');
+      if (!row || !sec) return;
+      if (row.classList.contains('key-filled')) {
+        setItemKeyState(row, false);
+        updateSectionKeysBtn(sec);
+      }
+      clearScrambleGrades(sec);
+      clearItemKeyMarker(row);
+
+      const slots = row.querySelector('.scramble-slots');
+      const bank = row.querySelector('.scramble-bank');
+      if (tile.parentElement === bank) {
+        slots.appendChild(tile);
+      } else {
+        bank.appendChild(tile);
+        // Keep bank sorted by original index
+        const tiles = Array.from(bank.querySelectorAll('.scramble-tile'));
+        tiles.sort((a, b) => Number(a.getAttribute('data-idx')) - Number(b.getAttribute('data-idx')));
+        tiles.forEach(t => bank.appendChild(t));
+      }
+      syncRowHasTiles(row);
+    }
+
+    function checkScramble(btn) {
+      const sec = btn.closest('.scramble-activity');
+      if (!sec) return;
+      const rows = sec.querySelectorAll('.scramble-row');
+      let score = 0;
+      rows.forEach(row => {
+        if (row.classList.contains('key-filled')) setItemKeyState(row, false);
+        row.classList.remove('row-ok', 'row-err');
+        const tiles = Array.from(row.querySelectorAll('.scramble-slots .scramble-tile'));
+        if (tiles.length === 0) return;
+        const built = tiles.map(t => t.textContent.trim()).join(' ');
+        const expected = row.getAttribute('data-answer').trim();
+        if (built === expected) {
+          row.classList.add('row-ok');
+          score++;
+        } else {
+          row.classList.add('row-err');
+        }
+      });
+      updateSectionKeysBtn(sec);
+      const sc = sec.querySelector('.scramble-score');
+      if (sc) {
+        sc.textContent = score + ' / ' + rows.length;
+        sc.classList.remove('hidden');
+      }
+    }
+
+    function resetScramble(btn) {
+      const sec = btn.closest('.scramble-activity');
+      if (!sec) return;
+      sec.querySelectorAll('.scramble-row').forEach(row => {
+        row.classList.remove('row-ok', 'row-err', 'key-filled');
+        row.removeAttribute('data-prev-order');
+        const bank = row.querySelector('.scramble-bank');
+        const tiles = Array.from(row.querySelectorAll('.scramble-tile'));
+        tiles.sort((a, b) => Number(a.getAttribute('data-idx')) - Number(b.getAttribute('data-idx')));
+        tiles.forEach(t => bank.appendChild(t));
+        syncRowHasTiles(row);
+      });
+      sec.querySelectorAll('.btn-reveal-one.active').forEach(b => b.classList.remove('active'));
+      clearScrambleGrades(sec);
+      updateSectionKeysBtn(sec);
+    }
+
+    /* =================================================================== */
+    /* ACTIVITY 2: 2250 PREDICTION LAB (SPINNER + CLASS VOTE + TRAPS)      */
+    /* =================================================================== */
+    const predictionTopics = [
+      'Schools on the Moon',
+      'Robot Teachers',
+      'Flying Skateboards',
+      'Alien Classmates',
+      'Holidays on Saturn',
+      'Teleporting to School'
+    ];
+
+    function renderPredictionLab(sec) {
+      if (!sec) return;
+      const tIdx = Number(sec.getAttribute('data-topic-idx') || 0) % predictionTopics.length;
+      const willVotes = Number(sec.getAttribute('data-will') || 0);
+      const wontVotes = Number(sec.getAttribute('data-wont') || 0);
+      const verb = sec.getAttribute('data-verb') || 'will';
+      const topic = predictionTopics[tIdx];
+
+      const labelEl = sec.querySelector('.pred-topic-label');
+      const lowerEl = sec.querySelector('.pred-topic-lower');
+      if (labelEl) labelEl.textContent = (tIdx + 1) + '. ' + topic;
+      if (lowerEl) lowerEl.textContent = topic.toLowerCase();
+
+      const cw = sec.querySelector('.cnt-will');
+      const cn = sec.querySelector('.cnt-wont');
+      if (cw) cw.textContent = String(willVotes);
+      if (cn) cn.textContent = String(wontVotes);
+
+      const total = willVotes + wontVotes;
+      const willPct = total === 0 ? 50 : Math.round((willVotes / total) * 100);
+      const wontPct = 100 - willPct;
+      const bw = sec.querySelector('.bar-will');
+      const bn = sec.querySelector('.bar-wont');
+      if (bw) bw.style.width = willPct + '%';
+      if (bn) bn.style.width = wontPct + '%';
+
+      const vp = sec.querySelector('.pred-verb-pill');
+      if (vp) vp.textContent = verb;
+    }
+
+    function spinPredictionTopic(btn) {
+      const sec = btn.closest('.prediction-lab');
+      if (!sec) return;
+      const curr = Number(sec.getAttribute('data-topic-idx') || 0);
+      const next = (curr + 1) % predictionTopics.length;
+      sec.setAttribute('data-topic-idx', String(next));
+      renderPredictionLab(sec);
+    }
+
+    function castPredVote(btn, side) {
+      const sec = btn.closest('.prediction-lab');
+      if (!sec) return;
+      const attr = side === 'wont' ? 'data-wont' : 'data-will';
+      const curr = Number(sec.getAttribute(attr) || 0);
+      sec.setAttribute(attr, String(curr + 1));
+      sec.setAttribute('data-verb', side === 'wont' ? "won't" : 'will');
+      renderPredictionLab(sec);
+    }
+
+    function resetPredVotes(btn) {
+      const sec = btn.closest('.prediction-lab');
+      if (!sec) return;
+      sec.setAttribute('data-will', '0');
+      sec.setAttribute('data-wont', '0');
+      renderPredictionLab(sec);
+    }
+
+    function togglePredModelVerb(btn) {
+      const sec = btn.closest('.prediction-lab');
+      if (!sec) return;
+      const curr = sec.getAttribute('data-verb') || 'will';
+      sec.setAttribute('data-verb', curr === 'will' ? "won't" : 'will');
+      renderPredictionLab(sec);
+    }
+
+    function pickChoice(btn) {
+      const item = btn.closest('.qa-item');
+      if (item) {
+        item.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('key-answer', 'quiz-ok', 'quiz-err'));
+        item.removeAttribute('data-prev-tf');
+        clearItemKeyMarker(btn);
+      }
+      const wasSelected = btn.classList.contains('selected');
+      btn.parentElement.querySelectorAll('.tf-btn').forEach(s => s.classList.remove('selected'));
+      if (!wasSelected) btn.classList.add('selected');
+    }
+
+    function checkPredictionTraps(btn) {
+      const sec = btn.closest('.prediction-lab');
+      if (!sec) return;
+      const items = sec.querySelectorAll('.qa-item[data-tf-answer]');
+      let score = 0;
+      let answered = 0;
+      items.forEach(item => {
+        const expected = item.getAttribute('data-tf-answer');
+        item.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('key-answer', 'quiz-ok', 'quiz-err'));
+        clearItemKeyMarker(item);
+        const sel = item.querySelector('.tf-btn.selected');
+        if (sel) {
+          answered++;
+          if (sel.textContent.trim() === expected) {
+            sel.classList.add('quiz-ok');
+            score++;
+          } else {
+            sel.classList.add('quiz-err');
+          }
+        }
+      });
+      const fb = sec.querySelector('.pred-feedback');
+      if (!fb) return;
+      fb.classList.remove('hidden');
+      if (answered === 0) {
+        fb.className = 'pred-feedback no-print pt-1 border-t border-[#CFD8E0] text-[10.5px] font-oxford-sans font-bold text-[#7D560B]';
+        fb.textContent = 'Tap your choice in sentences a–c first!';
+      } else if (score === items.length) {
+        fb.className = 'pred-feedback no-print pt-1 border-t border-[#CFD8E0] text-[10.5px] font-oxford-sans font-bold text-[#3B6248]';
+        fb.textContent = '✓ Perfect! 3 / 3 Future grammar checks are right!';
+      } else {
+        fb.className = 'pred-feedback no-print pt-1 border-t border-[#CFD8E0] text-[10.5px] font-oxford-sans font-bold text-[#C84B24]';
+        fb.textContent = `Score: ${score} / ${items.length}. Remember: after "will", always use base verb V1!`;
+      }
+    }
+
+    function resetPredictionLab(btn) {
+      const sec = btn.closest('.prediction-lab');
+      if (!sec) return;
+      sec.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('selected', 'quiz-ok', 'quiz-err', 'key-answer'));
+      sec.querySelectorAll('.qa-item').forEach(it => it.removeAttribute('data-prev-tf'));
+      sec.querySelectorAll('.btn-reveal-one.active').forEach(b => b.classList.remove('active'));
+      const fb = sec.querySelector('.pred-feedback');
+      if (fb) { fb.innerHTML = ''; fb.classList.add('hidden'); }
+      updateSectionKeysBtn(sec);
+    }
+
+    /* =================================================================== */
+    /* ACTIVITY 3: BRIDGE RADAR SEQUENCE ORDERING                          */
+    /* =================================================================== */
+    function clearRadarGrades(sec) {
+      sec.querySelectorAll('.radar-card').forEach(c => c.classList.remove('radar-ok', 'radar-err'));
+      const fb = sec.querySelector('.radar-feedback');
+      if (fb) fb.classList.add('hidden');
+    }
+
+    function tapRadarCard(card) {
+      const sec = card.closest('.bridge-radar');
+      if (!sec) return;
+      clearRadarGrades(sec);
+      if (card.classList.contains('key-filled')) {
+        setItemKeyState(card, false);
+        updateSectionKeysBtn(sec);
+        return;
+      }
+      clearItemKeyMarker(card);
+      const curr = card.getAttribute('data-order');
+      const badge = card.querySelector('.radar-badge');
+      if (curr) {
+        card.setAttribute('data-order', '');
+        card.classList.remove('has-order');
+        if (badge) badge.textContent = '—';
+        return;
+      }
+      const used = new Set(Array.from(sec.querySelectorAll('.radar-card')).map(c => Number(c.getAttribute('data-order') || 0)).filter(n => n > 0));
+      let nextNum = 1;
+      while (used.has(nextNum) && nextNum <= 4) nextNum++;
+      card.setAttribute('data-order', String(nextNum));
+      card.classList.add('has-order');
+      if (badge) badge.textContent = String(nextNum);
+    }
+
+    function checkRadarOrder(btn) {
+      const sec = btn.closest('.bridge-radar');
+      if (!sec) return;
+      const cards = sec.querySelectorAll('.radar-card');
+      let score = 0;
+      let filled = 0;
+      cards.forEach(card => {
+        if (card.classList.contains('key-filled')) setItemKeyState(card, false);
+        card.classList.remove('radar-ok', 'radar-err');
+        const order = card.getAttribute('data-order');
+        const ans = card.getAttribute('data-step-ans');
+        if (!order) return;
+        filled++;
+        if (order === ans) {
+          card.classList.add('radar-ok');
+          score++;
+        } else {
+          card.classList.add('radar-err');
+        }
+      });
+      updateSectionKeysBtn(sec);
+      const fb = sec.querySelector('.radar-feedback');
+      if (!fb) return;
+      fb.classList.remove('hidden');
+      if (filled === 0) {
+        fb.className = 'radar-feedback no-print text-[11px] font-oxford-sans font-bold px-2.5 py-1 rounded bg-[#FDF6E2] border border-[#C8922A] text-[#7D560B]';
+        fb.textContent = 'Tap the 4 command cards in order (1 ➔ 4) while listening to Track 1.4!';
+      } else if (score === 4) {
+        fb.className = 'radar-feedback no-print text-[11px] font-oxford-sans font-bold px-2.5 py-1 rounded bg-[#3B6248]/15 border border-[#3B6248] text-[#2A4B35]';
+        fb.textContent = '✓ 4 / 4 Mission Launched! All Bridge commands are in the exact rescue sequence!';
+      } else {
+        fb.className = 'radar-feedback no-print text-[11px] font-oxford-sans font-bold px-2.5 py-1 rounded bg-[#F3F6F9] border border-[#CFD8E0] text-[#C84B24]';
+        fb.textContent = `Score: ${score} / 4. Tap any red card to clear its number and reorder!`;
+      }
+    }
+
+    function resetRadarOrder(btn) {
+      const sec = btn.closest('.bridge-radar');
+      if (!sec) return;
+      sec.querySelectorAll('.radar-card').forEach(card => {
+        card.setAttribute('data-order', '');
+        card.classList.remove('has-order', 'radar-ok', 'radar-err', 'key-filled');
+        card.removeAttribute('data-prev-order');
+        const badge = card.querySelector('.radar-badge');
+        if (badge) badge.textContent = '—';
+      });
+      sec.querySelectorAll('.btn-reveal-one.active').forEach(b => b.classList.remove('active'));
+      clearRadarGrades(sec);
+      updateSectionKeysBtn(sec);
+    }
+
+    function toggleScript14(btn) {
+      const sec = btn.closest('.bridge-radar');
+      if (!sec) return;
+      const box = sec.querySelector('.radar-script-box');
+      if (!box) return;
+      const shown = !box.classList.contains('hidden');
+      box.classList.toggle('hidden', shown);
+      btn.textContent = shown ? '📄 Script' : '✕ Hide Script';
+    }
+
+    /* =================================================================== */
+    /* ACTIVITY 4: BRIDGE CREW ROLE-PLAY STUDIO                            */
+    /* =================================================================== */
+    function syncRolePlayMaskUi(sec) {
+      const role = sec.getAttribute('data-active-role') || 'all';
+      const masked = sec.getAttribute('data-masked') === '1';
+
+      sec.querySelectorAll('.rp-role-btn').forEach(b => {
+        const r = b.getAttribute('data-role-btn');
+        const active = r === role;
+        b.classList.toggle('bg-[#1D3347]', active);
+        b.classList.toggle('text-[#E8AE38]', active);
+        b.classList.toggle('bg-white', !active);
+      });
+
+      const maskBtn = sec.querySelector('.btn-rp-mask');
+      if (maskBtn) {
+        maskBtn.textContent = masked ? '👁 Show Words' : '🙈 Mask Words';
+        maskBtn.classList.toggle('bg-[#1D3347]', masked);
+        maskBtn.classList.toggle('text-[#E8AE38]', masked);
+        maskBtn.classList.toggle('bg-[#FDF6E2]', !masked);
+        maskBtn.classList.toggle('text-[#1D3347]', !masked);
+      }
+
+      sec.querySelectorAll('.rp-line').forEach(line => {
+        const lr = line.getAttribute('data-role');
+        const isAll = role === 'all';
+        const match = lr === role;
+        line.classList.toggle('rp-dim', !isAll && !match);
+        line.classList.toggle('rp-focus', !isAll && match);
+        line.classList.toggle('role-masked', masked && (isAll || match));
+      });
+    }
+
+    function setRoleFilter(btn, role) {
+      const sec = btn.closest('.roleplay-studio');
+      if (!sec) return;
+      sec.setAttribute('data-active-role', role);
+      syncRolePlayMaskUi(sec);
+    }
+
+    function toggleRoleMask(btn) {
+      const sec = btn.closest('.roleplay-studio');
+      if (!sec) return;
+      const next = sec.getAttribute('data-masked') === '1' ? '0' : '1';
+      sec.setAttribute('data-masked', next);
+      if (next === '1') {
+        sec.querySelectorAll('.rp-mask-phrase').forEach(sp => sp.classList.remove('rp-unmasked'));
+      }
+      syncRolePlayMaskUi(sec);
+    }
+
+    function revealMaskedPhrase(span) {
+      const line = span.closest('.rp-line');
+      if (!line || !line.classList.contains('role-masked')) return;
+      span.classList.toggle('rp-unmasked');
+    }
+
+    function playSingleRoleLine(btn) {
+      const line = btn.closest('.rp-line');
+      if (!line) return;
+      stopAllAudio();
+      const audioSrc = line.getAttribute('data-audio');
+      const rawTxt = line.textContent.replace(/\[ \?\?\? \]/g, '').trim();
+      line.classList.add('rp-speaking');
+      playAudioClip(audioSrc, rawTxt, () => {
+        line.classList.remove('rp-speaking');
+      });
+    }
+
+    function playAllRoleLines(btn) {
+      const sec = btn.closest('.roleplay-studio');
+      if (!sec) return;
+      if (isPlayingAllLines) { stopAllAudio(); return; }
+      stopAllAudio();
+      const lines = Array.from(sec.querySelectorAll('.rp-line'));
+      let idx = 0;
+      updateAudioUi(false, true);
+
+      function nextLine() {
+        if (!isPlayingAllLines || idx >= lines.length) {
+          stopAllAudio();
+          return;
+        }
+        const line = lines[idx++];
+        lines.forEach(l => l.classList.remove('rp-speaking'));
+        line.classList.add('rp-speaking');
+        const audioSrc = line.getAttribute('data-audio');
+        const rawTxt = line.textContent.replace(/\[ \?\?\? \]/g, '').trim();
+        playAudioClip(audioSrc, rawTxt, () => {
+          line.classList.remove('rp-speaking');
+          if (isPlayingAllLines) nextLine();
+        });
+      }
+      nextLine();
+    }
+
+    /* =================================================================== */
+    /* PER-ITEM & SECTION ANSWER REVEAL                                    */
+    /* =================================================================== */
+    function setItemKeyState(item, reveal) {
+      if (!item) return;
+
+      // 1. Word Scramble Row
+      if (item.classList.contains('scramble-row')) {
+        if (reveal) {
+          if (!item.classList.contains('key-filled')) {
+            const cur = Array.from(item.querySelectorAll('.scramble-slots .scramble-tile')).map(t => t.getAttribute('data-idx'));
+            item.setAttribute('data-prev-order', cur.join(','));
+          }
+          item.classList.remove('row-ok', 'row-err');
+          item.classList.add('key-filled');
+        } else if (item.classList.contains('key-filled')) {
+          item.classList.remove('key-filled');
+          item.removeAttribute('data-prev-order');
+        }
+      }
+
+      // 2. Grammar Traps (.qa-item[data-tf-answer])
+      const tfAns = item.getAttribute('data-tf-answer');
+      if (tfAns) {
+        const tfBtns = item.querySelectorAll('.tf-btn');
+        if (reveal) {
+          if (!item.querySelector('.tf-btn.key-answer')) {
+            const selBtn = item.querySelector('.tf-btn.selected');
+            item.setAttribute('data-prev-tf', selBtn ? selBtn.textContent.trim() : '');
+          }
+          tfBtns.forEach(b => {
+            b.classList.remove('selected', 'key-answer', 'quiz-ok', 'quiz-err');
+            if (b.textContent.trim() === tfAns) b.classList.add('key-answer');
+          });
+        } else if (item.querySelector('.tf-btn.key-answer')) {
+          const prevTf = item.getAttribute('data-prev-tf') || '';
+          tfBtns.forEach(b => {
+            b.classList.remove('key-answer', 'selected', 'quiz-ok', 'quiz-err');
+            if (prevTf && b.textContent.trim() === prevTf) b.classList.add('selected');
+          });
+          item.removeAttribute('data-prev-tf');
+        }
+      }
+
+      // 3. Bridge Radar Sequence Card
+      if (item.classList.contains('radar-card')) {
+        const ans = item.getAttribute('data-step-ans');
+        const badge = item.querySelector('.radar-badge');
+        if (reveal) {
+          if (!item.classList.contains('key-filled')) {
+            item.setAttribute('data-prev-order', item.getAttribute('data-order') || '');
+          }
+          item.classList.remove('radar-ok', 'radar-err');
+          item.classList.add('key-filled');
+          if (badge) badge.textContent = ans;
+        } else if (item.classList.contains('key-filled')) {
+          const prev = item.getAttribute('data-prev-order') || '';
+          item.setAttribute('data-order', prev);
+          item.classList.remove('key-filled');
+          item.classList.toggle('has-order', !!prev);
+          if (badge) badge.textContent = prev || '—';
+          item.removeAttribute('data-prev-order');
+        }
+      }
+
+      const btn = item.querySelector('.btn-reveal-one');
+      if (btn) btn.classList.toggle('active', !!reveal);
+    }
+
+    function updateSectionKeysBtn(sec) {
+      if (!sec) return;
+      const items = sec.querySelectorAll('.qa-item');
+      const secBtn = sec.querySelector('.btn-sec-keys');
+      if (!secBtn || items.length === 0) return;
+      const allActive = Array.from(items).every(it => {
+        const b = it.querySelector('.btn-reveal-one');
+        return b && b.classList.contains('active');
+      });
+      sec.classList.toggle('show-sec-keys', allActive);
+      secBtn.textContent = allActive ? '🙈 Hide Answers' : '👁 Answers';
+      secBtn.classList.toggle('bg-[#3B6248]', allActive);
+      secBtn.classList.toggle('text-white', allActive);
+      secBtn.classList.toggle('border-[#3B6248]', allActive);
+      secBtn.classList.toggle('bg-[#EEF2F6]', !allActive);
+      secBtn.classList.toggle('text-[#1D3347]', !allActive);
+      secBtn.classList.toggle('border-[#CFD8E0]', !allActive);
+    }
+
+    function toggleOneKey(btn) {
+      const item = btn.closest('.qa-item');
+      if (!item) return;
+      const shouldReveal = !btn.classList.contains('active');
+      setItemKeyState(item, shouldReveal);
+      updateSectionKeysBtn(btn.closest('section'));
+    }
+
+    function toggleSectionKeys(btn) {
+      const sec = btn.closest('section');
+      if (!sec) return;
+      const nextShow = !sec.classList.contains('show-sec-keys');
+      sec.querySelectorAll('.qa-item').forEach(item => setItemKeyState(item, nextShow));
+      updateSectionKeysBtn(sec);
+    }
+
+    function toggleAnswerKeys() {
+      document.body.classList.toggle('show-keys');
+      const active = document.body.classList.contains('show-keys');
+      const label = active ? 'On' : 'Off';
+      document.getElementById('keys-state').textContent = label;
+      const zState = document.getElementById('zoom-keys-state');
+      if (zState) zState.textContent = label;
+
+      document.querySelectorAll('#main-spread section, #zoom-body > section').forEach(sec => {
+        sec.querySelectorAll('.qa-item').forEach(item => setItemKeyState(item, active));
+        updateSectionKeysBtn(sec);
+      });
+    }
+
+    /* =================================================================== */
+    /* CLASSROOM TEACH MODALS (VOCABULARY + FUTURE WILL MINI-LESSON)       */
+    /* =================================================================== */
+    let teachTrOn = false;
+    let currentTeachVocabIdx = 0;
+    let currentTeachGrammarIdx = 0;
+
+    const teachVocabDeck = [
+      {
+        word: 'predict',
+        img: 'p7_future_2250.jpg',
+        cat: '🔮 Future Thinking',
+        stress: 'pre-DICT  •  /prɪˈdɪkt/',
+        def: 'To say what you think will happen in the future.',
+        ex: '“Scientists predict that humans will live on Mars in 2250.”',
+        trMeaning: 'Tahmin etmek / Öngörmek',
+        trEx: '“Bilim insanları 2250’de insanların Mars’ta yaşayacağını tahmin ediyor.”'
+      },
+      {
+        word: 'shield',
+        img: 'cover_2_starfleet.jpg',
+        cat: '🛡️ Starship Defence',
+        stress: 'shield  •  /ʃiːld/',
+        def: 'An energy wall around a starship that protects it from rocks or attacks.',
+        ex: '“We will raise the energy shields during the asteroid storm.”',
+        trMeaning: 'Kalkan / Enerji kalkanı',
+        trEx: '“Asteroit fırtınası sırasında enerji kalkanlarını kaldıracağız.”'
+      },
+      {
+        word: 'launch',
+        img: 'p7_apollo_1969.jpg',
+        cat: '🚀 Spaceflight Verb',
+        stress: 'launch  •  /lɔːntʃ/',
+        def: 'To send a rocket, starship, or rescue mission up into space.',
+        ex: '“Starfleet will launch the rescue cruiser at 08:00.”',
+        trMeaning: 'Fırlatmak / Görev başlatmak',
+        trEx: '“Starfleet kurtarma gemisini saat 08:00’de fırlatacak.”'
+      },
+      {
+        word: 'explore',
+        img: 'page1_reading_photo.jpg',
+        cat: '🧭 Mission Action',
+        stress: 'ex-PLORE  •  /ɪkˈsplɔːr/',
+        def: 'To travel around a new planet or galaxy to learn more about it.',
+        ex: '“In 2250, young cadets will explore distant star systems.”',
+        trMeaning: 'Keşfetmek',
+        trEx: '“2250’de genç öğrenciler uzak yıldız sistemlerini keşfedecek.”'
+      },
+      {
+        word: 'mission',
+        img: 'p6_sector7_signal.jpg',
+        cat: '📋 Starfleet Plan',
+        stress: 'MIS-sion  •  /ˈmɪʃ.ən/',
+        def: 'An important space journey or rescue job given to a crew.',
+        ex: '“Our crew will complete the rescue mission in Sector 7.”',
+        trMeaning: 'Görev / Vazife',
+        trEx: '“Mürettebatımız 7. Sektör’deki kurtarma görevini tamamlayacak.”'
+      },
+      {
+        word: 'astronaut',
+        img: 'vocab_3_gravity.jpg',
+        cat: '👩‍🚀 Space Explorer',
+        stress: 'AS-tro-naut  •  /ˈæs.trə.nɔːt/',
+        def: 'A person trained to travel and work inside a spacecraft in space.',
+        ex: '“An astronaut walked on the Moon for the first time in 1969.”',
+        trMeaning: 'Astronot (uzay insanı)',
+        trEx: '“Bir astronot 1969’da ilk kez Ay üzerinde yürüdü.”'
+      }
+    ];
+
+    function syncTrHintUi() {
+      document.querySelectorAll('.btn-tr-hint').forEach(b => {
+        b.textContent = teachTrOn ? 'TR Hint: On' : 'TR Hint: Off';
+        b.classList.toggle('bg-[#E8AE38]', teachTrOn);
+        b.classList.toggle('text-[#14181B]', teachTrOn);
+        b.classList.toggle('bg-[#14181B]', !teachTrOn);
+        b.classList.toggle('text-[#E8AE38]', !teachTrOn);
+      });
+      document.querySelectorAll('.tr-hint-box').forEach(box => {
+        box.classList.toggle('hidden', !teachTrOn);
+      });
+    }
+
+    function toggleTeachTrHint() {
+      teachTrOn = !teachTrOn;
+      syncTrHintUi();
+    }
+
+    function openTeachVocab(idx) {
+      currentTeachVocabIdx = ((idx || 0) + teachVocabDeck.length) % teachVocabDeck.length;
+      const item = teachVocabDeck[currentTeachVocabIdx];
+      document.getElementById('tv-step-badge').textContent = 'WORD ' + (currentTeachVocabIdx + 1) + ' / ' + teachVocabDeck.length;
+      document.getElementById('tv-img').src = item.img;
+      document.getElementById('tv-img').alt = item.word;
+      document.getElementById('tv-cat').textContent = item.cat;
+      document.getElementById('tv-word').textContent = item.word;
+      document.getElementById('tv-stress').textContent = item.stress;
+      document.getElementById('tv-def').textContent = item.def;
+      document.getElementById('tv-ex').textContent = item.ex;
+      document.getElementById('tv-tr-meaning').textContent = item.trMeaning;
+      document.getElementById('tv-tr-ex').textContent = item.trEx;
+      teachVocabDeck.forEach((_, i) => {
+        const pill = document.getElementById('tv-pill-' + i);
+        if (pill) pill.className = i === currentTeachVocabIdx
+          ? 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#E8AE38] text-[#14181B]'
+          : 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#294863] text-[#FDFCF9] hover:bg-[#365D7D]';
+      });
+      syncTrHintUi();
+      const modal = document.getElementById('teach-vocab-modal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+    function stepTeachVocab(delta) { openTeachVocab(currentTeachVocabIdx + delta); }
+    function playCurrentTeachWord() { const item = teachVocabDeck[currentTeachVocabIdx]; if (item) speakWord(item.word); }
+    function closeTeachVocab() {
+      stopAllAudio();
+      const modal = document.getElementById('teach-vocab-modal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+
+    function renderGrammarSlide(idx) {
+      const slides = [
+        `
+          <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-3">
+              <div>
+                <div class="font-oxford-sans text-xs font-bold uppercase tracking-wider text-[#C84B24]">Step 1 &bull; Space Timeline</div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-[#1D3347] m-0">1969 Past (<span class="text-[#52606D]">-ed</span>) vs. 2250 Future (<span class="text-[#C84B24]">will</span>)</h3>
+              </div>
+              <span class="font-oxford-sans px-3 py-1 rounded-lg bg-[#FDF6E2] border border-[#C8922A] text-sm font-bold text-[#1D3347]">Future Simple</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="rounded-xl border border-[#52606D]/60 overflow-hidden bg-[#14181B] text-white">
+                <img src="p7_apollo_1969.jpg" alt="Apollo 1969" class="w-full h-32 object-cover" />
+                <div class="p-3 font-oxford-sans text-sm"><strong>1969 (Past):</strong> Astronauts <strong>landed</strong> on the Moon.</div>
+              </div>
+              <div class="rounded-xl border border-[#C84B24]/60 overflow-hidden bg-[#14181B] text-white">
+                <img src="p7_future_2250.jpg" alt="Deep Space 2250" class="w-full h-32 object-cover" />
+                <div class="p-3 font-oxford-sans text-sm"><strong>2250 (Future):</strong> Cadets <strong class="text-[#E8AE38]">will explore</strong> new galaxies!</div>
+              </div>
+            </div>
+            <div class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans text-sm text-[#1D3347]">
+              <strong class="text-[#C84B24]">Turkish Hint:</strong> Gelecek tahminlerimizde ve anlık kararlarımızda tüm öznelerle birlikte <strong>will</strong> (...-ecek / -acak) kullanırız.
+            </div>
+          </div>`,
+        `
+          <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-3">
+              <div>
+                <div class="font-oxford-sans text-xs font-bold uppercase tracking-wider text-[#3B6248]">Step 2 &bull; Positive Sentences</div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-[#1D3347] m-0">Subject + <span class="text-[#3B6248]">will</span> + Base Verb (V1)</h3>
+              </div>
+              <span class="font-oxford-sans px-3 py-1 rounded-lg bg-[#3B6248] text-white text-sm font-bold">No -s, No to!</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-[#F3F6F9] border-l-4 border-[#3B6248] space-y-1.5">
+                <div class="font-oxford-sans text-xs font-bold text-[#3B6248] uppercase">Every subject stays the same!</div>
+                <div class="text-xl font-bold text-[#1D3347]">I / She / Humans <strong>will live</strong> on Mars.</div>
+                <p class="text-sm italic text-[#52606D] m-0">Short form: <strong>We’ll</strong> explore new worlds.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#FDF6E2] border-l-4 border-[#C84B24] space-y-1.5">
+                <div class="font-oxford-sans text-xs font-bold text-[#C84B24] uppercase">Common Traps to Avoid</div>
+                <div class="text-lg font-bold text-[#C84B24]">❌ She will flies / She will to fly</div>
+                <div class="text-lg font-bold text-[#3B6248]">✅ She will fly a cruiser!</div>
+              </div>
+            </div>
+            <div class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans text-sm text-[#1D3347]">
+              <strong class="text-[#C84B24]">Turkish Hint:</strong> <strong>will</strong> yardımcı fiilinden sonra gelen fiil her zaman yalın (V1) olur: <em>he/she</em> olsa bile sonuna <strong>-s</strong> gelmez ve araya <strong>to</strong> konmaz!
+            </div>
+          </div>`,
+        `
+          <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-3">
+              <div>
+                <div class="font-oxford-sans text-xs font-bold uppercase tracking-wider text-[#C84B24]">Step 3 &bull; Negative Sentences</div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-[#1D3347] m-0">Subject + <span class="text-[#C84B24]">will not (won’t)</span> + V1</h3>
+              </div>
+              <span class="font-oxford-sans px-3 py-1 rounded-lg bg-[#C84B24] text-white text-sm font-bold">will not = won’t</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-[#FDF6E2] border-2 border-[#C8922A] text-center space-y-2">
+                <div class="font-oxford-sans text-xs font-bold text-[#C84B24] uppercase">Negative Prediction</div>
+                <div class="text-2xl font-bold text-[#1D3347]">People <span class="text-[#C84B24]">won’t drive</span> old cars.</div>
+                <div class="text-sm italic text-[#52606D]">“Robots won’t need air masks in space.”</div>
+              </div>
+              <div class="p-4 rounded-xl bg-[#F3F6F9] border border-[#CFD8E0] text-center space-y-2">
+                <div class="font-oxford-sans text-xs font-bold text-[#294863] uppercase">Opinion Phrases</div>
+                <div class="text-lg font-bold text-[#1D3347]">I think &bull; I believe &bull; I hope</div>
+                <div class="text-sm italic text-[#52606D]">“I believe we won’t hit the asteroids!”</div>
+              </div>
+            </div>
+            <div class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans text-sm text-[#1D3347]">
+              <strong class="text-[#C84B24]">Turkish Hint:</strong> Olumsuz cümlede <strong>will not</strong> yerine kısaca <strong>won’t</strong> (...-meyecek / -mayacak) kullanırız. Yine fiil yalın (V1) kalır.
+            </div>
+          </div>`,
+        `
+          <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-3">
+              <div>
+                <div class="font-oxford-sans text-xs font-bold uppercase tracking-wider text-[#294863]">Step 4 &bull; Questions &amp; Short Answers</div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-[#1D3347] m-0"><span class="text-[#294863]">Will</span> + Subject + V1 ...?</h3>
+              </div>
+              <span class="font-oxford-sans px-3 py-1 rounded-lg bg-[#294863] text-[#E8AE38] text-sm font-bold">Yes, I will. / No, I won’t.</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-[#F3F6F9] border-l-4 border-[#294863] space-y-2">
+                <div class="text-xl font-bold text-[#1D3347]">❓ <strong>Will</strong> smart robots repair starships?</div>
+                <div class="text-base font-bold text-[#3B6248]">✔ Yes, they <strong>will</strong>.</div>
+                <div class="text-base font-bold text-[#C84B24]">✘ No, they <strong>won’t</strong>.</div>
+              </div>
+              <div class="p-4 rounded-xl bg-[#F7F3EA] border-l-4 border-[#C8922A] space-y-2">
+                <div class="text-xl font-bold text-[#1D3347]">❓ What <strong>will</strong> we do first?</div>
+                <div class="text-base font-bold text-[#1D3347]">🚀 We <strong>will</strong> raise the energy shields!</div>
+              </div>
+            </div>
+            <div class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans text-sm text-[#1D3347]">
+              <strong class="text-[#C84B24]">Turkish Hint:</strong> Soru sorarken <strong>Will</strong> öznenin başına gelir. Kısa cevapta <em>Yes, it will</em> / <em>No, it won’t</em> deriz (<em>Do/Does</em> kullanmayız!).
+            </div>
+          </div>`,
+        `
+          <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-3">
+              <div>
+                <div class="font-oxford-sans text-xs font-bold uppercase tracking-wider text-[#C84B24]">Step 5 &bull; Class Oral Warm-Up</div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-[#1D3347] m-0">Tap each mission card to check the answer together!</h3>
+              </div>
+              <span class="font-oxford-sans px-3 py-1 rounded-lg bg-[#E8AE38] text-[#14181B] text-sm font-bold">Tap to Reveal</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button onclick="flipWarmupCard(this)" class="p-4 rounded-xl border-2 border-[#1D3347] bg-[#F3F6F9] text-left cursor-pointer hover:border-[#C8922A] transition space-y-1">
+                <div class="font-oxford-sans text-xs font-bold text-[#3B6248] uppercase">1. Positive Future</div>
+                <div class="text-lg font-bold text-[#1D3347]">Humans _____ (live) on Mars in 2150.</div>
+                <div class="warmup-ans hidden font-oxford-sans text-base font-bold text-[#3B6248] pt-1">✓ Answer: will live</div>
+              </button>
+              <button onclick="flipWarmupCard(this)" class="p-4 rounded-xl border-2 border-[#1D3347] bg-[#F3F6F9] text-left cursor-pointer hover:border-[#C8922A] transition space-y-1">
+                <div class="font-oxford-sans text-xs font-bold text-[#C84B24] uppercase">2. Negative Prediction</div>
+                <div class="text-lg font-bold text-[#1D3347]">Robots _____ (not need) oxygen in space.</div>
+                <div class="warmup-ans hidden font-oxford-sans text-base font-bold text-[#3B6248] pt-1">✓ Answer: won’t need</div>
+              </button>
+              <button onclick="flipWarmupCard(this)" class="p-4 rounded-xl border-2 border-[#1D3347] bg-[#F3F6F9] text-left cursor-pointer hover:border-[#C8922A] transition space-y-1">
+                <div class="font-oxford-sans text-xs font-bold text-[#294863] uppercase">3. Future Question</div>
+                <div class="text-lg font-bold text-[#1D3347]">_____ robots repair starships?</div>
+                <div class="warmup-ans hidden font-oxford-sans text-base font-bold text-[#3B6248] pt-1">✓ Answer: Will</div>
+              </button>
+              <button onclick="flipWarmupCard(this)" class="p-4 rounded-xl border-2 border-[#1D3347] bg-[#F3F6F9] text-left cursor-pointer hover:border-[#C8922A] transition space-y-1">
+                <div class="font-oxford-sans text-xs font-bold text-[#1D3347] uppercase">4. Spot the Trap!</div>
+                <div class="text-lg font-bold text-[#1D3347]">She will (fly / flies) a fast cruiser.</div>
+                <div class="warmup-ans hidden font-oxford-sans text-base font-bold text-[#3B6248] pt-1">✓ Answer: fly (base verb V1!)</div>
+              </button>
+            </div>
+            <div class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans text-sm text-[#1D3347]">
+              <strong class="text-[#C84B24]">Turkish Hint:</strong> Kartlara dokunarak sınıfça doğru cevapları kontrol edin, ardından sayfadaki kelime karo oyununa geçin.
+            </div>
+          </div>`
+      ];
+      document.getElementById('tg-body').innerHTML = slides[idx];
+      syncTrHintUi();
+    }
+
+    function flipWarmupCard(btn) {
+      const ans = btn.querySelector('.warmup-ans');
+      if (!ans) return;
+      const revealed = !ans.classList.contains('hidden');
+      ans.classList.toggle('hidden', revealed);
+      btn.classList.toggle('bg-[#3B6248]/10', !revealed);
+      btn.classList.toggle('border-[#3B6248]', !revealed);
+    }
+
+    function openTeachGrammar(idx) {
+      currentTeachGrammarIdx = ((idx || 0) + 5) % 5;
+      document.getElementById('tg-step-badge').textContent = 'STEP ' + (currentTeachGrammarIdx + 1) + ' / 5';
+      for (let i = 0; i < 5; i++) {
+        const pill = document.getElementById('tg-pill-' + i);
+        if (pill) pill.className = i === currentTeachGrammarIdx
+          ? 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#E8AE38] text-[#14181B]'
+          : 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#294863] text-[#FDFCF9] hover:bg-[#365D7D]';
+      }
+      renderGrammarSlide(currentTeachGrammarIdx);
+      const modal = document.getElementById('teach-grammar-modal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+    function stepTeachGrammar(delta) { openTeachGrammar(currentTeachGrammarIdx + delta); }
+    function closeTeachGrammar() {
+      stopAllAudio();
+      const modal = document.getElementById('teach-grammar-modal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+
+    /* =================================================================== */
+    /* TRUE FULLSCREEN ACTIVITY ZOOM STAGE                                 */
+    /* =================================================================== */
+    const activityOrder = [
+      { id: 'sec-word-scramble', title: '1. Time-Warp Scramble: Build the Future' },
+      { id: 'sec-crystal-ball', title: '2. 2250 Prediction Lab: Spin, Vote & Check' },
+      { id: 'sec-bridge-radar', title: '3. Bridge Radar: Order the Rescue' },
+      { id: 'sec-bridge-roleplay', title: '4. Bridge Crew Role-Play Studio' }
+    ];
+
+    function syncZoomStateBack() {
+      if (!activeZoomSecId) return;
+      const origSec = document.getElementById(activeZoomSecId);
+      const modalSec = document.querySelector('#zoom-body > section');
+      if (!origSec || !modalSec) return;
+
+      // 1. Word Scramble sync
+      if (activeZoomSecId === 'sec-word-scramble') {
+        const origRows = origSec.querySelectorAll('.scramble-row');
+        const modalRows = modalSec.querySelectorAll('.scramble-row');
+        modalRows.forEach((mr, i) => {
+          const or = origRows[i];
+          if (!or) return;
+          or.className = mr.className;
+          if (mr.hasAttribute('data-prev-order')) or.setAttribute('data-prev-order', mr.getAttribute('data-prev-order'));
+          else or.removeAttribute('data-prev-order');
+
+          const origBank = or.querySelector('.scramble-bank');
+          const origSlots = or.querySelector('.scramble-slots');
+          const allOrigTiles = Array.from(or.querySelectorAll('.scramble-tile'));
+          allOrigTiles.sort((a, b) => Number(a.getAttribute('data-idx')) - Number(b.getAttribute('data-idx')));
+          allOrigTiles.forEach(t => origBank.appendChild(t));
+
+          const placedIdxs = Array.from(mr.querySelectorAll('.scramble-slots .scramble-tile')).map(t => t.getAttribute('data-idx'));
+          placedIdxs.forEach(idx => {
+            const targetTile = allOrigTiles.find(t => t.getAttribute('data-idx') === idx);
+            if (targetTile) origSlots.appendChild(targetTile);
+          });
+          syncRowHasTiles(or);
+        });
+        const mScore = modalSec.querySelector('.scramble-score');
+        const oScore = origSec.querySelector('.scramble-score');
+        if (mScore && oScore) { oScore.textContent = mScore.textContent; oScore.className = mScore.className; }
+      }
+
+      // 2. Prediction Lab sync
+      if (activeZoomSecId === 'sec-crystal-ball') {
+        ['data-topic-idx', 'data-will', 'data-wont', 'data-verb'].forEach(attr => {
+          if (modalSec.hasAttribute(attr)) origSec.setAttribute(attr, modalSec.getAttribute(attr));
+        });
+        renderPredictionLab(origSec);
+
+        const origTFs = origSec.querySelectorAll('.tf-btn');
+        const modalTFs = modalSec.querySelectorAll('.tf-btn');
+        modalTFs.forEach((mb, idx) => { if (origTFs[idx]) origTFs[idx].className = mb.className; });
+
+        const origQaItems = origSec.querySelectorAll('.qa-item');
+        const modalQaItems = modalSec.querySelectorAll('.qa-item');
+        modalQaItems.forEach((mq, idx) => {
+          if (!origQaItems[idx]) return;
+          if (mq.hasAttribute('data-prev-tf')) origQaItems[idx].setAttribute('data-prev-tf', mq.getAttribute('data-prev-tf'));
+          else origQaItems[idx].removeAttribute('data-prev-tf');
+        });
+        const mFb = modalSec.querySelector('.pred-feedback');
+        const oFb = origSec.querySelector('.pred-feedback');
+        if (mFb && oFb) { oFb.innerHTML = mFb.innerHTML; oFb.className = mFb.className; }
+      }
+
+      // 3. Bridge Radar sync
+      if (activeZoomSecId === 'sec-bridge-radar') {
+        const origCards = origSec.querySelectorAll('.radar-card');
+        const modalCards = modalSec.querySelectorAll('.radar-card');
+        modalCards.forEach((mc, i) => {
+          const oc = origCards[i];
+          if (!oc) return;
+          oc.className = mc.className;
+          oc.setAttribute('data-order', mc.getAttribute('data-order') || '');
+          if (mc.hasAttribute('data-prev-order')) oc.setAttribute('data-prev-order', mc.getAttribute('data-prev-order'));
+          else oc.removeAttribute('data-prev-order');
+          const ob = oc.querySelector('.radar-badge');
+          const mb = mc.querySelector('.radar-badge');
+          if (ob && mb) ob.textContent = mb.textContent;
+        });
+        const mFb = modalSec.querySelector('.radar-feedback');
+        const oFb = origSec.querySelector('.radar-feedback');
+        if (mFb && oFb) { oFb.innerHTML = mFb.innerHTML; oFb.className = mFb.className; }
+        const mScr = modalSec.querySelector('.radar-script-box');
+        const oScr = origSec.querySelector('.radar-script-box');
+        const mScrBtn = modalSec.querySelector('.btn-script-14');
+        const oScrBtn = origSec.querySelector('.btn-script-14');
+        if (mScr && oScr) oScr.className = mScr.className;
+        if (mScrBtn && oScrBtn) oScrBtn.textContent = mScrBtn.textContent;
+      }
+
+      // 4. Role-Play Studio sync
+      if (activeZoomSecId === 'sec-bridge-roleplay') {
+        origSec.setAttribute('data-active-role', modalSec.getAttribute('data-active-role') || 'all');
+        origSec.setAttribute('data-masked', modalSec.getAttribute('data-masked') || '0');
+        const origP = origSec.querySelectorAll('.rp-mask-phrase');
+        const modalP = modalSec.querySelectorAll('.rp-mask-phrase');
+        modalP.forEach((mp, i) => {
+          if (origP[i]) origP[i].classList.toggle('rp-unmasked', mp.classList.contains('rp-unmasked'));
+        });
+        syncRolePlayMaskUi(origSec);
+      }
+
+      const origRevBtns = origSec.querySelectorAll('.btn-reveal-one');
+      const modalRevBtns = modalSec.querySelectorAll('.btn-reveal-one');
+      modalRevBtns.forEach((mb, idx) => {
+        if (origRevBtns[idx]) origRevBtns[idx].classList.toggle('active', mb.classList.contains('active'));
+      });
+      updateSectionKeysBtn(origSec);
+    }
+
+    function openZoom(secId) {
+      const idx = activityOrder.findIndex(a => a.id === secId);
+      if (idx >= 0) openZoomByIndex(idx);
+    }
+
+    function openZoomByIndex(idx) {
+      try { if (activeZoomSecId) syncZoomStateBack(); } catch (_) {}
+      const safeIdx = (idx + activityOrder.length) % activityOrder.length;
+      const item = activityOrder[safeIdx];
+      activeZoomSecId = item.id;
+
+      const origSec = document.getElementById(item.id);
+      const clone = origSec.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.classList.remove('border-t', 'pt-1.5');
+      clone.querySelectorAll('.btn-fs-trigger').forEach(el => el.remove());
+      clone.querySelectorAll('.ox-badge[onclick], h2[onclick]').forEach(el => {
+        el.removeAttribute('onclick');
+        el.classList.remove('cursor-pointer', 'hover:text-[#C84B24]');
+      });
+
+      document.getElementById('zoom-step-badge').textContent = 'ACTIVITY ' + (safeIdx + 1) + ' / ' + activityOrder.length;
+      document.getElementById('zoom-title').textContent = item.title;
+
+      activityOrder.forEach((_, i) => {
+        const pill = document.getElementById('zpill-' + i);
+        if (pill) pill.className = i === safeIdx
+          ? 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#E8AE38] text-[#14181B]'
+          : 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#294863] text-[#FDFCF9] hover:bg-[#365D7D]';
+      });
+
+      const body = document.getElementById('zoom-body');
+      body.innerHTML = '';
+
+      if (item.id === 'sec-bridge-radar') {
+        const strip = document.getElementById('bridge-scene-strip');
+        if (strip) {
+          const stripClone = strip.cloneNode(true);
+          stripClone.removeAttribute('id');
+          stripClone.removeAttribute('onclick');
+          stripClone.removeAttribute('title');
+          stripClone.classList.add('zoom-bridge-strip');
+          body.appendChild(stripClone);
+        }
+      }
+
+      body.appendChild(clone);
+      const modal = document.getElementById('zoom-modal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+
+    function stepZoom(delta) {
+      const curr = activityOrder.findIndex(a => a.id === activeZoomSecId);
+      if (curr >= 0) openZoomByIndex(curr + delta);
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#zoom-modal, #teach-vocab-modal, #teach-grammar-modal')) return;
+      const sec = e.target.closest('#main-spread section[id^="sec-"]');
+      if (!sec) return;
+      if (e.target.closest('button, input, select, textarea, label, a, .scramble-tile, .radar-card, .tf-btn, .rp-mask-phrase, .btn-reveal-one, [onclick]')) return;
+      const sel = window.getSelection ? window.getSelection().toString().trim() : '';
+      if (sel.length > 0) return;
+      openZoom(sec.id);
+    });
+
+    function closeZoom() {
+      try { syncZoomStateBack(); } catch (_) {}
+      activeZoomSecId = null;
+      const modal = document.getElementById('zoom-modal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+
+    /* =================================================================== */
+    /* SMARTBOARD IR TOUCH / PEN FALLBACK LAYER                            */
+    /* =================================================================== */
+    (function setupSmartboardTouchTap() {
+      let lastNativeClickAt = 0;
+      let lastSynthClickAt = 0;
+      let touchTap = null;
+      let penTap = null;
+
+      function scheduleTapFallback(tap, endX, endY) {
+        const upTime = Date.now();
+        const dist = Math.hypot(endX - tap.x, endY - tap.y);
+        const maxD = typeof tap.maxDist === 'number' ? tap.maxDist : dist;
+        if (dist <= 36 && maxD <= 45 && (upTime - tap.time) < 2500) {
+          setTimeout(() => {
+            if (lastNativeClickAt < upTime - 25 && tap.el && tap.el.isConnected) {
+              lastSynthClickAt = Date.now();
+              tap.el.click();
+            }
+          }, 80);
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.isTrusted) {
+          if (Date.now() - lastSynthClickAt < 450) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return;
+          }
+          lastNativeClickAt = Date.now();
+        }
+      }, true);
+
+      document.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) { touchTap = null; return; }
+        const tapEl = e.target.closest('button, input, label, [onclick], .ox-badge, h2, #timeline-era-strip, .grammar-focus-box, #bridge-scene-strip, .scramble-tile, .radar-card, .tf-btn, .rp-mask-phrase, .btn-reveal-one, #main-spread section[id^="sec-"]');
+        if (!tapEl) return;
+        const t = e.touches[0];
+        touchTap = { x: t.clientX, y: t.clientY, maxDist: 0, el: tapEl, time: Date.now() };
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (!touchTap || !e.touches || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const d = Math.hypot(t.clientX - touchTap.x, t.clientY - touchTap.y);
+        if (d > touchTap.maxDist) touchTap.maxDist = d;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (!touchTap) return;
+        const tap = touchTap;
+        touchTap = null;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        scheduleTapFallback(tap, t.clientX, t.clientY);
+      }, { passive: true });
+
+      document.addEventListener('touchcancel', () => { touchTap = null; }, { passive: true });
+
+      document.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'pen') return;
+        const tapEl = e.target.closest('button, input, label, [onclick], .ox-badge, h2, #timeline-era-strip, .grammar-focus-box, #bridge-scene-strip, .scramble-tile, .radar-card, .tf-btn, .rp-mask-phrase, .btn-reveal-one, #main-spread section[id^="sec-"]');
+        if (!tapEl) return;
+        penTap = { x: e.clientX, y: e.clientY, maxDist: 0, el: tapEl, time: Date.now() };
+      }, { passive: true });
+
+      document.addEventListener('pointerup', (e) => {
+        if (e.pointerType !== 'pen' || !penTap) return;
+        const tap = penTap;
+        penTap = null;
+        scheduleTapFallback(tap, e.clientX, e.clientY);
+      }, { passive: true });
+
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target.closest('input, textarea')) return;
+        if (e.target.closest('button, .ox-badge, h2, #timeline-era-strip, .grammar-focus-box, #bridge-scene-strip, .scramble-tile, .radar-card, .rp-mask-phrase, #main-spread section[id^="sec-"]')) {
+          e.preventDefault();
+        }
+      });
+    })();
+
+    /* =================================================================== */
+    /* TWO-PAGE SPREAD vs. SINGLE-PAGE BOOK-LEAF VIEW + PARENT MESSAGING   */
+    /* =================================================================== */
+    let currentPageView = 'double';
+
+    function setPageViewMode(mode) {
+      currentPageView = mode;
+      const body = document.body;
+      const btnDouble = document.getElementById('btn-view-double');
+      const btnSingle = document.getElementById('btn-view-single');
+      const switcher = document.getElementById('single-page-switcher');
+      const btnLeft = document.getElementById('btn-subpage-left');
+      const btnRight = document.getElementById('btn-subpage-right');
+      const folioNum = document.getElementById('folio-page-num');
+      const folioNumRight = document.getElementById('folio-page-num-right');
+      const folioLabel = document.getElementById('folio-page-label');
+
+      body.classList.remove('view-single-mode', 'view-single-left', 'view-single-right');
+
+      if (mode === 'double') {
+        if (btnDouble) btnDouble.className = 'px-2 py-1 font-bold cursor-pointer bg-[#1D3347] text-[#E8AE38] transition';
+        if (btnSingle) btnSingle.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#DCE4EC] transition';
+        if (switcher) switcher.classList.add('hidden');
+        if (folioNum) folioNum.textContent = '07';
+        if (folioNumRight) {
+          folioNumRight.textContent = '08';
+          folioNumRight.classList.remove('hidden');
+        }
+        if (folioLabel) folioLabel.textContent = 'Unit 1: Beyond the Outer Rim • Pages 7–8';
+        return;
+      }
+
+      body.classList.add('view-single-mode', mode === 'left' ? 'view-single-left' : 'view-single-right');
+      if (btnDouble) btnDouble.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#DCE4EC] transition';
+      if (btnSingle) btnSingle.className = 'px-2 py-1 font-bold cursor-pointer bg-[#1D3347] text-[#E8AE38] transition';
+      if (switcher) switcher.classList.remove('hidden');
+      if (folioNumRight) folioNumRight.classList.add('hidden');
+
+      if (mode === 'left') {
+        if (btnLeft) btnLeft.className = 'px-2 py-1 font-bold cursor-pointer bg-[#C8922A] text-[#14181B] transition';
+        if (btnRight) btnRight.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#F5E7C4] transition';
+        if (folioNum) folioNum.textContent = '07';
+        if (folioLabel) folioLabel.textContent = 'Unit 1: Beyond the Outer Rim • Page 7: Future Will';
+        const leftSpread = document.querySelector('.left-spread');
+        if (leftSpread) leftSpread.scrollTop = 0;
+      } else {
+        if (btnLeft) btnLeft.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#F5E7C4] transition';
+        if (btnRight) btnRight.className = 'px-2 py-1 font-bold cursor-pointer bg-[#C8922A] text-[#14181B] transition';
+        if (folioNum) folioNum.textContent = '08';
+        if (folioLabel) folioLabel.textContent = 'Unit 1: Beyond the Outer Rim • Page 8: Red Alert Bridge';
+        const rightSpread = document.querySelector('.right-spread');
+        if (rightSpread) rightSpread.scrollTop = 0;
+      }
+    }
+
+    window.addEventListener('message', (e) => {
+      if (!e.data) return;
+      if (e.data.type === 'setPageView') setPageViewMode(e.data.mode);
+      else if (e.data.type === 'stopAllAudio') stopAllAudio();
+    });
+
+    function stepSinglePage(delta) {
+      if (currentPageView === 'left' && delta > 0) setPageViewMode('right');
+      else if (currentPageView === 'right' && delta < 0) setPageViewMode('left');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const zoomOpen = !document.getElementById('zoom-modal').classList.contains('hidden');
+      const tvOpen = !document.getElementById('teach-vocab-modal').classList.contains('hidden');
+      const tgOpen = !document.getElementById('teach-grammar-modal').classList.contains('hidden');
+      if (e.key === 'Escape') {
+        if (tvOpen) closeTeachVocab();
+        else if (tgOpen) closeTeachGrammar();
+        else if (zoomOpen) closeZoom();
+      } else if (tvOpen) {
+        if (e.key === 'ArrowRight') stepTeachVocab(1);
+        else if (e.key === 'ArrowLeft') stepTeachVocab(-1);
+      } else if (tgOpen) {
+        if (e.key === 'ArrowRight') stepTeachGrammar(1);
+        else if (e.key === 'ArrowLeft') stepTeachGrammar(-1);
+      } else if (zoomOpen && document.activeElement.tagName !== 'INPUT') {
+        if (e.key === 'ArrowRight') stepZoom(1);
+        else if (e.key === 'ArrowLeft') stepZoom(-1);
+      } else if (!zoomOpen && !tvOpen && !tgOpen && currentPageView !== 'double' && document.activeElement.tagName !== 'INPUT') {
+        if (e.key === 'ArrowRight') stepSinglePage(1);
+        else if (e.key === 'ArrowLeft') stepSinglePage(-1);
+      }
+    });
+  </script>
+</body>
+</html>

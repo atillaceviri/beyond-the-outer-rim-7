@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1: Beyond the Outer Rim — Pages 9–10 (Atilla Teacher)</title>
+  <script src="tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --navy-ink: #1D3347;
+      --slate-blue: #294863;
+      --gold-accent: #C8922A;
+      --gold-bright: #E8AE38;
+      --terracotta: #C84B24;
+      --sage-green: #3B6248;
+      --paper-white: #FDFCF9;
+      --paper-tint: #F7F3EA;
+      --cool-tint: #F3F6F9;
+      --charcoal: #1E2328;
+      --muted-grey: #52606D;
+      --line-grey: #CFD8E0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper-white);
+      color: var(--charcoal);
+      font-family: Cambria, Georgia, "Times New Roman", serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-oxford-sans { font-family: Calibri, "Segoe UI", Arial, sans-serif; }
+
+    .paper-grain {
+      background-image: radial-gradient(rgba(29, 51, 71, 0.035) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+
+    .zbook-shell {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 22px;
+      background-color: var(--paper-white);
+    }
+
+    @media (min-width: 1024px) {
+      .zbook-shell { height: 100vh; }
+    }
+
+    .ox-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background-color: #E8EDF1;
+      border: 1px solid #CFD8E0;
+      color: #1D3347;
+      flex-shrink: 0;
+    }
+
+    .smart-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px dotted #4A5A6A;
+      font-family: Cambria, Georgia, serif;
+      font-size: 12px;
+      color: #1D3347;
+      font-weight: 700;
+      padding: 0 4px;
+      outline: none;
+    }
+    .smart-input:focus {
+      border-bottom: 1.5px solid #C84B24;
+      background-color: rgba(200, 146, 42, 0.08);
+    }
+
+    .btn-reveal-one {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 4px;
+      border: 1px solid #CFD8E0;
+      background-color: #F3F6F9;
+      color: #294863;
+      font-size: 10px;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: all 0.15s ease;
+    }
+    .btn-reveal-one:hover,
+    .btn-reveal-one.active {
+      opacity: 1;
+      background-color: #3B6248;
+      border-color: #3B6248;
+      color: #FFFFFF;
+    }
+
+    /* Activity 1: Planet & Ship Studio Options */
+    .opt-chip {
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid #CFD8E0;
+      background-color: #FFFFFF;
+      color: #1D3347;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      line-height: 1.25;
+    }
+    .opt-chip:hover { border-color: #C8922A; background-color: #FDF6E2; }
+    .opt-chip.active-opt {
+      background-color: #1D3347;
+      border-color: #1D3347;
+      color: #E8AE38;
+    }
+
+    /* Activity 2: Starship Glitch Hunter Tokens */
+    .glitch-row {
+      border: 1px solid #CFD8E0;
+      background-color: #FFFFFF;
+      border-radius: 5px;
+      padding: 3px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      transition: all 0.15s ease;
+    }
+    .glitch-row.row-repaired,
+    .glitch-row.key-filled {
+      border-color: #3B6248 !important;
+      background-color: rgba(59, 98, 72, 0.08) !important;
+    }
+    .glitch-token {
+      padding: 1px 4px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #1E2328;
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .glitch-token:hover {
+      background-color: #FDF6E2;
+      border-color: #C8922A;
+    }
+    .glitch-token.tok-safe-flash {
+      background-color: #E8EDF1 !important;
+      color: #52606D !important;
+    }
+    .glitch-token.tok-fixed {
+      background-color: #3B6248 !important;
+      border-color: #3B6248 !important;
+      color: #FFFFFF !important;
+      font-weight: 700;
+      padding: 1px 6px;
+    }
+    .glitch-token.key-shown {
+      background-color: rgba(59, 98, 72, 0.18) !important;
+      border-color: #3B6248 !important;
+      color: #2A4B35 !important;
+      font-weight: 700;
+      padding: 1px 6px;
+    }
+
+    /* Activity 3: Starfleet Quiz Arena Tiles */
+    .arena-tile {
+      border: 1.5px solid #294863;
+      background: linear-gradient(135deg, #1D3347 0%, #294863 100%);
+      color: #FDFCF9;
+      border-radius: 6px;
+      padding: 6px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+    }
+    .arena-tile:hover {
+      border-color: #E8AE38;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(29, 51, 71, 0.25);
+    }
+    .arena-tile.tile-active {
+      border-color: #E8AE38 !important;
+      box-shadow: 0 0 0 2px rgba(232, 174, 56, 0.45);
+      background: linear-gradient(135deg, #294863 0%, #365D7D 100%);
+    }
+    .arena-tile.tile-solved {
+      background: linear-gradient(135deg, #2E523A 0%, #3B6248 100%) !important;
+      border-color: #3B6248 !important;
+      color: #FFFFFF !important;
+    }
+    .arena-choice-btn {
+      padding: 3px 9px;
+      border-radius: 5px;
+      border: 1px solid #9AA8B6;
+      background-color: #FFFFFF;
+      color: #1D3347;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .arena-choice-btn:hover { border-color: #C8922A; background-color: #FDF6E2; }
+    .arena-choice-btn.choice-ok { background-color: #3B6248 !important; border-color: #3B6248 !important; color: #FFFFFF !important; }
+    .arena-choice-btn.choice-err { background-color: #C84B24 !important; border-color: #C84B24 !important; color: #FFFFFF !important; }
+
+    /* Activity 4: Can-Do Star Ratings */
+    .star-btn {
+      font-size: 14px;
+      line-height: 1;
+      padding: 1px 2px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: #CBD5E1;
+      transition: transform 0.1s ease, color 0.12s ease;
+    }
+    .star-btn:hover { transform: scale(1.15); }
+    .star-btn.star-lit { color: #E8AE38; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); }
+
+    /* Explicit Modal Layering & Visibility Guarantees */
+    #zoom-modal.hidden, #teach-grammar-modal.hidden, #diploma-modal.hidden {
+      display: none !important;
+    }
+    #zoom-modal:not(.hidden), #teach-grammar-modal:not(.hidden), #diploma-modal:not(.hidden) {
+      display: flex !important;
+      position: fixed !important;
+      inset: 0 !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 9999 !important;
+    }
+
+    /* IR Smartboard Touch Reliability */
+    button, [onclick], .ox-badge, h2, .btn-fs-trigger, .btn-reveal-one, .opt-chip, .glitch-token, .arena-tile, .arena-choice-btn, .star-btn, label {
+      touch-action: none;
+      -webkit-tap-highlight-color: rgba(200, 146, 42, 0.22);
+    }
+
+    #main-spread section[id^="sec-"], #academy-scene-strip {
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(200, 146, 42, 0.22);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    #main-spread section[id^="sec-"]:hover, #academy-scene-strip:hover {
+      background-color: rgba(232, 174, 56, 0.045);
+      box-shadow: inset 0 0 0 1px rgba(200, 146, 42, 0.35);
+    }
+    #main-spread input, #main-spread textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* Fullscreen Modal Scaling */
+    #zoom-body > section, #zoom-body > .zoom-academy-strip {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    #zoom-body > .zoom-academy-strip { margin-bottom: 12px; }
+    #zoom-body > section {
+      background: #FDFCF9;
+      border: 1.5px solid #CFD8E0;
+      border-radius: 12px;
+      padding: 20px 28px;
+      box-shadow: 0 12px 36px rgba(29, 51, 71, 0.10);
+    }
+    #zoom-body section h2 { font-size: 22px !important; margin-bottom: 3px !important; }
+    #zoom-body .sec-instruction { font-size: 14.5px !important; }
+    #zoom-body .ox-badge { width: 48px; height: 48px; }
+    #zoom-body .ox-badge svg { width: 22px; height: 22px; }
+    #zoom-body .studio-holoviewer { height: 240px !important; }
+    #zoom-body .opt-chip { font-size: 13.5px !important; padding: 4px 11px !important; }
+    #zoom-body .studio-dossier-box { font-size: 15px !important; padding: 10px 14px !important; }
+    #zoom-body .glitch-row { font-size: 17px !important; padding: 8px 14px !important; }
+    #zoom-body .arena-tile { padding: 14px 12px !important; }
+    #zoom-body .arena-tile .arena-pts { font-size: 15px !important; }
+    #zoom-body .arena-console { padding: 14px 18px !important; font-size: 16px !important; }
+    #zoom-body .arena-choice-btn { font-size: 15px !important; padding: 6px 14px !important; }
+    #zoom-body .cando-row { font-size: 16px !important; padding: 8px 12px !important; }
+    #zoom-body .star-btn { font-size: 22px !important; }
+    #zoom-body .btn-reveal-one { height: 26px; padding: 0 8px; font-size: 12.5px; }
+
+    /* =================================================================== */
+    /* OPEN PRINTED OXFORD BOOK SPREAD (TWO PAGES SIDE-BY-SIDE SPINE)       */
+    /* =================================================================== */
+    @media (min-width: 1024px) {
+      body:not(.view-single-mode) .spread-grid { position: relative; gap: 0 !important; }
+      body:not(.view-single-mode) .spread-grid::after {
+        content: "";
+        position: absolute;
+        top: 6px; bottom: 6px; left: 50%;
+        width: 34px;
+        transform: translateX(-50%);
+        background: linear-gradient(90deg, transparent 0%, rgba(29, 51, 71, 0.055) 38%, rgba(20, 24, 27, 0.14) 50%, rgba(29, 51, 71, 0.055) 62%, transparent 100%);
+        pointer-events: none;
+        z-index: 5;
+      }
+      body:not(.view-single-mode) .left-spread { padding-right: 26px !important; border-right: 1px solid rgba(29, 51, 71, 0.18) !important; }
+      body:not(.view-single-mode) .right-spread { padding-left: 26px !important; }
+    }
+
+    /* =================================================================== */
+    /* NATIVE LOSSLESS SINGLE-PAGE BOOK-LEAF VIEW MODE                     */
+    /* =================================================================== */
+    @keyframes singlePageIn {
+      from { opacity: 0.35; transform: translateX(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    body.view-single-mode .zbook-shell { background-color: #162432; padding: 0 !important; }
+    body.view-single-mode .zbook-shell > header { background-color: var(--paper-white); padding: 8px 22px 6px; border-bottom: 1.5px solid #1D3347; }
+    body.view-single-mode .zbook-shell > footer { background-color: var(--paper-white); padding: 6px 22px 8px; border-top: 1.5px solid #1D3347; }
+    body.view-single-mode .spread-grid { display: flex !important; justify-content: center; align-items: stretch; position: relative; padding: 12px 56px; overflow: hidden; }
+    body.view-single-left .right-spread,
+    body.view-single-right .left-spread { display: none !important; }
+    body.view-single-mode .left-spread,
+    body.view-single-mode .right-spread {
+      width: 100%; max-width: 860px; height: 100%;
+      background-color: var(--paper-white);
+      border: 1px solid #C8D1DA; border-left: 3px solid #D6CBB4;
+      border-radius: 2px 7px 7px 2px;
+      box-shadow: -8px 0 0 #0F1821, -11px 0 0 #D6CBB4, 0 14px 36px rgba(0, 0, 0, 0.42);
+      padding: 14px 26px !important; border-right: 1px solid #C8D1DA !important;
+      overflow-y: auto; justify-content: flex-start !important; gap: 10px !important;
+      animation: singlePageIn 0.2s ease;
+    }
+    body.view-single-mode h1,
+    body.view-single-mode .page-title { font-size: 20px !important; line-height: 1.2 !important; }
+    body.view-single-mode section h2 { font-size: 15px !important; }
+    body.view-single-mode .sec-instruction { font-size: 12.5px !important; }
+    body.view-single-mode .ox-badge { width: 40px; height: 40px; }
+    body.view-single-mode .ox-badge svg { width: 18px; height: 18px; }
+    body.view-single-mode .academy-hero-box { height: 84px !important; }
+
+    .single-side-btn { display: none; }
+    body.view-single-mode .single-side-btn {
+      display: flex; align-items: center; justify-content: center;
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 42px; height: 42px; border-radius: 999px;
+      background-color: #1D3347; color: #E8AE38; border: 1.5px solid #C8922A;
+      font-size: 24px; font-weight: 700; line-height: 1; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45); transition: all 0.15s ease; z-index: 20;
+    }
+    body.view-single-mode .single-side-btn:hover { background-color: #294863; }
+    body.view-single-mode #btn-single-prev { left: 10px; }
+    body.view-single-mode #btn-single-next { right: 10px; }
+    body.view-single-left #btn-single-prev { opacity: 0.32; pointer-events: none; }
+    body.view-single-right #btn-single-next { opacity: 0.32; pointer-events: none; }
+
+    @media print {
+      .no-print, .single-side-btn, .btn-reveal-one { display: none !important; }
+      body.view-single-left .right-spread,
+      body.view-single-right .left-spread { display: block !important; }
+      body.view-single-mode .left-spread,
+      body.view-single-mode .right-spread {
+        max-width: none !important; height: auto !important; overflow: visible !important;
+        box-shadow: none !important; border: none !important; padding: 0 !important;
+      }
+      html, body { height: auto !important; overflow: visible !important; background: #FFFFFF !important; }
+      .zbook-shell { height: auto !important; min-height: 0 !important; padding: 0 !important; background-color: #FFFFFF !important; display: block !important; }
+      .spread-grid { display: block !important; }
+      .spread-grid::after { display: none !important; }
+      #folio-page-num-right { display: none !important; }
+      .left-spread, .right-spread { border: none !important; padding: 0 !important; margin-bottom: 10px !important; }
+      @page { size: A4 portrait; margin: 8mm; }
+    }
+  </style>
+</head>
+<body class="paper-grain antialiased">
+
+  <div class="zbook-shell">
+
+    <!-- ================================================================= -->
+    <!-- 1. INTEGRATED OXFORD RUNNING HEADER + Z-KİTAP CONTROLS            -->
+    <!-- ================================================================= -->
+    <header class="shrink-0 pb-1.5 border-b border-[#1D3347] relative flex flex-wrap items-center justify-between gap-2">
+      <div class="font-oxford-sans flex flex-wrap items-center gap-2 text-[12px] xl:text-[13px]">
+        <span class="font-bold text-[#1D3347]">Unit 1: Beyond the Outer Rim</span>
+        <span class="text-[#CFD8E0]">|</span>
+        <span class="font-semibold text-[#C84B24]">Pages 9–10: Project &amp; Graduation Arena</span>
+        <span class="text-[#CFD8E0] hidden sm:inline">&bull;</span>
+        <span class="text-[#52606D] font-medium hidden sm:inline">Atilla Teacher &bull; Grade 7 (CEFR A2)</span>
+      </div>
+
+      <div class="no-print font-oxford-sans flex flex-wrap items-center gap-1.5 text-[11px]">
+        <div class="inline-flex items-center rounded border border-[#1D3347] overflow-hidden bg-[#E8EDF1]">
+          <button id="btn-view-double" onclick="setPageViewMode('double')" class="px-2 py-1 font-bold cursor-pointer bg-[#1D3347] text-[#E8AE38] transition">📖 Two Pages</button>
+          <button id="btn-view-single" onclick="setPageViewMode('left')" class="px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#DCE4EC] transition">📄 Single Page</button>
+        </div>
+        <div id="single-page-switcher" class="hidden inline-flex items-center rounded border border-[#C8922A] overflow-hidden bg-[#FDF6E2]">
+          <button id="btn-subpage-left" onclick="setPageViewMode('left')" class="px-2 py-1 font-bold cursor-pointer bg-[#C8922A] text-[#14181B] transition">◀ Page 9 (1I)</button>
+          <button id="btn-subpage-right" onclick="setPageViewMode('right')" class="px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#F5E7C4] transition">Page 10 (1J) ▶</button>
+        </div>
+        <button onclick="openTeachGrammar(0)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] font-bold hover:opacity-90 cursor-pointer transition" title="Complete Unit 1 grammar & vocabulary recap">
+          🎓 Unit 1 Recap
+        </button>
+        <button onclick="toggleAudio15()" id="btn-audio-main" class="px-2.5 py-1 rounded bg-[#3B6248] text-white font-bold hover:opacity-90 cursor-pointer transition">
+          🔊 Briefing 1.5
+        </button>
+        <button onclick="openDiplomaModal()" class="px-2.5 py-1 rounded bg-[#C84B24] text-white font-bold hover:opacity-90 cursor-pointer transition">
+          🏅 Diploma
+        </button>
+        <button onclick="toggleAnswerKeys()" class="px-2.5 py-1 rounded bg-[#1D3347] text-[#E8AE38] font-bold border border-[#C8922A] hover:opacity-90 cursor-pointer transition">
+          👁 Answer Key: <span id="keys-state">Off</span>
+        </button>
+        <button onclick="window.print()" class="px-2.5 py-1 rounded bg-[#C8922A] text-[#14181B] font-bold hover:opacity-90 cursor-pointer transition">
+          🖨️ Print A4
+        </button>
+      </div>
+
+      <span class="absolute bottom-[-1.5px] left-0 w-20 h-[2.5px] bg-[#C8922A]"></span>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- 2. FULL-HEIGHT 16:9 TWO-COLUMN OPEN-BOOK SPREAD                   -->
+    <!-- ================================================================= -->
+    <main id="main-spread" class="spread-grid flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 py-1.5">
+      <button id="btn-single-prev" onclick="stepSinglePage(-1)" class="single-side-btn no-print" title="Page 9 (1I)">‹</button>
+      <button id="btn-single-next" onclick="stepSinglePage(1)" class="single-side-btn no-print" title="Page 10 (1J)">›</button>
+
+      <!-- =============================================================== -->
+      <!-- LEFT PAGE SPREAD (PAGE 09): PLANET STUDIO + GLITCH HUNTER       -->
+      <!-- =============================================================== -->
+      <div class="left-spread lg:col-span-6 flex flex-col justify-between min-h-0 lg:pr-5 lg:border-r lg:border-[#CFD8E0] gap-2">
+
+        <!-- Lesson 1I Title & Goal -->
+        <div class="grid grid-cols-12 gap-3 items-center shrink-0">
+          <div class="col-span-6">
+            <div class="font-oxford-sans text-[9.5px] font-bold tracking-[0.08em] uppercase text-[#C84B24]">
+              Lesson 1I &bull; Project &amp; Portfolio
+            </div>
+            <h1 class="text-lg xl:text-xl font-bold tracking-tight text-[#1D3347] m-0 leading-tight">
+              Galactic Planet &amp; Ship Designer
+            </h1>
+          </div>
+          <div class="col-span-6 pl-2.5 border-l-2 border-[#C8922A]">
+            <div class="font-oxford-sans text-[9.5px] font-bold tracking-[0.08em] uppercase text-[#294863]">
+              Mission Synthesis
+            </div>
+            <p class="text-[11px] italic text-[#1D3347] leading-tight m-0">
+              Combine <strong>Past</strong>, <strong>Comparatives</strong>, <strong>Superlatives</strong> &amp; <strong>Will</strong> into one live Explorer Dossier!
+            </p>
+          </div>
+        </div>
+
+        <!-- 1. LIVE PLANET & SHIP DESIGNER STUDIO -->
+        <section id="sec-planet-studio" data-activity-idx="0" class="planet-studio space-y-1.5 shrink-0"
+                 data-climate="volcanic" data-size="bigger" data-ship="cruiser" data-mission="atmosphere"
+                 data-planet-name="Nova-9" data-cadet-name="Cadet Alex">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div onclick="openZoom('sec-planet-studio')" class="ox-badge font-oxford-sans cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-20 12 12)"/>
+                </svg>
+                <span class="text-[8px] font-bold">Studio</span>
+              </div>
+              <div>
+                <h2 onclick="openZoom('sec-planet-studio')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
+                  1. Live Planet &amp; Ship Designer
+                </h2>
+                <p class="sec-instruction font-oxford-sans text-[11px] text-[#52606D] italic m-0">
+                  Design your exoplanet and starship below to watch your live hologram &amp; English dossier update!
+                </p>
+              </div>
+            </div>
+            <div class="no-print font-oxford-sans flex items-center gap-1 shrink-0">
+              <button onclick="randomizePlanetStudio(this)" class="px-2 py-0.5 rounded bg-[#E8AE38] text-[#14181B] text-[10px] font-bold cursor-pointer hover:opacity-90">🎲 Surprise!</button>
+              <button onclick="speakStudioDossier(this)" class="px-2 py-0.5 rounded bg-[#3B6248] text-white text-[10px] font-bold cursor-pointer hover:opacity-90">🔊 Read Dossier</button>
+              <button onclick="openZoom('sec-planet-studio')" class="btn-fs-trigger px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold border border-[#C8922A] cursor-pointer hover:opacity-90">⛶ Fullscreen</button>
+            </div>
+          </div>
+
+          <!-- 2-Col Studio Card: Dynamic SVG Holoviewer + Selector Controls -->
+          <div class="grid grid-cols-12 gap-2.5 items-stretch">
+            <!-- Left 5 Cols: Live Space Hologram SVG -->
+            <div class="col-span-5 relative rounded-lg border-2 border-[#1D3347] bg-[#070E17] overflow-hidden shadow-inner flex flex-col justify-between studio-holoviewer h-[150px]">
+              <svg class="studio-svg w-full h-full block" viewBox="0 0 260 150" preserveAspectRatio="xMidYMid meet"></svg>
+              <div class="font-oxford-sans absolute top-1.5 left-1.5 right-1.5 flex items-center justify-between pointer-events-none">
+                <span class="studio-badge-planet px-1.5 py-0.5 rounded bg-[#1D3347]/90 border border-[#E8AE38] text-[#E8AE38] text-[9px] font-bold">NOVA-9</span>
+                <span class="studio-badge-climate px-1.5 py-0.5 rounded bg-[#C84B24]/90 text-white text-[8.5px] font-bold uppercase">Volcanic</span>
+              </div>
+            </div>
+
+            <!-- Right 7 Cols: Name Inputs + 4 Option Chip Rows -->
+            <div class="col-span-7 bg-[#F3F6F9] border border-[#CFD8E0] rounded-lg p-2 space-y-1.5 text-[11px]">
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center gap-1 min-w-0">
+                  <span class="font-oxford-sans font-bold text-[10px] text-[#1D3347] shrink-0">Planet:</span>
+                  <input type="text" value="Nova-9" oninput="updateStudioInput(this, 'planetName')" class="studio-planet-input smart-input flex-1 min-w-0 bg-white px-1 rounded" aria-label="Planet Name" />
+                </label>
+                <label class="flex items-center gap-1 min-w-0">
+                  <span class="font-oxford-sans font-bold text-[10px] text-[#1D3347] shrink-0">Cadet:</span>
+                  <input type="text" value="Cadet Alex" oninput="updateStudioInput(this, 'cadetName')" class="studio-cadet-input smart-input flex-1 min-w-0 bg-white px-1 rounded" aria-label="Cadet Name" />
+                </label>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="font-oxford-sans font-bold text-[9.5px] text-[#294863] uppercase w-11 shrink-0">World:</span>
+                <button onclick="setStudioOpt(this, 'climate', 'volcanic')" data-group="climate" data-val="volcanic" class="opt-chip active-opt">🌋 Volcanic</button>
+                <button onclick="setStudioOpt(this, 'climate', 'glacial')" data-group="climate" data-val="glacial" class="opt-chip">❄️ Glacial</button>
+                <button onclick="setStudioOpt(this, 'climate', 'desert')" data-group="climate" data-val="desert" class="opt-chip">🏜️ Twin-Sun</button>
+                <button onclick="setStudioOpt(this, 'climate', 'ringed')" data-group="climate" data-val="ringed" class="opt-chip">🪐 Ringed</button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="font-oxford-sans font-bold text-[9.5px] text-[#294863] uppercase w-11 shrink-0">Size:</span>
+                <button onclick="setStudioOpt(this, 'size', 'smaller')" data-group="size" data-val="smaller" class="opt-chip">Smaller</button>
+                <button onclick="setStudioOpt(this, 'size', 'bigger')" data-group="size" data-val="bigger" class="opt-chip active-opt">Bigger</button>
+                <button onclick="setStudioOpt(this, 'size', 'biggest')" data-group="size" data-val="biggest" class="opt-chip">The Biggest</button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="font-oxford-sans font-bold text-[9.5px] text-[#294863] uppercase w-11 shrink-0">Craft:</span>
+                <button onclick="setStudioOpt(this, 'ship', 'cruiser')" data-group="ship" data-val="cruiser" class="opt-chip active-opt">🚀 Cruiser</button>
+                <button onclick="setStudioOpt(this, 'ship', 'scout')" data-group="ship" data-val="scout" class="opt-chip">🛸 Fast Scout</button>
+                <button onclick="setStudioOpt(this, 'ship', 'probe')" data-group="ship" data-val="probe" class="opt-chip">🤖 Droid Probe</button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="font-oxford-sans font-bold text-[9.5px] text-[#294863] uppercase w-11 shrink-0">Will:</span>
+                <button onclick="setStudioOpt(this, 'mission', 'atmosphere')" data-group="mission" data-val="atmosphere" class="opt-chip active-opt">scan atmosphere</button>
+                <button onclick="setStudioOpt(this, 'mission', 'outpost')" data-group="mission" data-val="outpost" class="opt-chip">build outpost</button>
+                <button onclick="setStudioOpt(this, 'mission', 'craters')" data-group="mission" data-val="craters" class="opt-chip">explore craters</button>
+                <button onclick="setStudioOpt(this, 'mission', 'crew')" data-group="mission" data-val="crew" class="opt-chip">rescue pilots</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Auto-Generated Oxford Portfolio Paragraph -->
+          <div class="studio-dossier-box bg-[#F7F3EA] border border-[#E5DEC9] border-l-[3px] border-l-[#C8922A] rounded-r px-3 py-1.5 text-[11.5px] leading-snug text-[#1D3347]">
+            <div class="font-oxford-sans text-[9px] font-bold uppercase tracking-wider text-[#C84B24] mb-0.5">Live Mission Dossier (4 Tenses &amp; Structures)</div>
+            <p class="studio-dossier-text m-0"></p>
+          </div>
+        </section>
+
+        <!-- 2. STARSHIP GLITCH HUNTER: GRAMMAR DETECTIVE -->
+        <section id="sec-bug-hunter" data-activity-idx="1" class="glitch-activity space-y-1.5 pt-1.5 border-t border-[#CFD8E0] shrink-0">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div onclick="openZoom('sec-bug-hunter')" class="ox-badge font-oxford-sans cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/><path d="M9.5 12l2 2 3.5-4"/>
+                </svg>
+                <span class="text-[8px] font-bold">Debug</span>
+              </div>
+              <div>
+                <h2 onclick="openZoom('sec-bug-hunter')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
+                  2. Starship Glitch Hunter: Tap &amp; Repair 4 Errors
+                </h2>
+                <p class="sec-instruction font-oxford-sans text-[11px] text-[#52606D] italic m-0">
+                  Our ship’s computer has 1 grammar glitch per line! Tap the wrong word to repair it.
+                </p>
+              </div>
+            </div>
+            <div class="no-print font-oxford-sans flex items-center gap-1 shrink-0">
+              <span class="glitch-integrity px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold">0 / 4 Fixed</span>
+              <button onclick="resetGlitches(this)" class="px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">↺ Reset</button>
+              <button onclick="toggleSectionKeys(this)" class="btn-sec-keys px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">👁 Answers</button>
+              <button onclick="openZoom('sec-bug-hunter')" class="btn-fs-trigger px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold border border-[#C8922A] cursor-pointer hover:opacity-90">⛶ Fullscreen</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="glitch-row qa-item">
+              <div class="flex flex-wrap items-center gap-1">
+                <strong class="text-[#C84B24] mr-0.5">a)</strong>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">Jupiter</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">is</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token" data-glitch="1" data-orig="more big" data-fix="bigger" data-rule="Comparative: Short 1-syllable CVC adjective 'big' ➔ bigger!">more big</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">than</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">Mars.</button>
+              </div>
+              <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide fix">👁</button>
+            </div>
+
+            <div class="glitch-row qa-item">
+              <div class="flex flex-wrap items-center gap-1">
+                <strong class="text-[#C84B24] mr-0.5">b)</strong>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">Neptune</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">is</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token" data-glitch="1" data-orig="coldest" data-fix="the coldest" data-rule="Superlative: Always put 'the' before superlatives ➔ the coldest!">coldest</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">planet</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">in</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">space.</button>
+              </div>
+              <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide fix">👁</button>
+            </div>
+
+            <div class="glitch-row qa-item">
+              <div class="flex flex-wrap items-center gap-1">
+                <strong class="text-[#C84B24] mr-0.5">c)</strong>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">Yesterday,</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">our</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">scanner</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token" data-glitch="1" data-orig="detect" data-fix="detected" data-rule="Past Simple: 'Yesterday' takes -ed past verb ➔ detected!">detect</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">a</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">signal.</button>
+              </div>
+              <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide fix">👁</button>
+            </div>
+
+            <div class="glitch-row qa-item">
+              <div class="flex flex-wrap items-center gap-1">
+                <strong class="text-[#C84B24] mr-0.5">d)</strong>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">In 2250,</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">cadets</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">will</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token" data-glitch="1" data-orig="explores" data-fix="explore" data-rule="Future 'will': Always use base verb (V1) after 'will' ➔ explore!">explores</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">new</button>
+                <button onclick="tapGlitchToken(this)" class="glitch-token">galaxies.</button>
+              </div>
+              <button onclick="event.stopPropagation(); toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide fix">👁</button>
+            </div>
+          </div>
+
+          <div class="glitch-status no-print font-oxford-sans text-[10.5px] font-bold text-[#52606D] bg-[#F3F6F9] border border-[#CFD8E0] rounded px-2.5 py-1">
+            System Diagnostic: Tap any suspicious word above to scan &amp; repair!
+          </div>
+        </section>
+
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- RIGHT PAGE SPREAD (PAGE 10): ACADEMY ARENA & DIPLOMA            -->
+      <!-- =============================================================== -->
+      <div class="right-spread lg:col-span-6 flex flex-col justify-between min-h-0 gap-2">
+
+        <!-- Lesson 1J Sub-Header -->
+        <div class="flex items-center justify-between gap-3 shrink-0 pb-1 border-b border-[#CFD8E0]">
+          <div>
+            <div class="font-oxford-sans text-[9.5px] font-bold tracking-[0.08em] uppercase text-[#C84B24]">
+              Lesson 1J &bull; Unit 1 Graduation Challenge
+            </div>
+            <div class="page-title text-lg xl:text-xl font-bold tracking-tight text-[#1D3347] m-0 leading-tight">
+              Starfleet Academy Final Arena
+            </div>
+          </div>
+          <span class="font-oxford-sans px-2 py-0.5 rounded bg-[#F3F6F9] border border-[#CFD8E0] text-[10px] font-bold text-[#294863]">
+            PAGE 10
+          </span>
+        </div>
+
+        <!-- Academy Observatory Golden-Hour Hero Banner -->
+        <div id="academy-scene-strip" onclick="openZoom('sec-academy-jeopardy')" class="shrink-0" title="Tap to open Quiz Arena fullscreen">
+          <figure class="m-0 border border-[#C8922A]/70 bg-[#14181B] rounded overflow-hidden shadow-sm">
+            <div class="academy-hero-box relative h-[72px] overflow-hidden">
+              <img src="p10_academy_hall.jpg" alt="Starfleet Academy Space Observatory" class="w-full h-full object-cover object-center" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+              <figcaption class="font-oxford-sans absolute bottom-1 left-2 right-2 flex items-center justify-between text-[10px] text-[#FDFCF9]">
+                <span class="font-bold text-[#E8AE38]">Fig. 1.5 &bull; Starfleet Academy Observatory — Graduation Day</span>
+                <span class="opacity-90">Track 1.5 &bull; 1,200 ★ Challenge</span>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+
+        <!-- 3. STARFLEET QUIZ ARENA: TEAM BATTLE & RANK UP -->
+        <section id="sec-academy-jeopardy" data-activity-idx="2" class="arena-activity space-y-1.5 shrink-0"
+                 data-active-team="A" data-team-a="0" data-team-b="0" data-total-pts="0" data-open-q="-1" data-solved="">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div onclick="openZoom('sec-academy-jeopardy')" class="ox-badge font-oxford-sans cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M6 9H4.5a2.5 2.5 0 010-5H6M18 9h1.5a2.5 2.5 0 000-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0012 0V2z"/>
+                </svg>
+                <span class="text-[8px] font-bold">Arena</span>
+              </div>
+              <div>
+                <h2 onclick="openZoom('sec-academy-jeopardy')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
+                  3. Starfleet Quiz Arena: Team Battle
+                </h2>
+                <p class="sec-instruction font-oxford-sans text-[11px] text-[#52606D] italic m-0">
+                  Pick Team A or Team B, open a mission tile, and earn stars to reach <strong>Captain</strong> rank!
+                </p>
+              </div>
+            </div>
+            <div class="no-print font-oxford-sans flex items-center gap-1 shrink-0">
+              <button onclick="resetArena(this)" class="px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">↺ Reset</button>
+              <button onclick="toggleSectionKeys(this)" class="btn-sec-keys px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">👁 Answers</button>
+              <button onclick="openZoom('sec-academy-jeopardy')" class="btn-fs-trigger px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold border border-[#C8922A] cursor-pointer hover:opacity-90">⛶ Fullscreen</button>
+            </div>
+          </div>
+
+          <!-- Team Scoreboard + Live Rank Meter -->
+          <div class="no-print font-oxford-sans flex flex-wrap items-center justify-between gap-1.5 bg-[#14181B] text-[#FDFCF9] rounded px-2.5 py-1 border border-[#C8922A] text-[10.5px]">
+            <div class="flex items-center gap-1.5">
+              <button onclick="setArenaTeam(this, 'A')" class="btn-team-a px-2 py-0.5 rounded font-bold cursor-pointer bg-[#294863] text-[#E8AE38] ring-1 ring-[#E8AE38]">🔵 Team A: <span class="score-a">0</span>★</button>
+              <button onclick="setArenaTeam(this, 'B')" class="btn-team-b px-2 py-0.5 rounded font-bold cursor-pointer bg-[#1D3347] text-[#CBD5E1]">🟠 Team B: <span class="score-b">0</span>★</button>
+            </div>
+            <span class="arena-rank-pill px-2 py-0.5 rounded bg-[#E8AE38] text-[#14181B] font-bold">🎖️ Rank: Cadet (0★)</span>
+          </div>
+
+          <!-- 3x2 Mystery Challenge Board -->
+          <div class="grid grid-cols-3 gap-1.5 font-oxford-sans">
+            <button onclick="openArenaQuestion(this, 0)" class="arena-tile qa-item" data-q="0">
+              <span class="text-[9.5px] uppercase tracking-wider text-[#E8AE38] font-bold">🌌 Vocabulary</span>
+              <span class="arena-pts text-[12px] font-bold">100 ★</span>
+            </button>
+            <button onclick="openArenaQuestion(this, 1)" class="arena-tile qa-item" data-q="1">
+              <span class="text-[9.5px] uppercase tracking-wider text-[#E8AE38] font-bold">🔥 Comparatives</span>
+              <span class="arena-pts text-[12px] font-bold">100 ★</span>
+            </button>
+            <button onclick="openArenaQuestion(this, 2)" class="arena-tile qa-item" data-q="2">
+              <span class="text-[9.5px] uppercase tracking-wider text-[#E8AE38] font-bold">🏆 Superlatives</span>
+              <span class="arena-pts text-[12px] font-bold">200 ★</span>
+            </button>
+            <button onclick="openArenaQuestion(this, 3)" class="arena-tile qa-item" data-q="3">
+              <span class="text-[9.5px] uppercase tracking-wider text-[#E8AE38] font-bold">📡 Past Simple</span>
+              <span class="arena-pts text-[12px] font-bold">200 ★</span>
+            </button>
+            <button onclick="openArenaQuestion(this, 4)" class="arena-tile qa-item" data-q="4">
+              <span class="text-[9.5px] uppercase tracking-wider text-[#E8AE38] font-bold">🔮 Future Will</span>
+              <span class="arena-pts text-[12px] font-bold">300 ★</span>
+            </button>
+            <button onclick="openArenaQuestion(this, 5)" class="arena-tile qa-item" data-q="5">
+              <span class="text-[9.5px] uppercase tracking-wider text-[#E8AE38] font-bold">🚀 Boss Challenge</span>
+              <span class="arena-pts text-[12px] font-bold">300 ★</span>
+            </button>
+          </div>
+
+          <!-- Active Question Console -->
+          <div class="arena-console no-print bg-[#F3F6F9] border-l-[3px] border-[#1D3347] rounded-r p-2 text-[11.5px] space-y-1.5">
+            <div class="arena-q-prompt font-bold text-[#1D3347]">Tap any tile above (100★ – 300★) to launch a Unit 1 Quiz challenge!</div>
+            <div class="arena-choices flex flex-wrap gap-1.5"></div>
+            <div class="arena-q-feedback hidden font-oxford-sans text-[10.5px] font-bold"></div>
+          </div>
+        </section>
+
+        <!-- 4. CEFR A2 SELF-CHECK & GRADUATION SEAL -->
+        <section id="sec-cando-diploma" data-activity-idx="3" class="cando-activity space-y-1 pt-1.5 border-t border-[#CFD8E0] shrink-0">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div onclick="openZoom('sec-cando-diploma')" class="ox-badge font-oxford-sans cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+                </svg>
+                <span class="text-[8px] font-bold">Award</span>
+              </div>
+              <div>
+                <h2 onclick="openZoom('sec-cando-diploma')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
+                  4. CEFR A2 Self-Check &amp; Graduation Seal
+                </h2>
+                <p class="sec-instruction font-oxford-sans text-[11px] text-[#52606D] italic m-0">
+                  Rate your Unit 1 confidence (1–3 stars), then claim your official Starfleet Diploma!
+                </p>
+              </div>
+            </div>
+            <div class="no-print font-oxford-sans flex items-center gap-1 shrink-0">
+              <span class="cando-total px-2 py-0.5 rounded bg-[#FDF6E2] text-[#1D3347] border border-[#C8922A] text-[10px] font-bold">0 / 12 ★</span>
+              <button onclick="openZoom('sec-cando-diploma')" class="btn-fs-trigger px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold border border-[#C8922A] cursor-pointer hover:opacity-90">⛶ Fullscreen</button>
+            </div>
+          </div>
+
+          <div class="space-y-1 text-[11.5px]">
+            <div class="cando-row flex items-center justify-between gap-2 bg-white border border-[#CFD8E0] rounded px-2.5 py-0.5" data-stars="0">
+              <span><strong>1.</strong> I can use 12+ space &amp; starship words (<em>galaxy, crater, shield</em>).</span>
+              <div class="flex items-center shrink-0">
+                <button onclick="setCanDoStar(this, 1)" class="star-btn" data-star="1">★</button>
+                <button onclick="setCanDoStar(this, 2)" class="star-btn" data-star="2">★</button>
+                <button onclick="setCanDoStar(this, 3)" class="star-btn" data-star="3">★</button>
+              </div>
+            </div>
+            <div class="cando-row flex items-center justify-between gap-2 bg-white border border-[#CFD8E0] rounded px-2.5 py-0.5" data-stars="0">
+              <span><strong>2.</strong> I can compare two worlds (<em>hotter than, more dangerous</em>).</span>
+              <div class="flex items-center shrink-0">
+                <button onclick="setCanDoStar(this, 1)" class="star-btn" data-star="1">★</button>
+                <button onclick="setCanDoStar(this, 2)" class="star-btn" data-star="2">★</button>
+                <button onclick="setCanDoStar(this, 3)" class="star-btn" data-star="3">★</button>
+              </div>
+            </div>
+            <div class="cando-row flex items-center justify-between gap-2 bg-white border border-[#CFD8E0] rounded px-2.5 py-0.5" data-stars="0">
+              <span><strong>3.</strong> I can describe records (<em>the biggest, the coldest, the best</em>).</span>
+              <div class="flex items-center shrink-0">
+                <button onclick="setCanDoStar(this, 1)" class="star-btn" data-star="1">★</button>
+                <button onclick="setCanDoStar(this, 2)" class="star-btn" data-star="2">★</button>
+                <button onclick="setCanDoStar(this, 3)" class="star-btn" data-star="3">★</button>
+              </div>
+            </div>
+            <div class="cando-row flex items-center justify-between gap-2 bg-white border border-[#CFD8E0] rounded px-2.5 py-0.5" data-stars="0">
+              <span><strong>4.</strong> I can use Past Simple (<em>landed</em>) and Future plans (<em>will / won’t</em>).</span>
+              <div class="flex items-center shrink-0">
+                <button onclick="setCanDoStar(this, 1)" class="star-btn" data-star="1">★</button>
+                <button onclick="setCanDoStar(this, 2)" class="star-btn" data-star="2">★</button>
+                <button onclick="setCanDoStar(this, 3)" class="star-btn" data-star="3">★</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="no-print font-oxford-sans flex items-center justify-between gap-2 bg-[#F7F3EA] border border-[#C8922A] rounded px-3 py-1">
+            <span class="text-[11px] font-bold text-[#1D3347]">Unit 1 Complete! Ready for graduation ceremony?</span>
+            <button onclick="openDiplomaModal()" class="px-3 py-1 rounded bg-[#C84B24] text-white text-[11px] font-bold cursor-pointer hover:opacity-90 shadow">
+              🎓 Award Official Diploma
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- ================================================================= -->
+    <!-- 3. BOTTOM OXFORD TEXTBOOK FOLIO                                   -->
+    <!-- ================================================================= -->
+    <footer class="font-oxford-sans shrink-0 pt-1.5 pl-10 border-t border-[#1D3347] flex items-center justify-between text-[11px] text-[#52606D]">
+      <div class="flex items-center gap-2">
+        <span id="folio-page-num" class="px-1.5 py-0.5 bg-[#1D3347] text-[#FDFCF9] font-bold tracking-wider">09</span>
+        <span id="folio-page-label" class="font-bold text-[#1D3347]">Unit 1: Beyond the Outer Rim &bull; Pages 9–10</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <span>Atilla Teacher &mdash; Grade 7 Student’s Book (Final Spread)</span>
+        <span id="folio-page-num-right" class="px-1.5 py-0.5 bg-[#1D3347] text-[#FDFCF9] font-bold tracking-wider">10</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- UNIT 1 MASTERY RECAP MODAL (5 REVIEW SLIDES)                        -->
+  <!-- =================================================================== -->
+  <div id="teach-grammar-modal" class="no-print hidden fixed inset-0 z-50 w-full h-full bg-[#FDFCF9] paper-grain flex flex-col justify-between" style="display: none;">
+    <div class="font-oxford-sans shrink-0 bg-[#1D3347] text-[#FDFCF9] px-5 py-2.5 border-b-2 border-[#C8922A] flex flex-wrap items-center justify-between gap-2 shadow-md">
+      <div class="flex items-center gap-2.5">
+        <span id="tg-step-badge" class="px-2.5 py-0.5 rounded bg-[#294863] border border-[#E8AE38] text-[#E8AE38] text-[11px] font-bold tracking-wider">RECAP 1 / 5</span>
+        <span class="font-bold text-sm sm:text-base text-[#E8AE38]">Unit 1 Complete Mastery Recap</span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="stepTeachGrammar(-1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">◀ Prev</button>
+        <div class="hidden sm:flex items-center gap-1">
+          <button onclick="openTeachGrammar(0)" id="tg-pill-0" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">1</button>
+          <button onclick="openTeachGrammar(1)" id="tg-pill-1" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">2</button>
+          <button onclick="openTeachGrammar(2)" id="tg-pill-2" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">3</button>
+          <button onclick="openTeachGrammar(3)" id="tg-pill-3" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">4</button>
+          <button onclick="openTeachGrammar(4)" id="tg-pill-4" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">5</button>
+        </div>
+        <button onclick="stepTeachGrammar(1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">Next ▶</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTeachTrHint()" class="btn-tr-hint px-2.5 py-1 rounded bg-[#14181B] text-[#E8AE38] border border-[#C8922A] text-xs font-bold cursor-pointer">TR Hint: Off</button>
+        <button onclick="closeTeachGrammar()" class="px-3 py-1 rounded bg-[#C84B24] text-white text-xs font-bold hover:opacity-90 cursor-pointer">✕ Back to Page</button>
+      </div>
+    </div>
+
+    <div id="tg-body" class="flex-1 min-h-0 overflow-y-auto px-6 sm:px-10 py-6 flex items-center justify-center"></div>
+
+    <div class="font-oxford-sans shrink-0 px-5 py-1.5 border-t border-[#CFD8E0] bg-[#F3F6F9] flex items-center justify-between text-[11px] text-[#52606D]">
+      <span>Unit 1 Complete Review &bull; Atilla Teacher</span>
+      <span>Tip: Use <strong>← / →</strong> to move between recap slides, or press <strong>ESC</strong> to close.</span>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- OFFICIAL STARFLEET ACADEMY GRADUATION DIPLOMA MODAL                 -->
+  <!-- =================================================================== -->
+  <div id="diploma-modal" class="no-print hidden fixed inset-0 z-50 w-full h-full bg-[#101C28]/95 flex flex-col justify-between p-4 sm:p-6" style="display: none;">
+    <div class="font-oxford-sans shrink-0 max-w-4xl w-full mx-auto flex items-center justify-between gap-2 text-xs">
+      <span class="px-3 py-1 rounded bg-[#E8AE38] text-[#14181B] font-bold uppercase tracking-wider">🏅 Official Starfleet Academy Certificate</span>
+      <div class="flex items-center gap-2">
+        <button onclick="playDiplomaFanfare()" class="px-3 py-1.5 rounded bg-[#3B6248] text-white font-bold cursor-pointer hover:opacity-90">🔊 Play Fanfare</button>
+        <button onclick="window.print()" class="px-3 py-1.5 rounded bg-[#294863] text-[#FDFCF9] border border-[#E8AE38] font-bold cursor-pointer">🖨️ Print</button>
+        <button onclick="closeDiplomaModal()" class="px-3 py-1.5 rounded bg-[#C84B24] text-white font-bold cursor-pointer hover:opacity-90">✕ Back to Page</button>
+      </div>
+    </div>
+
+    <div class="flex-1 min-h-0 flex items-center justify-center my-2">
+      <div class="max-w-4xl w-full bg-[#FDFCF9] paper-grain border-[6px] border-[#1D3347] outline outline-2 outline-[#C8922A] -outline-offset-8 rounded-2xl p-6 sm:p-10 shadow-2xl text-center space-y-4">
+        <div class="font-oxford-sans text-xs font-bold uppercase tracking-[0.2em] text-[#C84B24]">
+          Starfleet Academy &bull; Grade 7 English Division
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-bold text-[#1D3347] m-0 tracking-tight">
+          Certificate of Galactic Mastery
+        </h2>
+        <div class="w-40 h-1 bg-[#C8922A] mx-auto rounded-full"></div>
+        <p class="text-base sm:text-lg text-[#52606D] italic m-0">This official Academy seal is proudly awarded to</p>
+        <div class="max-w-md mx-auto">
+          <input id="diploma-cadet-input" type="text" value="Cadet Alex" class="w-full text-center text-2xl sm:text-4xl font-bold text-[#1D3347] bg-transparent border-b-2 border-[#C8922A] pb-1 outline-none" aria-label="Graduate Name" />
+        </div>
+        <p class="text-sm sm:text-base text-[#1E2328] max-w-2xl mx-auto leading-relaxed m-0">
+          for successfully completing <strong>Unit 1: Beyond the Outer Rim</strong> (Pages 1–10), demonstrating mastery of Space Vocabulary, Comparatives, Superlatives, Past Simple, and Future <em>Will / Won’t</em>.
+        </p>
+
+        <div class="grid grid-cols-3 gap-3 max-w-2xl mx-auto font-oxford-sans pt-2">
+          <div class="p-3 rounded-xl bg-[#F3F6F9] border border-[#CFD8E0]">
+            <div class="text-[10px] uppercase font-bold text-[#52606D]">Academy Rank</div>
+            <div id="diploma-rank-val" class="text-base sm:text-lg font-bold text-[#C84B24]">Cadet</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#FDF6E2] border border-[#C8922A]">
+            <div class="text-[10px] uppercase font-bold text-[#52606D]">Quiz Arena Score</div>
+            <div id="diploma-pts-val" class="text-base sm:text-lg font-bold text-[#1D3347]">0 ★</div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#3B6248]/10 border border-[#3B6248]">
+            <div class="text-[10px] uppercase font-bold text-[#52606D]">Can-Do Rating</div>
+            <div id="diploma-cando-val" class="text-base sm:text-lg font-bold text-[#3B6248]">0 / 12 ★</div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between max-w-xl mx-auto pt-4 border-t border-[#CFD8E0] font-oxford-sans text-xs text-[#52606D]">
+          <div class="text-left">
+            <div class="font-bold text-[#1D3347] text-sm">Atilla Teacher</div>
+            <div>Unit Author &amp; Fleet Commander</div>
+          </div>
+          <div class="w-16 h-16 rounded-full bg-[#1D3347] border-4 border-[#E8AE38] flex flex-col items-center justify-center text-[#E8AE38] font-bold shadow">
+            <span class="text-lg leading-none">★</span>
+            <span class="text-[8px] tracking-wider uppercase">CEFR A2</span>
+          </div>
+          <div class="text-right">
+            <div class="font-bold text-[#1D3347] text-sm">Unit 1 Complete</div>
+            <div>Beyond the Outer Rim 7</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="font-oxford-sans text-center text-[11px] text-[#E8AE38]">
+      Tap the Cadet Name line to personalize it for any student in front of the smartboard!
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- TRUE FULLSCREEN INTERACTIVE SMARTBOARD ACTIVITY STAGE               -->
+  <!-- =================================================================== -->
+  <div id="zoom-modal" class="no-print hidden fixed inset-0 z-50 w-full h-full bg-[#FDFCF9] paper-grain flex flex-col justify-between">
+    <div class="font-oxford-sans shrink-0 bg-[#1D3347] text-[#FDFCF9] px-5 py-2.5 border-b-2 border-[#C8922A] flex flex-wrap items-center justify-between gap-2 shadow-md">
+      <div class="flex items-center gap-2.5">
+        <span id="zoom-step-badge" class="px-2.5 py-0.5 rounded bg-[#C84B24] text-white text-[11px] font-bold tracking-wider">ACTIVITY 1 / 4</span>
+        <span id="zoom-title" class="font-bold text-sm sm:text-base text-[#E8AE38]"></span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="stepZoom(-1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">◀ Prev</button>
+        <div class="hidden sm:flex items-center gap-1">
+          <button onclick="openZoomByIndex(0)" id="zpill-0" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">1</button>
+          <button onclick="openZoomByIndex(1)" id="zpill-1" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">2</button>
+          <button onclick="openZoomByIndex(2)" id="zpill-2" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">3</button>
+          <button onclick="openZoomByIndex(3)" id="zpill-3" class="w-6 h-6 rounded text-xs font-bold cursor-pointer">4</button>
+        </div>
+        <button onclick="stepZoom(1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#FDFCF9] text-xs font-bold hover:bg-[#365D7D] cursor-pointer">Next ▶</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleAnswerKeys()" class="px-2.5 py-1 rounded bg-[#14181B] text-[#E8AE38] border border-[#C8922A] text-xs font-bold cursor-pointer">
+          👁 Answer Key: <span id="zoom-keys-state">Off</span>
+        </button>
+        <button onclick="closeZoom()" class="px-3 py-1 rounded bg-[#C84B24] text-white text-xs font-bold hover:opacity-90 cursor-pointer">
+          ✕ Back to Page
+        </button>
+      </div>
+    </div>
+
+    <div id="zoom-body" class="flex-1 min-h-0 overflow-y-auto px-6 sm:px-10 py-4 flex flex-col justify-center"></div>
+
+    <div class="font-oxford-sans shrink-0 px-5 py-1.5 border-t border-[#CFD8E0] bg-[#F3F6F9] flex items-center justify-between text-[11px] text-[#52606D]">
+      <span>Unit 1: Beyond the Outer Rim &bull; Pages 9–10 (Atilla Teacher)</span>
+      <span>Tip: Use <strong>← / →</strong> arrow keys to switch activities, or press <strong>ESC</strong> to return to the page.</span>
+    </div>
+  </div>
+
+  <script>
+    const audio15Text = "Track 1.5. Welcome to Starfleet Academy Graduation Day, Grade 7 cadets! Today you will design your own exoplanet and starship dossier, repair four grammar glitches on our ship's computer, and compete in the Starfleet Quiz Arena to earn your Captain's badge. Good luck, future explorers!";
+    let isPlaying15 = false;
+    let activeZoomSecId = null;
+    let activeAudio = null;
+
+    function updateAudioUi(playing15) {
+      isPlaying15 = !!playing15;
+      const mainBtn = document.getElementById('btn-audio-main');
+      if (mainBtn) mainBtn.textContent = isPlaying15 ? '⏹ Stop (1.5)' : '🔊 Briefing 1.5';
+    }
+
+    function stopAllAudio() {
+      if (activeAudio) {
+        try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (_) {}
+        activeAudio = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      updateAudioUi(false);
+    }
+
+    function pickBestEnglishVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => /Natural|Neural|Online/i.test(v.name) && /^en-(GB|US)/i.test(v.lang))
+        || voices.find(v => /Google/i.test(v.name) && /^en/i.test(v.lang))
+        || voices.find(v => /^en-(GB|US)/i.test(v.lang))
+        || voices.find(v => /^en/i.test(v.lang))
+        || null;
+    }
+
+    function speakText(text, onEndCallback) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const best = pickBestEnglishVoice();
+      if (best) u.voice = best;
+      u.lang = best ? best.lang : 'en-GB';
+      u.rate = 0.92;
+      if (onEndCallback) u.onend = onEndCallback;
+      window.speechSynthesis.speak(u);
+    }
+
+    function playAudioClip(filePath, fallbackText, onEndCallback) {
+      stopAllAudio();
+      if (filePath) {
+        try {
+          const audio = new Audio(filePath);
+          activeAudio = audio;
+          let fellBack = false;
+          const fallbackOnce = () => {
+            if (fellBack) return;
+            fellBack = true;
+            if (activeAudio === audio) activeAudio = null;
+            speakText(fallbackText, onEndCallback);
+          };
+          audio.onerror = fallbackOnce;
+          audio.onended = () => { if (activeAudio === audio) activeAudio = null; if (onEndCallback) onEndCallback(); };
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') p.catch(fallbackOnce);
+          return;
+        } catch (_) {}
+      }
+      speakText(fallbackText, onEndCallback);
+    }
+
+    function toggleAudio15() {
+      if (isPlaying15) { stopAllAudio(); return; }
+      updateAudioUi(true);
+      playAudioClip('audio/track_1_5_graduation.mp3', audio15Text, () => updateAudioUi(false));
+    }
+
+    function playChime(ok) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = ok ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(ok ? 587 : 260, ctx.currentTime);
+        if (ok) osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + 0.18);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.19);
+      } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    /* =================================================================== */
+    /* ACTIVITY 1: LIVE PLANET & SHIP DESIGNER STUDIO                      */
+    /* =================================================================== */
+    function renderPlanetStudio(sec) {
+      if (!sec) return;
+      const climate = sec.getAttribute('data-climate') || 'volcanic';
+      const size = sec.getAttribute('data-size') || 'bigger';
+      const ship = sec.getAttribute('data-ship') || 'cruiser';
+      const mission = sec.getAttribute('data-mission') || 'atmosphere';
+      const planetName = (sec.getAttribute('data-planet-name') || 'Nova-9').trim() || 'Nova-9';
+      const cadetName = (sec.getAttribute('data-cadet-name') || 'Cadet Alex').trim() || 'Cadet Alex';
+
+      sec.querySelectorAll('.opt-chip').forEach(btn => {
+        const grp = btn.getAttribute('data-group');
+        const val = btn.getAttribute('data-val');
+        const target = sec.getAttribute('data-' + grp);
+        btn.classList.toggle('active-opt', val === target);
+      });
+
+      const badgePlanet = sec.querySelector('.studio-badge-planet');
+      const badgeClim = sec.querySelector('.studio-badge-climate');
+      if (badgePlanet) badgePlanet.textContent = planetName.toUpperCase();
+      const climNames = { volcanic: 'Volcanic', glacial: 'Glacial Ice', desert: 'Twin-Sun Desert', ringed: 'Ringed Giant' };
+      if (badgeClim) badgeClim.textContent = climNames[climate] || 'Exoplanet';
+
+      // Build dynamic SVG Hologram
+      const svg = sec.querySelector('.studio-svg');
+      if (svg) {
+        const radius = size === 'smaller' ? 30 : size === 'biggest' ? 48 : 39;
+        const pal = {
+          volcanic: { c1: '#F97316', c2: '#9A3412', c3: '#450A0A', glow: 'rgba(249,115,22,0.35)' },
+          glacial:  { c1: '#7DD3FC', c2: '#0284C7', c3: '#0C4A6E', glow: 'rgba(56,189,248,0.35)' },
+          desert:   { c1: '#FDE68A', c2: '#D97706', c3: '#78350F', glow: 'rgba(232,174,56,0.35)' },
+          ringed:   { c1: '#CBD5E1', c2: '#475569', c3: '#1E293B', glow: 'rgba(203,213,225,0.28)' }
+        }[climate];
+
+        let extras = '';
+        if (climate === 'desert') {
+          extras += `<circle cx="38" cy="36" r="10" fill="#FDE047" opacity="0.9"/><circle cx="60" cy="48" r="6" fill="#FB923C" opacity="0.85"/>`;
+        } else if (climate === 'volcanic') {
+          extras += `<path d="M98,74 Q112,84 106,96 M124,62 Q132,76 122,92" stroke="#FACC15" stroke-width="2" fill="none" opacity="0.85"/>`;
+        } else if (climate === 'glacial') {
+          extras += `<ellipse cx="108" cy="60" rx="${radius * 0.45}" ry="5" fill="#E0F2FE" opacity="0.7"/>`;
+        }
+        const ringBack = climate === 'ringed'
+          ? `<ellipse cx="112" cy="80" rx="${radius + 26}" ry="14" transform="rotate(-18 112 80)" fill="none" stroke="#E8AE38" stroke-width="5" opacity="0.55"/>`
+          : '';
+
+        let shipSvg = '';
+        if (ship === 'cruiser') {
+          shipSvg = `<g transform="translate(185,46) rotate(-14)"><rect x="0" y="6" width="22" height="5" rx="2" fill="#94A3B8"/><rect x="0" y="17" width="22" height="5" rx="2" fill="#94A3B8"/><ellipse cx="32" cy="14" rx="14" ry="8" fill="#E2E8F0" stroke="#1D3347" stroke-width="1.5"/><circle cx="36" cy="14" r="3" fill="#E8AE38"/></g>`;
+        } else if (ship === 'scout') {
+          shipSvg = `<g transform="translate(182,50) rotate(-18)"><polygon points="0,12 36,6 28,22" fill="#E8AE38" stroke="#1D3347" stroke-width="1.4"/><polygon points="2,13 -8,10 -6,17" fill="#38BDF8"/></g>`;
+        } else {
+          shipSvg = `<g transform="translate(192,48)"><circle cx="14" cy="14" r="10" fill="#CBD5E1" stroke="#1D3347" stroke-width="1.5"/><circle cx="14" cy="12" r="3" fill="#38BDF8"/><rect x="11" y="23" width="6" height="8" rx="1" fill="#C84B24"/></g>`;
+        }
+
+        svg.innerHTML = `
+          <defs>
+            <radialGradient id="pGrad_${climate}" cx="35%" cy="32%" r="70%">
+              <stop offset="0%" stop-color="${pal.c1}"/>
+              <stop offset="55%" stop-color="${pal.c2}"/>
+              <stop offset="100%" stop-color="${pal.c3}"/>
+            </radialGradient>
+          </defs>
+          <circle cx="24" cy="24" r="1.2" fill="#fff" opacity="0.7"/><circle cx="78" cy="20" r="1" fill="#fff" opacity="0.5"/>
+          <circle cx="165" cy="22" r="1.4" fill="#fff" opacity="0.8"/><circle cx="236" cy="30" r="1.1" fill="#fff" opacity="0.6"/>
+          <circle cx="42" cy="122" r="1.2" fill="#fff" opacity="0.6"/><circle cx="222" cy="124" r="1.5" fill="#E8AE38" opacity="0.8"/>
+          <circle cx="112" cy="80" r="${radius + 10}" fill="${pal.glow}" />
+          ${ringBack}
+          <circle cx="112" cy="80" r="${radius}" fill="url(#pGrad_${climate})" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+          ${extras}
+          ${shipSvg}
+        `;
+      }
+
+      // Auto-generated 4-tense Dossier paragraph
+      const adjText = {
+        volcanic: 'a volcanic world', glacial: 'an icy glacial world',
+        desert: 'a bright twin-sun desert world', ringed: 'a ringed gas giant'
+      }[climate];
+      const compText = {
+        smaller: 'smaller than', bigger: 'bigger than', biggest: 'the biggest planet near'
+      }[size];
+      const supNote = {
+        volcanic: 'the most dangerous lava canyons', glacial: 'the coldest crystal caves',
+        desert: 'the driest golden dunes', ringed: 'the widest icy rings'
+      }[climate];
+      const shipLabel = {
+        cruiser: 'exploration cruiser', scout: 'fast star scout', probe: 'smart astromech probe'
+      }[ship];
+      const missionText = {
+        atmosphere: 'will scan the atmosphere', outpost: 'will build a solar outpost',
+        craters: 'will explore deep craters', crew: 'will rescue stranded pilots'
+      }[mission];
+
+      const pEl = sec.querySelector('.studio-dossier-text');
+      if (pEl) {
+        pEl.innerHTML = `Last week, <strong>${escapeHtml(cadetName)}</strong> discovered <strong>${escapeHtml(planetName)}</strong>, ${adjText}. It is <strong class="text-[#C84B24]">${compText}</strong> Earth, and it has <strong class="text-[#294863]">${supNote}</strong> in the sector! Tomorrow, our <strong>${shipLabel}</strong> <strong class="text-[#3B6248]">${missionText}</strong> cleanly.`;
+      }
+    }
+
+    function setStudioOpt(btn, group, val) {
+      const sec = btn.closest('.planet-studio');
+      if (!sec) return;
+      sec.setAttribute('data-' + group, val);
+      renderPlanetStudio(sec);
+    }
+
+    function updateStudioInput(inp, field) {
+      const sec = inp.closest('.planet-studio');
+      if (!sec) return;
+      const attr = field === 'cadetName' ? 'data-cadet-name' : 'data-planet-name';
+      sec.setAttribute(attr, inp.value);
+      renderPlanetStudio(sec);
+    }
+
+    function randomizePlanetStudio(btn) {
+      const sec = btn.closest('.planet-studio');
+      if (!sec) return;
+      const names = ['Nova-9', 'Kepler-42', 'Orion-X', 'Titan-B', 'Vega-7'];
+      const climates = ['volcanic', 'glacial', 'desert', 'ringed'];
+      const sizes = ['smaller', 'bigger', 'biggest'];
+      const ships = ['cruiser', 'scout', 'probe'];
+      const missions = ['atmosphere', 'outpost', 'craters', 'crew'];
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+      const n = pick(names);
+      sec.setAttribute('data-planet-name', n);
+      sec.setAttribute('data-climate', pick(climates));
+      sec.setAttribute('data-size', pick(sizes));
+      sec.setAttribute('data-ship', pick(ships));
+      sec.setAttribute('data-mission', pick(missions));
+      const pInp = sec.querySelector('.studio-planet-input');
+      if (pInp) pInp.value = n;
+      renderPlanetStudio(sec);
+    }
+
+    function speakStudioDossier(btn) {
+      const sec = btn.closest('.planet-studio');
+      if (!sec) return;
+      const pEl = sec.querySelector('.studio-dossier-text');
+      if (pEl) speakText(pEl.textContent.trim());
+    }
+
+    /* =================================================================== */
+    /* ACTIVITY 2: STARSHIP GLITCH HUNTER                                  */
+    /* =================================================================== */
+    function updateGlitchIntegrity(sec) {
+      if (!sec) return;
+      const fixed = sec.querySelectorAll('.glitch-token[data-glitch="1"].tok-fixed').length;
+      const badge = sec.querySelector('.glitch-integrity');
+      if (badge) {
+        badge.textContent = fixed + ' / 4 Fixed';
+        badge.classList.toggle('bg-[#3B6248]', fixed === 4);
+        badge.classList.toggle('bg-[#1D3347]', fixed < 4);
+      }
+      return fixed;
+    }
+
+    function tapGlitchToken(tok) {
+      const row = tok.closest('.glitch-row');
+      const sec = tok.closest('.glitch-activity');
+      if (!row || !sec) return;
+      const status = sec.querySelector('.glitch-status');
+
+      if (tok.getAttribute('data-glitch') === '1') {
+        if (tok.classList.contains('key-shown')) {
+          setItemKeyState(row, false);
+          updateSectionKeysBtn(sec);
+        }
+        const fix = tok.getAttribute('data-fix');
+        const rule = tok.getAttribute('data-rule');
+        tok.classList.remove('key-shown');
+        tok.classList.add('tok-fixed');
+        tok.textContent = '✓ ' + fix;
+        row.classList.add('row-repaired');
+        playChime(true);
+        const total = updateGlitchIntegrity(sec);
+        updateSectionKeysBtn(sec);
+        if (status) {
+          status.className = 'glitch-status no-print font-oxford-sans text-[10.5px] font-bold text-[#2A4B35] bg-[#3B6248]/10 border border-[#3B6248] rounded px-2.5 py-1';
+          status.textContent = total === 4
+            ? '✓ 4 / 4 Repaired! Starship Grammar Systems 100% Online!'
+            : '✓ Glitch Repaired! ' + rule;
+        }
+      } else {
+        tok.classList.add('tok-safe-flash');
+        setTimeout(() => tok.classList.remove('tok-safe-flash'), 450);
+        if (status) {
+          status.className = 'glitch-status no-print font-oxford-sans text-[10.5px] font-bold text-[#7D560B] bg-[#FDF6E2] border border-[#C8922A] rounded px-2.5 py-1';
+          status.textContent = `"${tok.textContent.trim()}" is grammatically correct! Check another word in that line.`;
+        }
+      }
+    }
+
+    function resetGlitches(btn) {
+      const sec = btn.closest('.glitch-activity');
+      if (!sec) return;
+      sec.querySelectorAll('.glitch-row').forEach(r => r.classList.remove('row-repaired', 'key-filled'));
+      sec.querySelectorAll('.glitch-token[data-glitch="1"]').forEach(t => {
+        t.classList.remove('tok-fixed', 'key-shown');
+        t.textContent = t.getAttribute('data-orig');
+      });
+      sec.querySelectorAll('.btn-reveal-one.active').forEach(b => b.classList.remove('active'));
+      updateGlitchIntegrity(sec);
+      updateSectionKeysBtn(sec);
+      const status = sec.querySelector('.glitch-status');
+      if (status) {
+        status.className = 'glitch-status no-print font-oxford-sans text-[10.5px] font-bold text-[#52606D] bg-[#F3F6F9] border border-[#CFD8E0] rounded px-2.5 py-1';
+        status.textContent = 'System Diagnostic: Tap any suspicious word above to scan & repair!';
+      }
+    }
+
+    /* =================================================================== */
+    /* ACTIVITY 3: STARFLEET QUIZ ARENA (TEAM BATTLE & RANK UP)            */
+    /* =================================================================== */
+    const arenaQuestions = [
+      { pts: 100, topic: 'Vocabulary', q: 'Which word means "the curved path a planet travels around a star"?', opts: ['A) orbit', 'B) crater', 'C) hangar'], ans: 0, exp: 'An orbit is the curved path around a star or planet.' },
+      { pts: 100, topic: 'Comparatives', q: 'Complete: "Mustafar-7 (+420°C) is ______ than Hoth-4 (-85°C)."', opts: ['A) hoter', 'B) more hot', 'C) hotter'], ans: 2, exp: 'CVC double letter: hot ➔ hotter than!' },
+      { pts: 200, topic: 'Superlatives', q: 'Complete: "Jupiter is ______ planet in our Solar System."', opts: ['A) biggest', 'B) the biggest', 'C) the most big'], ans: 1, exp: 'Superlatives always take "the" + CVC -est: the biggest.' },
+      { pts: 200, topic: 'Past Simple', q: 'Complete: "Yesterday, our cruiser ______ safely near a giant crater."', opts: ['A) landed', 'B) will land', 'C) lands'], ans: 0, exp: '"Yesterday" shows finished past time ➔ landed!' },
+      { pts: 300, topic: 'Future Will', q: 'Fix the question: "______ cadets live on Moon colonies in 2250?"', opts: ['A) Does', 'B) Will', 'C) Did'], ans: 1, exp: 'Future predictions use "Will + subject + V1"!' },
+      { pts: 300, topic: 'Boss Question', q: 'Choose the ONLY 100% accurate sentence:', opts: ['A) She will explores Mars.', 'B) Saturn is more bigger than Earth.', 'C) We won’t need cars in space.'], ans: 2, exp: 'Won’t + base verb V1 ("need") is completely accurate!' }
+    ];
+
+    function getRankTitle(pts) {
+      if (pts >= 1000) return 'Starfleet Captain ⭐⭐⭐';
+      if (pts >= 600) return 'Lieutenant ⭐⭐';
+      if (pts >= 300) return 'Ensign ⭐';
+      return 'Cadet';
+    }
+
+    function syncArenaUi(sec) {
+      if (!sec) return;
+      const team = sec.getAttribute('data-active-team') || 'A';
+      const scoreA = Number(sec.getAttribute('data-team-a') || 0);
+      const scoreB = Number(sec.getAttribute('data-team-b') || 0);
+      const total = Number(sec.getAttribute('data-total-pts') || 0);
+      const solved = (sec.getAttribute('data-solved') || '').split(',').filter(Boolean);
+      const openQ = Number(sec.getAttribute('data-open-q') || -1);
+
+      const ba = sec.querySelector('.btn-team-a');
+      const bb = sec.querySelector('.btn-team-b');
+      if (ba) {
+        ba.className = team === 'A'
+          ? 'btn-team-a px-2 py-0.5 rounded font-bold cursor-pointer bg-[#294863] text-[#E8AE38] ring-1 ring-[#E8AE38]'
+          : 'btn-team-a px-2 py-0.5 rounded font-bold cursor-pointer bg-[#1D3347] text-[#CBD5E1]';
+        ba.innerHTML = `🔵 Team A: <span class="score-a">${scoreA}</span>★`;
+      }
+      if (bb) {
+        bb.className = team === 'B'
+          ? 'btn-team-b px-2 py-0.5 rounded font-bold cursor-pointer bg-[#C84B24] text-white ring-1 ring-[#E8AE38]'
+          : 'btn-team-b px-2 py-0.5 rounded font-bold cursor-pointer bg-[#1D3347] text-[#CBD5E1]';
+        bb.innerHTML = `🟠 Team B: <span class="score-b">${scoreB}</span>★`;
+      }
+      const rp = sec.querySelector('.arena-rank-pill');
+      if (rp) rp.textContent = '🎖️ Rank: ' + getRankTitle(total) + ` (${total}★)`;
+
+      sec.querySelectorAll('.arena-tile').forEach(tile => {
+        const qIdx = tile.getAttribute('data-q');
+        const isSolved = solved.includes(qIdx);
+        tile.classList.toggle('tile-solved', isSolved);
+        tile.classList.toggle('tile-active', Number(qIdx) === openQ && !isSolved);
+        const ptsEl = tile.querySelector('.arena-pts');
+        if (ptsEl) {
+          const basePts = arenaQuestions[Number(qIdx)].pts;
+          ptsEl.textContent = isSolved ? `✓ +${basePts}★` : `${basePts} ★`;
+        }
+      });
+    }
+
+    function setArenaTeam(btn, team) {
+      const sec = btn.closest('.arena-activity');
+      if (!sec) return;
+      sec.setAttribute('data-active-team', team);
+      syncArenaUi(sec);
+    }
+
+    function openArenaQuestion(tile, qIdx) {
+      const sec = tile.closest('.arena-activity');
+      if (!sec) return;
+      const q = arenaQuestions[qIdx];
+      if (!q) return;
+      sec.setAttribute('data-open-q', String(qIdx));
+      syncArenaUi(sec);
+
+      const promptEl = sec.querySelector('.arena-q-prompt');
+      const choicesEl = sec.querySelector('.arena-choices');
+      const fbEl = sec.querySelector('.arena-q-feedback');
+      const solved = (sec.getAttribute('data-solved') || '').split(',').filter(Boolean);
+      const already = solved.includes(String(qIdx));
+
+      if (promptEl) promptEl.innerHTML = `<span class="text-[#C84B24]">[${q.topic} &bull; ${q.pts}★]</span> ${escapeHtml(q.q)}`;
+      if (choicesEl) {
+        choicesEl.innerHTML = q.opts.map((opt, idx) =>
+          `<button onclick="answerArenaQuestion(this, ${qIdx}, ${idx})" class="arena-choice-btn ${already && idx === q.ans ? 'choice-ok' : ''}">${escapeHtml(opt)}</button>`
+        ).join('');
+      }
+      if (fbEl) {
+        if (already) {
+          fbEl.className = 'arena-q-feedback font-oxford-sans text-[10.5px] font-bold text-[#3B6248]';
+          fbEl.textContent = '✓ Already cleared! ' + q.exp;
+        } else {
+          fbEl.classList.add('hidden');
+        }
+      }
+    }
+
+    function answerArenaQuestion(btn, qIdx, optIdx) {
+      const sec = btn.closest('.arena-activity');
+      if (!sec) return;
+      const q = arenaQuestions[qIdx];
+      const fbEl = sec.querySelector('.arena-q-feedback');
+      const choiceBtns = sec.querySelectorAll('.arena-choice-btn');
+      choiceBtns.forEach(b => b.classList.remove('choice-err'));
+
+      if (optIdx === q.ans) {
+        btn.classList.add('choice-ok');
+        playChime(true);
+        const solved = new Set((sec.getAttribute('data-solved') || '').split(',').filter(Boolean));
+        if (!solved.has(String(qIdx))) {
+          solved.add(String(qIdx));
+          sec.setAttribute('data-solved', Array.from(solved).join(','));
+          const team = sec.getAttribute('data-active-team') || 'A';
+          const attr = team === 'B' ? 'data-team-b' : 'data-team-a';
+          const prevTeamPts = Number(sec.getAttribute(attr) || 0);
+          const prevTotal = Number(sec.getAttribute('data-total-pts') || 0);
+          const nextTotal = prevTotal + q.pts;
+          sec.setAttribute(attr, String(prevTeamPts + q.pts));
+          sec.setAttribute('data-total-pts', String(nextTotal));
+          if (nextTotal >= 1000 && prevTotal < 1000) {
+            playAudioClip('audio/p9_fanfare_captain.mp3', 'Congratulations, Starfleet Captain!');
+          }
+        }
+        syncArenaUi(sec);
+        if (fbEl) {
+          fbEl.className = 'arena-q-feedback font-oxford-sans text-[10.5px] font-bold text-[#3B6248]';
+          fbEl.textContent = `✓ Correct! +${q.pts}★! ${q.exp}`;
+        }
+      } else {
+        btn.classList.add('choice-err');
+        playChime(false);
+        if (fbEl) {
+          fbEl.className = 'arena-q-feedback font-oxford-sans text-[10.5px] font-bold text-[#C84B24]';
+          fbEl.textContent = 'Not quite! Let the other team try another option!';
+        }
+      }
+    }
+
+    function resetArena(btn) {
+      const sec = btn.closest('.arena-activity');
+      if (!sec) return;
+      sec.setAttribute('data-active-team', 'A');
+      sec.setAttribute('data-team-a', '0');
+      sec.setAttribute('data-team-b', '0');
+      sec.setAttribute('data-total-pts', '0');
+      sec.setAttribute('data-open-q', '-1');
+      sec.setAttribute('data-solved', '');
+      syncArenaUi(sec);
+      const promptEl = sec.querySelector('.arena-q-prompt');
+      const choicesEl = sec.querySelector('.arena-choices');
+      const fbEl = sec.querySelector('.arena-q-feedback');
+      if (promptEl) promptEl.textContent = 'Tap any tile above (100★ – 300★) to launch a Unit 1 Quiz challenge!';
+      if (choicesEl) choicesEl.innerHTML = '';
+      if (fbEl) { fbEl.textContent = ''; fbEl.classList.add('hidden'); }
+      updateSectionKeysBtn(sec);
+    }
+
+    /* =================================================================== */
+    /* ACTIVITY 4: CEFR A2 SELF-CHECK & OFFICIAL DIPLOMA                   */
+    /* =================================================================== */
+    function updateCanDoTotal(sec) {
+      if (!sec) return 0;
+      let total = 0;
+      sec.querySelectorAll('.cando-row').forEach(row => {
+        const s = Number(row.getAttribute('data-stars') || 0);
+        total += s;
+        row.querySelectorAll('.star-btn').forEach(sb => {
+          sb.classList.toggle('star-lit', Number(sb.getAttribute('data-star')) <= s);
+        });
+      });
+      const badge = sec.querySelector('.cando-total');
+      if (badge) badge.textContent = total + ' / 12 ★';
+      return total;
+    }
+
+    function setCanDoStar(btn, val) {
+      const row = btn.closest('.cando-row');
+      const sec = btn.closest('.cando-activity');
+      if (!row || !sec) return;
+      const curr = Number(row.getAttribute('data-stars') || 0);
+      row.setAttribute('data-stars', curr === val ? '0' : String(val));
+      updateCanDoTotal(sec);
+      playChime(true);
+    }
+
+    function openDiplomaModal() {
+      try { if (activeZoomSecId) syncZoomStateBack(); } catch (_) {}
+      const studio = document.getElementById('sec-planet-studio');
+      const arena = document.getElementById('sec-academy-jeopardy');
+      const cando = document.getElementById('sec-cando-diploma');
+
+      const cadet = (studio && studio.getAttribute('data-cadet-name')) || 'Cadet Alex';
+      const pts = arena ? Number(arena.getAttribute('data-total-pts') || 0) : 0;
+      const canDoStars = cando ? updateCanDoTotal(cando) : 0;
+
+      document.getElementById('diploma-cadet-input').value = cadet;
+      document.getElementById('diploma-rank-val').textContent = getRankTitle(pts);
+      document.getElementById('diploma-pts-val').textContent = pts + ' ★';
+      document.getElementById('diploma-cando-val').textContent = canDoStars + ' / 12 ★';
+
+      const modal = document.getElementById('diploma-modal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+      playDiplomaFanfare();
+    }
+
+    function playDiplomaFanfare() {
+      playAudioClip('audio/p9_fanfare_captain.mp3', 'Congratulations, Starfleet Captain! Mission accomplished!');
+    }
+
+    function closeDiplomaModal() {
+      stopAllAudio();
+      const modal = document.getElementById('diploma-modal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+
+    /* =================================================================== */
+    /* PER-ITEM & SECTION ANSWER REVEAL                                    */
+    /* =================================================================== */
+    function setItemKeyState(item, reveal) {
+      if (!item) return;
+
+      // Glitch Hunter Row
+      if (item.classList.contains('glitch-row')) {
+        const tok = item.querySelector('.glitch-token[data-glitch="1"]');
+        if (tok && !tok.classList.contains('tok-fixed')) {
+          if (reveal) {
+            item.classList.add('key-filled');
+            tok.classList.add('key-shown');
+            tok.textContent = tok.getAttribute('data-orig') + ' ➔ ' + tok.getAttribute('data-fix');
+          } else {
+            item.classList.remove('key-filled');
+            tok.classList.remove('key-shown');
+            tok.textContent = tok.getAttribute('data-orig');
+          }
+        }
+      }
+
+      // Arena Tile quick answer preview
+      if (item.classList.contains('arena-tile')) {
+        const qIdx = Number(item.getAttribute('data-q'));
+        const q = arenaQuestions[qIdx];
+        const ptsEl = item.querySelector('.arena-pts');
+        if (q && ptsEl && !item.classList.contains('tile-solved')) {
+          ptsEl.textContent = reveal ? q.opts[q.ans] : `${q.pts} ★`;
+        }
+      }
+
+      const btn = item.querySelector('.btn-reveal-one');
+      if (btn) btn.classList.toggle('active', !!reveal);
+    }
+
+    function updateSectionKeysBtn(sec) {
+      if (!sec) return;
+      const items = sec.querySelectorAll('.qa-item');
+      const secBtn = sec.querySelector('.btn-sec-keys');
+      if (!secBtn || items.length === 0) return;
+      const allActive = Array.from(items).every(it => {
+        if (it.classList.contains('glitch-row')) {
+          return it.classList.contains('key-filled') || it.classList.contains('row-repaired');
+        }
+        const b = it.querySelector('.btn-reveal-one');
+        return b && b.classList.contains('active');
+      });
+      sec.classList.toggle('show-sec-keys', allActive);
+      secBtn.textContent = allActive ? '🙈 Hide Answers' : '👁 Answers';
+      secBtn.classList.toggle('bg-[#3B6248]', allActive);
+      secBtn.classList.toggle('text-white', allActive);
+      secBtn.classList.toggle('border-[#3B6248]', allActive);
+      secBtn.classList.toggle('bg-[#EEF2F6]', !allActive);
+      secBtn.classList.toggle('text-[#1D3347]', !allActive);
+      secBtn.classList.toggle('border-[#CFD8E0]', !allActive);
+    }
+
+    function toggleOneKey(btn) {
+      const item = btn.closest('.qa-item');
+      if (!item) return;
+      const shouldReveal = !btn.classList.contains('active');
+      setItemKeyState(item, shouldReveal);
+      updateSectionKeysBtn(btn.closest('section'));
+    }
+
+    function toggleSectionKeys(btn) {
+      const sec = btn.closest('section');
+      if (!sec) return;
+      const nextShow = !sec.classList.contains('show-sec-keys');
+      sec.querySelectorAll('.qa-item').forEach(item => setItemKeyState(item, nextShow));
+      updateSectionKeysBtn(sec);
+    }
+
+    function toggleAnswerKeys() {
+      document.body.classList.toggle('show-keys');
+      const active = document.body.classList.contains('show-keys');
+      const label = active ? 'On' : 'Off';
+      document.getElementById('keys-state').textContent = label;
+      const zState = document.getElementById('zoom-keys-state');
+      if (zState) zState.textContent = label;
+
+      document.querySelectorAll('#main-spread section, #zoom-body > section').forEach(sec => {
+        sec.querySelectorAll('.qa-item').forEach(item => setItemKeyState(item, active));
+        updateSectionKeysBtn(sec);
+      });
+    }
+
+    /* =================================================================== */
+    /* UNIT 1 MASTERY RECAP MODAL (5 SLIDES + OPTIONAL TR HINT)            */
+    /* =================================================================== */
+    let teachTrOn = false;
+    let currentTeachGrammarIdx = 0;
+
+    function syncTrHintUi() {
+      document.querySelectorAll('.btn-tr-hint').forEach(b => {
+        b.textContent = teachTrOn ? 'TR Hint: On' : 'TR Hint: Off';
+        b.classList.toggle('bg-[#E8AE38]', teachTrOn);
+        b.classList.toggle('text-[#14181B]', teachTrOn);
+        b.classList.toggle('bg-[#14181B]', !teachTrOn);
+        b.classList.toggle('text-[#E8AE38]', !teachTrOn);
+      });
+      document.querySelectorAll('.tr-hint-box').forEach(box => {
+        box.classList.toggle('hidden', !teachTrOn);
+      });
+    }
+
+    function toggleTeachTrHint() {
+      teachTrOn = !teachTrOn;
+      syncTrHintUi();
+    }
+
+    function renderGrammarSlide(idx) {
+      const slides = [
+        `
+          <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-3">
+              <div>
+                <div class="font-oxford-sans text-xs font-bold uppercase tracking-wider text-[#C84B24]">Recap 1 &bull; Unit 1 Vocabulary Vault</div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-[#1D3347] m-0">18 Essential Space &amp; Starship Words</h3>
+              </div>
+              <span class="font-oxford-sans px-3 py-1 rounded-lg bg-[#FDF6E2] border border-[#C8922A] text-sm font-bold text-[#1D3347]">Core Lexis</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 font-oxford-sans">
+              <div class="p-4 rounded-xl bg-[#F3F6F9] border-t-4 border-[#3B6248] space-y-1.5">
+                <div class="text-xs font-bold uppercase text-[#3B6248]">🪐 Deep Space</div>
+                <div class="text-sm font-bold text-[#1D3347]">galaxy, planet, orbit, gravity, asteroid, crater, atmosphere</div>
+              </div>
+              <div class="p-4 rounded-xl bg-[#F7F3EA] border-t-4 border-[#294863] space-y-1.5">
+                <div class="text-xs font-bold uppercase text-[#294863]">🚀 Starship Tech</div>
+                <div class="text-sm font-bold text-[#1D3347]">starship, droid, cockpit, engine, telescope, shield, signal</div>
+              </div>
+              <div class="p-4 rounded-xl bg-[#FDF6E2] border-t-4 border-[#C84B24] space-y-1.5">
+                <div class="text-xs font-bold uppercase text-[#C84B24]">📋 Mission Verbs</div>
+                <div class="text-sm font-bold text-[#1D3347]">explore, predict, launch, detect, damage, fix, rescue</div>
+              </div>
+            </div>
+            <div class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans text-sm text-[#1D3347]">
+              <strong class="text-[#C84B24]">Turkish Hint:</strong> Ünite boyunca öğrendiğimiz uzay doğası, yıldız gemisi parçaları ve görev fiilleri Final Arenası’nın temelini oluşturur.
+            </div>
+          </div>`,
+        `
+          <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-3">
+              <div>
+                <div class="font-oxford-sans text-xs font-bold uppercase tracking-wider text-[#294863]">Recap 2 &bull; Comparing 2 Worlds</div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-[#1D3347] m-0">Comparatives: <span class="text-[#C84B24]">-er than</span> / <span class="text-[#294863]">more ... than</span></h3>
+              </div>
+              <span class="font-oxford-sans px-3 py-1 rounded-lg bg-[#294863] text-[#E8AE38] text-sm font-bold">2 Items</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center font-oxford-sans">
+              <div class="p-4 rounded-xl bg-[#F3F6F9] border border-[#CFD8E0]"><div class="text-xs text-[#52606D]">Short &amp; CVC</div><div class="text-lg font-bold text-[#1D3347]">colder &bull; hotter &bull; bigger</div></div>
+              <div class="p-4 rounded-xl bg-[#F3F6F9] border border-[#CFD8E0]"><div class="text-xs text-[#52606D]">Long Adjectives</div><div class="text-lg font-bold text-[#294863]">more dangerous than</div></div>
+              <div class="p-4 rounded-xl bg-[#FDF6E2] border border-[#C8922A]"><div class="text-xs text-[#C84B24] font-bold">Irregular</div><div class="text-lg font-bold text-[#3B6248]">better &bull; worse &bull; farther</div></div>
+            </div>
+            <div class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans text-sm text-[#1D3347]">
+              <strong class="text-[#C84B24]">Turkish Hint:</strong> İki gezegeni kıyaslarken kısa sıfatlara <strong>-er</strong> (CVC’de son harf çift: <em>bigger, hotter</em>), uzun sıfatların başına <strong>more</strong> getiririz.
+            </div>
+          </div>`,
+        `
+          <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-3">
+              <div>
+                <div class="font-oxford-sans text-xs font-bold uppercase tracking-wider text-[#C84B24]">Recap 3 &bull; Galactic Records (#1 of All)</div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-[#1D3347] m-0">Superlatives: <span class="text-[#C84B24]">the -est</span> / <span class="text-[#294863]">the most ...</span></h3>
+              </div>
+              <span class="font-oxford-sans px-3 py-1 rounded-lg bg-[#C84B24] text-white text-sm font-bold">3+ Items</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center font-oxford-sans">
+              <div class="p-4 rounded-xl bg-[#F3F6F9] border border-[#CFD8E0]"><div class="text-xs text-[#52606D]">Short &amp; CVC</div><div class="text-lg font-bold text-[#1D3347]">the coldest &bull; the biggest</div></div>
+              <div class="p-4 rounded-xl bg-[#F3F6F9] border border-[#CFD8E0]"><div class="text-xs text-[#52606D]">Long Adjectives</div><div class="text-lg font-bold text-[#294863]">the most mysterious</div></div>
+              <div class="p-4 rounded-xl bg-[#FDF6E2] border border-[#C8922A]"><div class="text-xs text-[#C84B24] font-bold">Irregular</div><div class="text-lg font-bold text-[#3B6248]">the best &bull; the worst &bull; the farthest</div></div>
+            </div>
+            <div class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans text-sm text-[#1D3347]">
+              <strong class="text-[#C84B24]">Turkish Hint:</strong> En üstünlük (Superlative) yapılarının başında mutlaka <strong>the</strong> bulunur!
+            </div>
+          </div>`,
+        `
+          <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-3">
+              <div>
+                <div class="font-oxford-sans text-xs font-bold uppercase tracking-wider text-[#3B6248]">Recap 4 &bull; Time Travel</div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-[#1D3347] m-0">Past Simple (<span class="text-[#52606D]">-ed</span>) vs. Future (<span class="text-[#3B6248]">will / won’t + V1</span>)</h3>
+              </div>
+              <span class="font-oxford-sans px-3 py-1 rounded-lg bg-[#3B6248] text-white text-sm font-bold">Past vs. Future</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-[#F3F6F9] border-l-4 border-[#52606D] space-y-1">
+                <div class="font-oxford-sans text-xs font-bold uppercase text-[#52606D]">Yesterday / Last Night / 1969</div>
+                <div class="text-lg font-bold text-[#1D3347]">land<strong>ed</strong> &bull; detect<strong>ed</strong> &bull; damag<strong>ed</strong> &bull; fix<strong>ed</strong></div>
+              </div>
+              <div class="p-4 rounded-xl bg-[#FDF6E2] border-l-4 border-[#3B6248] space-y-1">
+                <div class="font-oxford-sans text-xs font-bold uppercase text-[#3B6248]">Tomorrow / Next Week / In 2250</div>
+                <div class="text-lg font-bold text-[#1D3347]"><strong>will</strong> explore &bull; <strong>won’t</strong> hit &bull; <strong>Will</strong> they live?</div>
+              </div>
+            </div>
+            <div class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans text-sm text-[#1D3347]">
+              <strong class="text-[#C84B24]">Turkish Hint:</strong> Geçmiş zaman (Past Simple) fiillerinde <strong>-ed</strong>; gelecek tahminlerinde (Future) ise her öznede <strong>will / won’t + yalın fiil (V1)</strong> kullanırız.
+            </div>
+          </div>`,
+        `
+          <div class="max-w-4xl w-full bg-white border-2 border-[#1D3347] rounded-2xl shadow-xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-3">
+              <div>
+                <div class="font-oxford-sans text-xs font-bold uppercase tracking-wider text-[#C84B24]">Recap 5 &bull; Final Oral Warm-Up</div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-[#1D3347] m-0">Tap each card before entering the Quiz Arena!</h3>
+              </div>
+              <span class="font-oxford-sans px-3 py-1 rounded-lg bg-[#E8AE38] text-[#14181B] text-sm font-bold">Tap to Reveal</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button onclick="flipWarmupCard(this)" class="p-4 rounded-xl border-2 border-[#1D3347] bg-[#F3F6F9] text-left cursor-pointer hover:border-[#C8922A] transition space-y-1">
+                <div class="font-oxford-sans text-xs font-bold text-[#294863] uppercase">1. Comparative</div>
+                <div class="text-lg font-bold text-[#1D3347]">Earth is (safe) _____ Mustafar-7.</div>
+                <div class="warmup-ans hidden font-oxford-sans text-base font-bold text-[#3B6248] pt-1">✓ Answer: safer than</div>
+              </button>
+              <button onclick="flipWarmupCard(this)" class="p-4 rounded-xl border-2 border-[#1D3347] bg-[#F3F6F9] text-left cursor-pointer hover:border-[#C8922A] transition space-y-1">
+                <div class="font-oxford-sans text-xs font-bold text-[#C84B24] uppercase">2. Superlative</div>
+                <div class="text-lg font-bold text-[#1D3347]">Jupiter is (big) _____ planet of all.</div>
+                <div class="warmup-ans hidden font-oxford-sans text-base font-bold text-[#3B6248] pt-1">✓ Answer: the biggest</div>
+              </button>
+              <button onclick="flipWarmupCard(this)" class="p-4 rounded-xl border-2 border-[#1D3347] bg-[#F3F6F9] text-left cursor-pointer hover:border-[#C8922A] transition space-y-1">
+                <div class="font-oxford-sans text-xs font-bold text-[#52606D] uppercase">3. Past Simple</div>
+                <div class="text-lg font-bold text-[#1D3347]">Yesterday, our droid (fix) _____ the engine.</div>
+                <div class="warmup-ans hidden font-oxford-sans text-base font-bold text-[#3B6248] pt-1">✓ Answer: fixed</div>
+              </button>
+              <button onclick="flipWarmupCard(this)" class="p-4 rounded-xl border-2 border-[#1D3347] bg-[#F3F6F9] text-left cursor-pointer hover:border-[#C8922A] transition space-y-1">
+                <div class="font-oxford-sans text-xs font-bold text-[#3B6248] uppercase">4. Future Will</div>
+                <div class="text-lg font-bold text-[#1D3347]">Tomorrow, cadets (explore) _____ Sector 7.</div>
+                <div class="warmup-ans hidden font-oxford-sans text-base font-bold text-[#3B6248] pt-1">✓ Answer: will explore</div>
+              </button>
+            </div>
+            <div class="tr-hint-box hidden bg-[#FDF6E2] border border-[#C8922A] rounded-lg p-3 font-oxford-sans text-sm text-[#1D3347]">
+              <strong class="text-[#C84B24]">Turkish Hint:</strong> Son sözlü ısınmadan sonra sınıfı A ve B takımlarına bölerek Sayfa 10’daki Starfleet Quiz Arena’yı başlatabilirsiniz.
+            </div>
+          </div>`
+      ];
+      document.getElementById('tg-body').innerHTML = slides[idx];
+      syncTrHintUi();
+    }
+
+    function flipWarmupCard(btn) {
+      const ans = btn.querySelector('.warmup-ans');
+      if (!ans) return;
+      const revealed = !ans.classList.contains('hidden');
+      ans.classList.toggle('hidden', revealed);
+      btn.classList.toggle('bg-[#3B6248]/10', !revealed);
+      btn.classList.toggle('border-[#3B6248]', !revealed);
+    }
+
+    function openTeachGrammar(idx) {
+      currentTeachGrammarIdx = ((idx || 0) + 5) % 5;
+      document.getElementById('tg-step-badge').textContent = 'RECAP ' + (currentTeachGrammarIdx + 1) + ' / 5';
+      for (let i = 0; i < 5; i++) {
+        const pill = document.getElementById('tg-pill-' + i);
+        if (pill) pill.className = i === currentTeachGrammarIdx
+          ? 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#E8AE38] text-[#14181B]'
+          : 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#294863] text-[#FDFCF9] hover:bg-[#365D7D]';
+      }
+      renderGrammarSlide(currentTeachGrammarIdx);
+      const modal = document.getElementById('teach-grammar-modal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+    function stepTeachGrammar(delta) { openTeachGrammar(currentTeachGrammarIdx + delta); }
+    function closeTeachGrammar() {
+      stopAllAudio();
+      const modal = document.getElementById('teach-grammar-modal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+
+    /* =================================================================== */
+    /* TRUE FULLSCREEN ACTIVITY ZOOM STAGE                                 */
+    /* =================================================================== */
+    const activityOrder = [
+      { id: 'sec-planet-studio', title: '1. Live Planet & Ship Designer' },
+      { id: 'sec-bug-hunter', title: '2. Starship Glitch Hunter: Tap & Repair 4 Errors' },
+      { id: 'sec-academy-jeopardy', title: '3. Starfleet Quiz Arena: Team Battle' },
+      { id: 'sec-cando-diploma', title: '4. CEFR A2 Self-Check & Graduation Seal' }
+    ];
+
+    function syncZoomStateBack() {
+      if (!activeZoomSecId) return;
+      const origSec = document.getElementById(activeZoomSecId);
+      const modalSec = document.querySelector('#zoom-body > section');
+      if (!origSec || !modalSec) return;
+
+      if (activeZoomSecId === 'sec-planet-studio') {
+        ['data-climate', 'data-size', 'data-ship', 'data-mission', 'data-planet-name', 'data-cadet-name'].forEach(attr => {
+          if (modalSec.hasAttribute(attr)) origSec.setAttribute(attr, modalSec.getAttribute(attr));
+        });
+        const mp = modalSec.querySelector('.studio-planet-input');
+        const op = origSec.querySelector('.studio-planet-input');
+        const mc = modalSec.querySelector('.studio-cadet-input');
+        const oc = origSec.querySelector('.studio-cadet-input');
+        if (mp && op) op.value = mp.value;
+        if (mc && oc) oc.value = mc.value;
+        renderPlanetStudio(origSec);
+      }
+
+      if (activeZoomSecId === 'sec-bug-hunter') {
+        const origRows = origSec.querySelectorAll('.glitch-row');
+        const modalRows = modalSec.querySelectorAll('.glitch-row');
+        modalRows.forEach((mr, i) => {
+          const or = origRows[i];
+          if (!or) return;
+          or.className = mr.className;
+          const mt = mr.querySelector('.glitch-token[data-glitch="1"]');
+          const ot = or.querySelector('.glitch-token[data-glitch="1"]');
+          if (mt && ot) { ot.className = mt.className; ot.textContent = mt.textContent; }
+        });
+        updateGlitchIntegrity(origSec);
+        const ms = modalSec.querySelector('.glitch-status');
+        const os = origSec.querySelector('.glitch-status');
+        if (ms && os) { os.className = ms.className; os.textContent = ms.textContent; }
+      }
+
+      if (activeZoomSecId === 'sec-academy-jeopardy') {
+        ['data-active-team', 'data-team-a', 'data-team-b', 'data-total-pts', 'data-open-q', 'data-solved'].forEach(attr => {
+          if (modalSec.hasAttribute(attr)) origSec.setAttribute(attr, modalSec.getAttribute(attr));
+        });
+        syncArenaUi(origSec);
+        const origTiles = origSec.querySelectorAll('.arena-tile');
+        modalSec.querySelectorAll('.arena-tile').forEach((mt, i) => {
+          if (origTiles[i]) {
+            const mp = mt.querySelector('.arena-pts');
+            const op = origTiles[i].querySelector('.arena-pts');
+            if (mp && op) op.textContent = mp.textContent;
+          }
+        });
+        const mp = modalSec.querySelector('.arena-q-prompt');
+        const op = origSec.querySelector('.arena-q-prompt');
+        const mc = modalSec.querySelector('.arena-choices');
+        const oc = origSec.querySelector('.arena-choices');
+        const mf = modalSec.querySelector('.arena-q-feedback');
+        const of = origSec.querySelector('.arena-q-feedback');
+        if (mp && op) op.innerHTML = mp.innerHTML;
+        if (mc && oc) oc.innerHTML = mc.innerHTML;
+        if (mf && of) { of.className = mf.className; of.textContent = mf.textContent; }
+      }
+
+      if (activeZoomSecId === 'sec-cando-diploma') {
+        const origRows = origSec.querySelectorAll('.cando-row');
+        modalSec.querySelectorAll('.cando-row').forEach((mr, i) => {
+          if (origRows[i]) origRows[i].setAttribute('data-stars', mr.getAttribute('data-stars') || '0');
+        });
+        updateCanDoTotal(origSec);
+      }
+
+      const origRevBtns = origSec.querySelectorAll('.btn-reveal-one');
+      modalSec.querySelectorAll('.btn-reveal-one').forEach((mb, idx) => {
+        if (origRevBtns[idx]) origRevBtns[idx].classList.toggle('active', mb.classList.contains('active'));
+      });
+      updateSectionKeysBtn(origSec);
+    }
+
+    function openZoom(secId) {
+      const idx = activityOrder.findIndex(a => a.id === secId);
+      if (idx >= 0) openZoomByIndex(idx);
+    }
+
+    function openZoomByIndex(idx) {
+      try { if (activeZoomSecId) syncZoomStateBack(); } catch (_) {}
+      const safeIdx = (idx + activityOrder.length) % activityOrder.length;
+      const item = activityOrder[safeIdx];
+      activeZoomSecId = item.id;
+
+      const origSec = document.getElementById(item.id);
+      const clone = origSec.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.classList.remove('border-t', 'pt-1.5');
+      clone.querySelectorAll('.btn-fs-trigger').forEach(el => el.remove());
+      clone.querySelectorAll('.ox-badge[onclick], h2[onclick]').forEach(el => {
+        el.removeAttribute('onclick');
+        el.classList.remove('cursor-pointer', 'hover:text-[#C84B24]');
+      });
+
+      const origInputs = origSec.querySelectorAll('input');
+      const cloneInputs = clone.querySelectorAll('input');
+      origInputs.forEach((oi, i) => { if (cloneInputs[i]) cloneInputs[i].value = oi.value; });
+
+      document.getElementById('zoom-step-badge').textContent = 'ACTIVITY ' + (safeIdx + 1) + ' / ' + activityOrder.length;
+      document.getElementById('zoom-title').textContent = item.title;
+
+      activityOrder.forEach((_, i) => {
+        const pill = document.getElementById('zpill-' + i);
+        if (pill) pill.className = i === safeIdx
+          ? 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#E8AE38] text-[#14181B]'
+          : 'w-6 h-6 rounded text-xs font-bold cursor-pointer bg-[#294863] text-[#FDFCF9] hover:bg-[#365D7D]';
+      });
+
+      const body = document.getElementById('zoom-body');
+      body.innerHTML = '';
+
+      if (item.id === 'sec-academy-jeopardy') {
+        const strip = document.getElementById('academy-scene-strip');
+        if (strip) {
+          const stripClone = strip.cloneNode(true);
+          stripClone.removeAttribute('id');
+          stripClone.removeAttribute('onclick');
+          stripClone.removeAttribute('title');
+          stripClone.classList.add('zoom-academy-strip');
+          body.appendChild(stripClone);
+        }
+      }
+
+      body.appendChild(clone);
+      const modal = document.getElementById('zoom-modal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+
+    function stepZoom(delta) {
+      const curr = activityOrder.findIndex(a => a.id === activeZoomSecId);
+      if (curr >= 0) openZoomByIndex(curr + delta);
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#zoom-modal, #teach-grammar-modal, #diploma-modal')) return;
+      const sec = e.target.closest('#main-spread section[id^="sec-"]');
+      if (!sec) return;
+      if (e.target.closest('button, input, select, textarea, label, a, .opt-chip, .glitch-token, .arena-tile, .arena-choice-btn, .star-btn, .btn-reveal-one, [onclick]')) return;
+      const sel = window.getSelection ? window.getSelection().toString().trim() : '';
+      if (sel.length > 0) return;
+      openZoom(sec.id);
+    });
+
+    function closeZoom() {
+      try { syncZoomStateBack(); } catch (_) {}
+      activeZoomSecId = null;
+      const modal = document.getElementById('zoom-modal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+
+    /* =================================================================== */
+    /* SMARTBOARD IR TOUCH / PEN FALLBACK LAYER                            */
+    /* =================================================================== */
+    (function setupSmartboardTouchTap() {
+      let lastNativeClickAt = 0;
+      let lastSynthClickAt = 0;
+      let touchTap = null;
+      let penTap = null;
+
+      function scheduleTapFallback(tap, endX, endY) {
+        const upTime = Date.now();
+        const dist = Math.hypot(endX - tap.x, endY - tap.y);
+        const maxD = typeof tap.maxDist === 'number' ? tap.maxDist : dist;
+        if (dist <= 36 && maxD <= 45 && (upTime - tap.time) < 2500) {
+          setTimeout(() => {
+            if (lastNativeClickAt < upTime - 25 && tap.el && tap.el.isConnected) {
+              lastSynthClickAt = Date.now();
+              tap.el.click();
+            }
+          }, 80);
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.isTrusted) {
+          if (Date.now() - lastSynthClickAt < 450) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return;
+          }
+          lastNativeClickAt = Date.now();
+        }
+      }, true);
+
+      document.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) { touchTap = null; return; }
+        const tapEl = e.target.closest('button, input, label, [onclick], .ox-badge, h2, #academy-scene-strip, .opt-chip, .glitch-token, .arena-tile, .arena-choice-btn, .star-btn, .btn-reveal-one, #main-spread section[id^="sec-"]');
+        if (!tapEl) return;
+        const t = e.touches[0];
+        touchTap = { x: t.clientX, y: t.clientY, maxDist: 0, el: tapEl, time: Date.now() };
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (!touchTap || !e.touches || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const d = Math.hypot(t.clientX - touchTap.x, t.clientY - touchTap.y);
+        if (d > touchTap.maxDist) touchTap.maxDist = d;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (!touchTap) return;
+        const tap = touchTap;
+        touchTap = null;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        scheduleTapFallback(tap, t.clientX, t.clientY);
+      }, { passive: true });
+
+      document.addEventListener('touchcancel', () => { touchTap = null; }, { passive: true });
+
+      document.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'pen') return;
+        const tapEl = e.target.closest('button, input, label, [onclick], .ox-badge, h2, #academy-scene-strip, .opt-chip, .glitch-token, .arena-tile, .arena-choice-btn, .star-btn, .btn-reveal-one, #main-spread section[id^="sec-"]');
+        if (!tapEl) return;
+        penTap = { x: e.clientX, y: e.clientY, maxDist: 0, el: tapEl, time: Date.now() };
+      }, { passive: true });
+
+      document.addEventListener('pointerup', (e) => {
+        if (e.pointerType !== 'pen' || !penTap) return;
+        const tap = penTap;
+        penTap = null;
+        scheduleTapFallback(tap, e.clientX, e.clientY);
+      }, { passive: true });
+
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target.closest('input, textarea')) return;
+        if (e.target.closest('button, .ox-badge, h2, #academy-scene-strip, .opt-chip, .glitch-token, .arena-tile, .arena-choice-btn, .star-btn, #main-spread section[id^="sec-"]')) {
+          e.preventDefault();
+        }
+      });
+    })();
+
+    /* =================================================================== */
+    /* TWO-PAGE SPREAD vs. SINGLE-PAGE BOOK-LEAF VIEW + PARENT MESSAGING   */
+    /* =================================================================== */
+    let currentPageView = 'double';
+
+    function setPageViewMode(mode) {
+      currentPageView = mode;
+      const body = document.body;
+      const btnDouble = document.getElementById('btn-view-double');
+      const btnSingle = document.getElementById('btn-view-single');
+      const switcher = document.getElementById('single-page-switcher');
+      const btnLeft = document.getElementById('btn-subpage-left');
+      const btnRight = document.getElementById('btn-subpage-right');
+      const folioNum = document.getElementById('folio-page-num');
+      const folioNumRight = document.getElementById('folio-page-num-right');
+      const folioLabel = document.getElementById('folio-page-label');
+
+      body.classList.remove('view-single-mode', 'view-single-left', 'view-single-right');
+
+      if (mode === 'double') {
+        if (btnDouble) btnDouble.className = 'px-2 py-1 font-bold cursor-pointer bg-[#1D3347] text-[#E8AE38] transition';
+        if (btnSingle) btnSingle.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#DCE4EC] transition';
+        if (switcher) switcher.classList.add('hidden');
+        if (folioNum) folioNum.textContent = '09';
+        if (folioNumRight) {
+          folioNumRight.textContent = '10';
+          folioNumRight.classList.remove('hidden');
+        }
+        if (folioLabel) folioLabel.textContent = 'Unit 1: Beyond the Outer Rim • Pages 9–10';
+        return;
+      }
+
+      body.classList.add('view-single-mode', mode === 'left' ? 'view-single-left' : 'view-single-right');
+      if (btnDouble) btnDouble.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#DCE4EC] transition';
+      if (btnSingle) btnSingle.className = 'px-2 py-1 font-bold cursor-pointer bg-[#1D3347] text-[#E8AE38] transition';
+      if (switcher) switcher.classList.remove('hidden');
+      if (folioNumRight) folioNumRight.classList.add('hidden');
+
+      if (mode === 'left') {
+        if (btnLeft) btnLeft.className = 'px-2 py-1 font-bold cursor-pointer bg-[#C8922A] text-[#14181B] transition';
+        if (btnRight) btnRight.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#F5E7C4] transition';
+        if (folioNum) folioNum.textContent = '09';
+        if (folioLabel) folioLabel.textContent = 'Unit 1: Beyond the Outer Rim • Page 9: Planet Studio';
+        const leftSpread = document.querySelector('.left-spread');
+        if (leftSpread) leftSpread.scrollTop = 0;
+      } else {
+        if (btnLeft) btnLeft.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#F5E7C4] transition';
+        if (btnRight) btnRight.className = 'px-2 py-1 font-bold cursor-pointer bg-[#C8922A] text-[#14181B] transition';
+        if (folioNum) folioNum.textContent = '10';
+        if (folioLabel) folioLabel.textContent = 'Unit 1: Beyond the Outer Rim • Page 10: Quiz Arena';
+        const rightSpread = document.querySelector('.right-spread');
+        if (rightSpread) rightSpread.scrollTop = 0;
+      }
+    }
+
+    window.addEventListener('message', (e) => {
+      if (!e.data) return;
+      if (e.data.type === 'setPageView') setPageViewMode(e.data.mode);
+      else if (e.data.type === 'stopAllAudio') stopAllAudio();
+    });
+
+    function stepSinglePage(delta) {
+      if (currentPageView === 'left' && delta > 0) setPageViewMode('right');
+      else if (currentPageView === 'right' && delta < 0) setPageViewMode('left');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const zoomOpen = !document.getElementById('zoom-modal').classList.contains('hidden');
+      const tgOpen = !document.getElementById('teach-grammar-modal').classList.contains('hidden');
+      const dipOpen = !document.getElementById('diploma-modal').classList.contains('hidden');
+      if (e.key === 'Escape') {
+        if (dipOpen) closeDiplomaModal();
+        else if (tgOpen) closeTeachGrammar();
+        else if (zoomOpen) closeZoom();
+      } else if (tgOpen) {
+        if (e.key === 'ArrowRight') stepTeachGrammar(1);
+        else if (e.key === 'ArrowLeft') stepTeachGrammar(-1);
+      } else if (zoomOpen && document.activeElement.tagName !== 'INPUT') {
+        if (e.key === 'ArrowRight') stepZoom(1);
+        else if (e.key === 'ArrowLeft') stepZoom(-1);
+      } else if (!zoomOpen && !tgOpen && !dipOpen && currentPageView !== 'double' && document.activeElement.tagName !== 'INPUT') {
+        if (e.key === 'ArrowRight') stepSinglePage(1);
+        else if (e.key === 'ArrowLeft') stepSinglePage(-1);
+      }
+    });
+
+    // Initialize live studio hologram & dossier on load
+    renderPlanetStudio(document.getElementById('sec-planet-studio'));
+  </script>
+</body>
+</html>
