@@ -349,19 +349,26 @@
             </div>
           </div>
 
-          <!-- ATİLLA TEACHER COMMAND PLAQUE -->
-          <div class="bg-[#14181B]/95 border-2 border-[#E8AE38] rounded-xl p-3 shadow-lg">
-            <div class="text-center font-mono text-[10px] text-[#E8AE38] font-black tracking-widest uppercase mb-1.5">
-              ★ STARFLEET &amp; REBEL COMMAND INSTRUCTOR ★
-            </div>
-            <div class="bg-[#1D3347] border-l-4 border-r-4 border-[#E8AE38] py-2 px-3 rounded text-center">
-              <div contenteditable="true" spellcheck="false" class="font-black text-base xl:text-lg text-[#F7F3E8] tracking-wider">
-                ATİLLA TEACHER
+          <!-- ATİLLA TEACHER COMMAND PLAQUE + LIVE QR CODE -->
+          <div class="bg-[#14181B]/95 border-2 border-[#E8AE38] rounded-xl p-2.5 shadow-lg flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="text-center font-mono text-[9.5px] text-[#E8AE38] font-black tracking-widest uppercase mb-1">
+                ★ STARFLEET COMMAND INSTRUCTOR ★
               </div>
-              <div class="font-mono text-[10px] text-[#E8AE38] font-bold tracking-widest uppercase">
-                ENGLISH DEPARTMENT &bull; GRADE 7
+              <div class="bg-[#1D3347] border-l-4 border-r-4 border-[#E8AE38] py-1.5 px-2.5 rounded text-center">
+                <div contenteditable="true" spellcheck="false" class="font-black text-base xl:text-lg text-[#F7F3E8] tracking-wider">
+                  ATİLLA TEACHER
+                </div>
+                <div class="font-mono text-[9.5px] text-[#E8AE38] font-bold tracking-widest uppercase">
+                  ENGLISH DEPARTMENT &bull; GRADE 7
+                </div>
               </div>
             </div>
+
+            <button onclick="openQrModal()" title="Tap to enlarge &amp; download Digital Book QR Code" class="shrink-0 bg-white border-2 border-[#E8AE38] rounded-lg p-1 flex flex-col items-center cursor-pointer hover:scale-105 transition shadow-md">
+              <img src="beyond-the-outer-rim-7-LIVE-QR.png" alt="Scan Digital Book QR" class="w-[64px] h-[64px] block" />
+              <span class="font-mono text-[8px] font-black text-[#1D3347] tracking-wider uppercase leading-none mt-0.5">📱 SCAN BOOK</span>
+            </button>
           </div>
 
           <!-- 3 MATHEMATICALLY CONSTRAINED, ZERO-OVERFLOW SVG BADGES -->
@@ -501,12 +508,19 @@
             <div class="font-mono text-xs font-bold tracking-widest text-[#E8AE38] uppercase">Grade 7 English &bull; Unit 1 Student's Book</div>
             <h2 class="text-3xl font-black text-white m-0">BEYOND THE OUTER RIM 7</h2>
           </div>
-          <div class="my-4 rounded-xl overflow-hidden border-2 border-[#E8AE38] flex-1 bg-[#14181B]">
+          <div class="my-3 rounded-xl overflow-hidden border-2 border-[#E8AE38] flex-1 bg-[#14181B]">
             <img src="cover_1_rebel.jpg" alt="Beyond the Outer Rim 7 Cover" class="w-full h-full object-cover block" />
           </div>
-          <div class="flex items-center justify-between font-mono text-xs text-[#F7F3E8] border-t border-[#E8AE38]/50 pt-3">
-            <span class="font-bold text-[#E8AE38]">ATİLLA TEACHER</span>
-            <span>Interactive Z-Kitap &amp; QR Web Edition</span>
+          <div class="flex items-center justify-between gap-3 border-t border-[#E8AE38]/50 pt-3">
+            <div class="font-mono text-xs text-[#F7F3E8] space-y-1">
+              <div class="font-black text-base text-[#E8AE38]">ATİLLA TEACHER</div>
+              <div class="text-[11px] opacity-90">Interactive Z-Kitap &amp; Digital Audio Edition</div>
+              <div class="text-[10px] text-[#E8AE38]/90">atillaceviri.github.io/beyond-the-outer-rim-7</div>
+            </div>
+            <div class="bg-white border-2 border-[#E8AE38] rounded-lg p-1.5 flex flex-col items-center shrink-0 shadow">
+              <img src="beyond-the-outer-rim-7-LIVE-QR.png" alt="Scan Book QR" class="w-[78px] h-[78px] block" />
+              <span class="font-mono text-[8px] font-black text-[#1D3347] uppercase mt-0.5">📱 SCAN FOR AUDIO &amp; WEB</span>
+            </div>
           </div>
         </div>
       </section>
