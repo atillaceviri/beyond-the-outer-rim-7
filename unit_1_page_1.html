@@ -775,6 +775,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="mobile-book.css" />
 </head>
 <body class="paper-grain antialiased">
 
@@ -2001,6 +2002,7 @@
     }
 
     function openZoom(secId) {
+      if (window.innerWidth < 768) return;
       const idx = activityOrder.findIndex(a => a.id === secId);
       if (idx >= 0) openZoomByIndex(idx);
     }
@@ -2056,6 +2058,7 @@
     // Click anywhere on a Page 1 activity (including photos, empty dropzones, and text inputs) to open Fullscreen Focus Mode
     document.addEventListener('click', (e) => {
       if (e.target.closest('#zoom-modal, #transcript-modal, #teach-vocab-modal')) return;
+      if (window.innerWidth < 768) return;
       const sec = e.target.closest('#main-spread section[id^="sec-"]');
       if (!sec) return;
       const clickedTextInput = e.target.closest('input[type="text"], input:not([type])');
@@ -2120,6 +2123,7 @@
 
       // 1. Touch Events (captures IR touch jitter + hold even when browser fires pointercancel!)
       document.addEventListener('touchstart', (e) => {
+        if (window.innerWidth < 900) return;
         if (!e.touches || e.touches.length !== 1) { touchTap = null; return; }
         if (e.target.closest('.vocab-chip')) return;
         const tapEl = e.target.closest('button, input, label, [onclick], .vocab-dropzone, .tf-btn, .btn-reveal-one, #main-spread section[id^="sec-"]');
@@ -2136,6 +2140,7 @@
       }, { passive: true });
 
       document.addEventListener('touchend', (e) => {
+        if (window.innerWidth < 900) return;
         if (!touchTap) return;
         const tap = touchTap;
         touchTap = null;

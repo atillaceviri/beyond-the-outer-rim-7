@@ -456,6 +456,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="mobile-book.css" />
 </head>
 <body class="paper-grain antialiased">
 
@@ -2062,6 +2063,7 @@
     }
 
     function openZoom(secId) {
+      if (window.innerWidth < 768) return;
       const idx = activityOrder.findIndex(a => a.id === secId);
       if (idx >= 0) openZoomByIndex(idx);
     }
@@ -2127,6 +2129,7 @@
 
     document.addEventListener('click', (e) => {
       if (e.target.closest('#zoom-modal, #teach-vocab-modal, #teach-grammar-modal')) return;
+      if (window.innerWidth < 768) return;
       const sec = e.target.closest('#main-spread section[id^="sec-"]');
       if (!sec) return;
       const clickedTextInput = e.target.closest('input[type="text"], input:not([type])');
@@ -2190,6 +2193,7 @@
       }, true);
 
       document.addEventListener('touchstart', (e) => {
+        if (window.innerWidth < 900) return;
         if (!e.touches || e.touches.length !== 1) { touchTap = null; return; }
         const tapEl = e.target.closest('button, input, label, [onclick], .ox-badge, h2, #galactic-records-strip, .grammar-focus-box, #sector7-logs, .match-card, .tf-btn, .btn-reveal-one, #main-spread section[id^="sec-"]');
         if (!tapEl) return;
@@ -2205,6 +2209,7 @@
       }, { passive: true });
 
       document.addEventListener('touchend', (e) => {
+        if (window.innerWidth < 900) return;
         if (!touchTap) return;
         const tap = touchTap;
         touchTap = null;

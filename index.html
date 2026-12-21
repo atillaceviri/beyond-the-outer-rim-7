@@ -170,6 +170,9 @@
     }
 
     @media (max-width: 1023px) {
+      button, .hotspot-btn, [onclick] {
+        touch-action: manipulation !important;
+      }
       .app-shell {
         width: 100%;
         height: auto;
@@ -195,20 +198,131 @@
         height: 82dvh !important;
         min-height: 580px;
       }
-      #view-smartboard .hotspot-btn {
-        font-size: 8.5px !important;
-        padding: 2px 5px !important;
+      .curl-handle {
+        display: none !important;
       }
-      #view-smartboard .hotspot-btn > span:first-child {
-        width: 15px !important;
-        height: 15px !important;
-        font-size: 8.5px !important;
+    }
+
+    @media (max-width: 767px) {
+      html, body {
+        max-width: 100vw;
+        overflow-x: hidden !important;
+      }
+      .app-shell {
+        padding: 0 0 58px 0 !important;
+        gap: 0 !important;
+        min-height: 100dvh !important;
+        height: auto !important;
+      }
+      .app-shell > nav {
+        border-radius: 0 !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+        border-top: 0 !important;
+        padding: 6px 10px !important;
+        min-height: 46px;
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+        position: sticky;
+        top: 0;
+        z-index: 45;
+      }
+      #view-smartboard {
+        border: 0 !important;
+        border-radius: 0 !important;
+        padding: 10px 10px 16px !important;
+        box-shadow: none !important;
+      }
+      #view-smartboard .grid.grid-cols-12 {
+        gap: 12px !important;
       }
       #view-smartboard img[src="cover_1_rebel.jpg"] {
         min-height: 220px !important;
+        aspect-ratio: 16 / 10;
+        height: auto !important;
       }
-      .curl-handle {
+      #view-smartboard .hotspot-btn {
+        padding: 0 !important;
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 999px !important;
+        justify-content: center !important;
+        align-items: center !important;
+      }
+      #view-smartboard .hotspot-btn > span:first-child {
+        margin-right: 0 !important;
+        width: 22px !important;
+        height: 22px !important;
+        font-size: 11px !important;
+      }
+      #view-smartboard .hotspot-btn .pin-label,
+      #view-smartboard .hotspot-btn > span:nth-child(3) {
         display: none !important;
+      }
+
+      /* Fixed crisp single-row mobile bottom tab bar */
+      .app-shell > footer {
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        z-index: 50 !important;
+        border-radius: 0 !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+        border-bottom: 0 !important;
+        padding: 5px 6px calc(5px + env(safe-area-inset-bottom, 0px)) !important;
+        min-height: 50px;
+        gap: 0 !important;
+      }
+      .app-shell > footer > div:last-child {
+        display: grid !important;
+        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+        gap: 4px !important;
+        width: 100% !important;
+      }
+      .app-shell > footer button {
+        padding: 7px 2px !important;
+        font-size: 10.5px !important;
+        line-height: 1.1 !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        border-radius: 7px !important;
+      }
+
+      /* ZERO double scrolling when a book page is open on phone */
+      body.mobile-page-active,
+      body.mobile-page-active html {
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
+      }
+      body.mobile-page-active .app-shell {
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
+        padding: 0 0 calc(50px + env(safe-area-inset-bottom, 0px)) 0 !important;
+      }
+      body.mobile-page-active #book-stage-wrapper {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        height: auto !important;
+        overflow: hidden !important;
+      }
+      body.mobile-page-active #view-page-frame,
+      body.mobile-page-active #view-page-frame-2,
+      body.mobile-page-active #view-page-frame-3,
+      body.mobile-page-active #view-page-frame-4,
+      body.mobile-page-active #view-page-frame-5 {
+        position: absolute !important;
+        inset: 0 !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
       }
     }
 
@@ -252,45 +366,50 @@
     <!-- 1. TOP SMARTBOARD CONTROL BAR (Edge-to-Edge)                      -->
     <!-- ================================================================= -->
     <nav class="no-print w-full px-3.5 py-2 rounded-xl bg-[#14181B] text-[#F7F3E8] border-2 border-[#E8AE38] flex flex-wrap items-center justify-between gap-2 text-xs shrink-0 shadow-md">
-      <div class="flex items-center gap-2.5">
-        <span class="px-2.5 py-1 rounded bg-[#D95326] text-white font-mono font-black tracking-wider">
-          🖥️ INTERACTIVE SMARTBOARD
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="px-2.5 py-1 rounded bg-[#D95326] text-white font-mono font-black tracking-wider whitespace-nowrap">
+          <span class="hidden md:inline">🖥️ INTERACTIVE SMARTBOARD</span>
+          <span class="md:hidden">🚀 OUTER RIM 7</span>
         </span>
+        <span id="mobile-page-pill" class="hidden md:hidden font-mono text-[11px] font-bold text-[#E8AE38] whitespace-nowrap truncate"></span>
         <span id="app-header-subtitle" class="font-mono text-[#E8AE38] font-bold hidden xl:inline">
           BEYOND THE OUTER RIM 7 • STARFLEET EDITION • ATİLLA TEACHER
         </span>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5">
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
         <div id="cover-controls" class="flex flex-wrap items-center gap-1.5">
-          <button onclick="switchMode('smartboard')" id="btn-mode-sb" class="px-3 py-1 rounded-lg font-mono font-black bg-[#E8AE38] text-[#14181B] cursor-pointer">
+          <button onclick="switchMode('smartboard')" id="btn-mode-sb" class="hidden md:inline-flex items-center px-3 py-1 rounded-lg font-mono font-black bg-[#E8AE38] text-[#14181B] cursor-pointer">
             🖥️ 16:9 Smartboard View
           </button>
-          <button onclick="switchMode('a4')" id="btn-mode-a4" class="px-3 py-1 rounded-lg font-mono font-bold bg-[#294863] text-[#F7F3E8] border border-[#E8AE38]/40 hover:bg-[#365D7D] cursor-pointer">
+          <button onclick="switchMode('a4')" id="btn-mode-a4" class="hidden md:inline-flex items-center px-3 py-1 rounded-lg font-mono font-bold bg-[#294863] text-[#F7F3E8] border border-[#E8AE38]/40 hover:bg-[#365D7D] cursor-pointer">
             📕 A4 Book Cover
           </button>
-          <button onclick="togglePinQuiz()" class="px-3 py-1 rounded-lg font-mono font-bold bg-[#294863] text-[#F7F3E8] border border-white/20 hover:bg-[#365D7D] cursor-pointer">
+          <button onclick="togglePinQuiz()" class="hidden md:inline-flex items-center px-3 py-1 rounded-lg font-mono font-bold bg-[#294863] text-[#F7F3E8] border border-white/20 hover:bg-[#365D7D] cursor-pointer">
             ❓ Word Pins: <span id="pin-state-txt" class="text-[#E8AE38]">On</span>
           </button>
-          <button onclick="speakLog()" class="px-3 py-1 rounded-lg font-mono font-bold bg-[#3F6A4E] text-white hover:opacity-90 cursor-pointer">
-            🔊 Captain's Log
+          <button onclick="speakLog()" class="px-2.5 md:px-3 py-1 rounded-lg font-mono font-bold bg-[#3F6A4E] text-white hover:opacity-90 cursor-pointer whitespace-nowrap">
+            <span class="hidden md:inline">🔊 Captain's Log</span>
+            <span class="md:hidden">🔊 Log</span>
           </button>
-          <button onclick="window.print()" class="px-3 py-1 rounded-lg font-mono font-bold bg-[#365D7D] text-white hover:opacity-90 cursor-pointer">
+          <button onclick="window.print()" class="hidden md:inline-flex items-center px-3 py-1 rounded-lg font-mono font-bold bg-[#365D7D] text-white hover:opacity-90 cursor-pointer">
             🖨️ Print A4
           </button>
         </div>
         <div id="page-controls" class="hidden flex flex-wrap items-center gap-1.5">
-          <button onclick="openAppPage(0)" class="px-3 py-1 rounded-lg font-mono font-black bg-[#294863] text-[#E8AE38] border border-[#E8AE38] hover:bg-[#365D7D] cursor-pointer">
-            ← Back to Cover
+          <button onclick="openAppPage(0)" class="px-2.5 md:px-3 py-1 rounded-lg font-mono font-black bg-[#294863] text-[#E8AE38] border border-[#E8AE38] hover:bg-[#365D7D] cursor-pointer whitespace-nowrap">
+            <span class="hidden md:inline">← Back to Cover</span>
+            <span class="md:hidden">← Cover</span>
           </button>
         </div>
-        <button onclick="openQrModal()" class="px-3 py-1 rounded-lg font-mono font-bold bg-[#1D3347] text-[#E8AE38] border border-[#E8AE38] hover:bg-[#294863] cursor-pointer">
-          📱 QR Share
+        <button onclick="openQrModal()" class="px-2.5 md:px-3 py-1 rounded-lg font-mono font-bold bg-[#1D3347] text-[#E8AE38] border border-[#E8AE38] hover:bg-[#294863] cursor-pointer whitespace-nowrap">
+          <span class="hidden md:inline">📱 QR Share</span>
+          <span class="md:hidden">📱 QR</span>
         </button>
-        <button onclick="toggleFullScreen()" class="px-3 py-1 rounded-lg font-mono font-bold bg-[#D95326] text-white hover:opacity-90 cursor-pointer">
+        <button onclick="toggleFullScreen()" class="hidden md:inline-flex items-center px-3 py-1 rounded-lg font-mono font-bold bg-[#D95326] text-white hover:opacity-90 cursor-pointer">
           ⛶ Fullscreen
         </button>
-        <a href="qr-poster.html" class="px-2.5 py-1 rounded-lg font-mono font-bold bg-[#3F6A4E] text-white border border-[#E8AE38]/60 hover:opacity-90 no-underline inline-flex items-center">
+        <a href="qr-poster.html" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-lg font-mono font-bold bg-[#3F6A4E] text-white border border-[#E8AE38]/60 hover:opacity-90 no-underline">
           🖨️ QR Poster
         </a>
       </div>
@@ -475,6 +594,16 @@
             </button>
           </div>
 
+          <!-- Mobile Quick-Tap Scene Word Pills (Zero colliding labels on phones!) -->
+          <div class="grid grid-cols-2 gap-1.5 md:hidden font-mono text-[10.5px] shrink-0">
+            <button onclick="selectHotspot(1)" class="px-2 py-1.5 rounded-lg bg-[#294863] text-[#F7F3E8] border border-[#E8AE38]/60 font-bold text-left truncate cursor-pointer">① binary suns 🔊</button>
+            <button onclick="selectHotspot(2)" class="px-2 py-1.5 rounded-lg bg-[#294863] text-[#F7F3E8] border border-[#365D7D] font-bold text-left truncate cursor-pointer">② exploration cruiser 🔊</button>
+            <button onclick="selectHotspot(3)" class="px-2 py-1.5 rounded-lg bg-[#294863] text-[#F7F3E8] border border-[#E8AE38]/60 font-bold text-left truncate cursor-pointer">③ planetary outpost 🔊</button>
+            <button onclick="selectHotspot(4)" class="px-2 py-1.5 rounded-lg bg-[#294863] text-[#F7F3E8] border border-[#D95326]/80 font-bold text-left truncate cursor-pointer">④ docked freighter 🔊</button>
+            <button onclick="selectHotspot(5)" class="px-2 py-1.5 rounded-lg bg-[#294863] text-[#F7F3E8] border border-[#365D7D] font-bold text-left truncate cursor-pointer">⑤ subspace scanner 🔊</button>
+            <button onclick="selectHotspot(6)" class="px-2 py-1.5 rounded-lg bg-[#294863] text-[#F7F3E8] border border-[#D95326]/80 font-bold text-left truncate cursor-pointer">⑥ astromech droid 🔊</button>
+          </div>
+
           <!-- Bottom Smartboard Voice Readout Card -->
           <div class="bg-[#1D3347] border-l-8 border-[#E8AE38] p-2.5 rounded-r-lg flex items-center justify-between gap-3 text-xs shrink-0">
             <div class="space-y-0.5 flex-1">
@@ -561,27 +690,27 @@
     <!-- 3. BOTTOM 10-PAGE SMARTBOARD NAVIGATION BAR (Edge-to-Edge)        -->
     <!-- ================================================================= -->
     <footer class="no-print w-full px-3.5 py-2 rounded-xl bg-[#14181B] text-[#F7F3E8] border-2 border-[#365D7D] flex flex-wrap items-center justify-between gap-2 text-xs shrink-0 shadow-md">
-      <div class="font-mono font-bold text-[#E8AE38] flex items-center gap-1.5">
+      <div class="font-mono font-bold text-[#E8AE38] hidden md:flex items-center gap-1.5">
         <span>📚 UNIT PAGES (10 PAGES):</span>
       </div>
       <div class="flex flex-wrap items-center gap-1 font-mono">
         <button id="nav-page-0" onclick="openAppPage(0)" class="px-2.5 py-1 rounded bg-[#D95326] text-white font-black ring-2 ring-[#E8AE38] cursor-pointer">
-          1. Cover ✓
+          <span class="hidden md:inline">1. Cover ✓</span><span class="md:hidden">Cover</span>
         </button>
         <button id="nav-page-1" onclick="openAppPage(1)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
-          2. Pages 1–2: First Contact ✓
+          <span class="hidden md:inline">2. Pages 1–2: First Contact ✓</span><span class="md:hidden">P1–2</span>
         </button>
         <button id="nav-page-2" onclick="openAppPage(2)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
-          3. Pages 3–4: Planetary Duel ✓
+          <span class="hidden md:inline">3. Pages 3–4: Planetary Duel ✓</span><span class="md:hidden">P3–4</span>
         </button>
         <button id="nav-page-3" onclick="openAppPage(3)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
-          4. Pages 5–6: Sector 7 ✓
+          <span class="hidden md:inline">4. Pages 5–6: Sector 7 ✓</span><span class="md:hidden">P5–6</span>
         </button>
         <button id="nav-page-4" onclick="openAppPage(4)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
-          5. Pages 7–8: Future &amp; Bridge ✓
+          <span class="hidden md:inline">5. Pages 7–8: Future &amp; Bridge ✓</span><span class="md:hidden">P7–8</span>
         </button>
         <button id="nav-page-5" onclick="openAppPage(5)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
-          6. Pages 9–10: Project &amp; Arena ✓
+          <span class="hidden md:inline">6. Pages 9–10: Project &amp; Arena ✓</span><span class="md:hidden">P9–10</span>
         </button>
       </div>
     </footer>
@@ -592,7 +721,7 @@
   <!-- QR CODE SHARE MODAL (GITHUB PAGES LIVE QR & DEEP LINKS)             -->
   <!-- =================================================================== -->
   <div id="qr-modal" class="no-print hidden fixed inset-0 z-50 bg-[#0E1822]/95 flex items-center justify-center p-4" style="display: none;">
-    <div class="max-w-lg w-full bg-[#FDFCF9] text-[#1D3347] border-4 border-[#1D3347] outline outline-2 outline-[#E8AE38] rounded-2xl p-5 shadow-2xl space-y-3.5">
+    <div class="max-w-lg w-full max-h-[92dvh] overflow-y-auto bg-[#FDFCF9] text-[#1D3347] border-4 border-[#1D3347] outline outline-2 outline-[#E8AE38] rounded-2xl p-5 shadow-2xl space-y-3.5">
       <div class="flex items-center justify-between border-b border-[#CFD8E0] pb-2.5">
         <div>
           <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#D95326]">Student &amp; Parent Access</div>
@@ -884,6 +1013,18 @@
 
       currentPageIndex = pageIndex;
       document.body.classList.remove('a4-mode');
+      document.body.classList.toggle('mobile-page-active', pageIndex > 0);
+      const mobPill = document.getElementById('mobile-page-pill');
+      const mobLabels = { 1: 'P1–2 • First Contact', 2: 'P3–4 • Planetary Duel', 3: 'P5–6 • Sector 7', 4: 'P7–8 • Future & Bridge', 5: 'P9–10 • Project' };
+      if (mobPill) {
+        if (pageIndex > 0 && mobLabels[pageIndex]) {
+          mobPill.textContent = mobLabels[pageIndex];
+          mobPill.classList.remove('hidden');
+        } else {
+          mobPill.textContent = '';
+          mobPill.classList.add('hidden');
+        }
+      }
       sb.style.clipPath = '';
       if (pageFrame1) pageFrame1.style.clipPath = '';
       if (pageFrame2) pageFrame2.style.clipPath = '';

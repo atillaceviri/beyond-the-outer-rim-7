@@ -1,0 +1,640 @@
+/* =====================================================================
+ * mobile-book.css — Mobile Phone Responsive Layer (<= 767px ONLY)
+ * Beyond the Outer Rim 7 • Atilla Teacher
+ * Zero effect on desktop / smartboard (>= 768px / 1024px) layouts.
+ * ===================================================================== */
+@media (max-width: 767px) {
+  html, body {
+    height: auto !important;
+    min-height: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .zbook-shell {
+    height: auto !important;
+    min-height: 100% !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    padding: 8px 10px 22px !important;
+    gap: 10px !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Native smooth vertical scrolling — never trap touch drags! */
+  button,
+  [onclick],
+  .ox-badge,
+  h2,
+  .btn-fs-trigger,
+  .btn-reveal-one,
+  .tf-btn,
+  .vocab-dropzone,
+  .diagram-callout,
+  .diagram-lens,
+  .sort-box,
+  .vocab-photo-wrap,
+  .puppet-card,
+  .puppet-choice-btn,
+  .puppet-adj-chip,
+  .puppet-nav-btn,
+  .puppet-roster-dot,
+  label,
+  #main-spread section[id^="sec-"],
+  #duel-planet-strip,
+  #galactic-records-strip,
+  #sector7-logs {
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: rgba(200, 146, 42, 0.22);
+  }
+
+  /* Comfortable, no-auto-zoom inputs on iOS/Android */
+  input[type="text"],
+  input[type="url"],
+  input:not([type]),
+  textarea,
+  .smart-input {
+    font-size: 16px !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Single-column spread flow */
+  #main-spread,
+  .spread-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    overflow-x: hidden !important;
+  }
+  .spread-grid::after {
+    display: none !important;
+  }
+
+  .left-spread,
+  .right-spread {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    border: none !important;
+    gap: 14px !important;
+    overflow: visible !important;
+    overflow-x: hidden !important;
+    box-shadow: none !important;
+  }
+
+  .right-spread {
+    padding-top: 12px !important;
+    border-top: 2px dashed rgba(29, 51, 71, 0.28) !important;
+  }
+
+  /* Hide desktop-only controls inside pages */
+  .btn-fs-trigger,
+  #single-page-switcher,
+  button[onclick*="window.print"],
+  button[onclick*="print()"],
+  .single-side-btn {
+    display: none !important;
+  }
+  /* Hide the Two Pages | Single Page segmented toggle wrapper */
+  header > div:last-child > div:has(#btn-view-double),
+  header > div:last-child > div:has(#btn-view-single),
+  #btn-view-double,
+  #btn-view-single {
+    display: none !important;
+  }
+
+  /* Compact inner page running header */
+  .zbook-shell > header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    padding: 4px 0 8px !important;
+  }
+  .zbook-shell > header > div:first-child {
+    font-size: 11.5px !important;
+    gap: 4px 6px !important;
+    line-height: 1.25 !important;
+  }
+  .zbook-shell > header > div:last-child {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+    width: 100% !important;
+  }
+  .zbook-shell > header > div:last-child button,
+  .zbook-shell > header > div:last-child a {
+    min-height: 30px !important;
+    padding: 4px 9px !important;
+    font-size: 11px !important;
+  }
+
+  /* Compact inner page footer */
+  .zbook-shell > footer {
+    padding: 8px 0 2px !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    font-size: 10.5px !important;
+  }
+
+  /* Prevent horizontal overflow on sections & cards */
+  section,
+  #main-spread section[id^="sec-"],
+  .left-spread > *,
+  .right-spread > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  section {
+    overflow-x: hidden !important;
+  }
+
+  /* Disable desktop hover outline on touch */
+  #main-spread section[id^="sec-"]:hover,
+  #duel-planet-strip:hover,
+  #galactic-records-strip:hover,
+  #sector7-logs:hover {
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* Lesson title banners stack nicely */
+  .left-spread > .grid-cols-12,
+  .right-spread > .grid-cols-12,
+  .left-spread > div:first-child,
+  .right-spread > div:first-child {
+    max-width: 100% !important;
+  }
+  .left-spread > div.grid,
+  .right-spread > div.grid,
+  .lesson-banner {
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+  }
+  h1,
+  .page-title {
+    font-size: 20px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Stack EVERY activity header cleanly (fixes 1-word-per-line squishing!) */
+  section > div:first-child {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+  }
+  section > div:first-child > div:first-child {
+    width: 100% !important;
+    min-width: 0 !important;
+    align-items: flex-start !important;
+  }
+  section > div:first-child > div:first-child > div:last-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+  section > div:first-child > .no-print {
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+  }
+  section > div:first-child > .no-print button {
+    min-height: 30px !important;
+    padding: 4px 9px !important;
+    font-size: 11px !important;
+    line-height: 1.15 !important;
+  }
+
+  section h2,
+  section .sec-instruction {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    word-break: break-word !important;
+  }
+  section h2 {
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+  }
+  section .sec-instruction {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+  }
+  .ox-badge {
+    width: 34px !important;
+    height: 34px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* General grid resets inside sections */
+  section .grid-cols-12,
+  section .grid-cols-4,
+  section .grid-cols-3,
+  section .grid-cols-2,
+  section .grid-cols-6 {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  section .col-span-1,
+  section .col-span-2,
+  section .col-span-3,
+  section .col-span-4,
+  section .col-span-5,
+  section .col-span-6,
+  section .col-span-7,
+  section .col-span-8,
+  section .col-span-9,
+  section .col-span-10,
+  section .col-span-11,
+  section .col-span-12 {
+    min-width: 0 !important;
+  }
+
+  /* Make text wrap cleanly everywhere inside flex/grid items */
+  .qa-item {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    align-items: center !important;
+  }
+  .qa-item > span {
+    flex: 1 1 200px !important;
+    min-width: 0 !important;
+    line-height: 1.45 !important;
+  }
+  .btn-reveal-one {
+    min-width: 28px !important;
+    min-height: 28px !important;
+    font-size: 12px !important;
+  }
+
+  /* =================================================================== */
+  /* PAGES 1–2 (unit_1_page_1.html)                                      */
+  /* =================================================================== */
+  #sec-vocab .grid-cols-6,
+  #sec-vocab .vocab-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  #sec-vocab .vocab-chip {
+    min-height: 32px !important;
+    font-size: 12.5px !important;
+    padding: 5px 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: normal !important;
+  }
+  #sec-vocab .vocab-dropzone {
+    min-height: 30px !important;
+    font-size: 12px !important;
+  }
+  #sec-vocab .vocab-photo-wrap,
+  #sec-vocab .vocab-card img {
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+    object-fit: cover !important;
+  }
+  #sec-listening .grid-cols-2,
+  #sec-listening .grid-cols-12,
+  #sec-writing .grid-cols-2,
+  #sec-writing .grid-cols-12,
+  #sec-reading .grid-cols-2,
+  #sec-reading .grid-cols-12 {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  #sec-listening .grid-cols-12 > *,
+  #sec-writing .grid-cols-12 > *,
+  #sec-reading .grid-cols-12 > * {
+    grid-column: 1 / -1 !important;
+  }
+  #sec-listening .listening-card,
+  #sec-writing .cadet-card {
+    padding: 10px !important;
+  }
+  .tf-btn {
+    padding: 4px 10px !important;
+    min-height: 30px !important;
+    font-size: 12px !important;
+  }
+
+  /* =================================================================== */
+  /* PAGES 3–4 (unit_1_page_2.html)                                      */
+  /* =================================================================== */
+  #sec-hangar-vocab .grid-cols-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  #sec-hangar-vocab .vocab-chip {
+    font-size: 11.5px !important;
+    padding: 5px 4px !important;
+    min-height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  /* Reflow absolute space diagram into crisp 2-col visual card grid */
+  #sec-hangar-vocab .diagram-stage {
+    height: auto !important;
+    min-height: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    padding: 8px !important;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+  #sec-hangar-vocab .diagram-stage > svg,
+  #sec-hangar-vocab .diagram-bg-ship,
+  #sec-hangar-vocab .diagram-lines {
+    display: none !important;
+  }
+  #sec-hangar-vocab .diagram-callout {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 5px !important;
+    gap: 4px !important;
+  }
+  #sec-hangar-vocab .diagram-lens {
+    height: 82px !important;
+    width: 100% !important;
+  }
+  #sec-hangar-vocab .diagram-callout .vocab-dropzone {
+    min-height: 28px !important;
+    font-size: 11.5px !important;
+  }
+  #sec-hangar-vocab .diagram-callout .btn-reveal-one {
+    height: 26px !important;
+    padding: 0 6px !important;
+  }
+
+  #sec-classify .grid-cols-2,
+  #sec-classify .grid-cols-3,
+  #duel-planet-strip .grid-cols-2,
+  #duel-planet-strip .grid-cols-3,
+  .comp-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  #duel-planet-strip .duel-photo-box {
+    height: 112px !important;
+  }
+  #sec-classify .sort-box {
+    min-height: 76px !important;
+    padding: 8px !important;
+  }
+  #sec-classify .sort-chip {
+    font-size: 12.5px !important;
+    padding: 5px 10px !important;
+  }
+
+  /* Page 4 Activity 4 — Stick Puppet Showdown */
+  .puppet-stage {
+    padding: 8px !important;
+    gap: 8px !important;
+  }
+  .puppet-topbar {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .puppet-roster {
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    gap: 4px !important;
+    width: 100% !important;
+  }
+  .puppet-roster-dot {
+    font-size: 10px !important;
+    padding: 3px 6px !important;
+  }
+  .puppet-roster-dot .stick-swatch {
+    width: 8px !important;
+    height: 8px !important;
+  }
+  .puppet-arena {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .puppet-center {
+    grid-column: 1 / -1 !important;
+    order: -1 !important;
+    padding: 4px 2px !important;
+    gap: 6px !important;
+  }
+  .puppet-clue-text {
+    font-size: 14px !important;
+  }
+  .puppet-choice-btn {
+    font-size: 13px !important;
+    padding: 6px 14px !important;
+    min-height: 34px !important;
+  }
+  .puppet-adj-chip {
+    font-size: 11.5px !important;
+    padding: 4px 9px !important;
+  }
+  .puppet-card {
+    padding: 8px 6px 10px !important;
+    gap: 4px !important;
+  }
+  .puppet-svg-wrap svg {
+    width: 54px !important;
+    height: 54px !important;
+  }
+  .puppet-stick-mini {
+    width: 12px !important;
+    height: 14px !important;
+  }
+  .puppet-name {
+    font-size: 13px !important;
+    white-space: normal !important;
+  }
+  .puppet-stick-label {
+    font-size: 10px !important;
+    padding: 1px 7px !important;
+  }
+  .puppet-status-bar {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    font-size: 12.5px !important;
+    padding: 6px 8px !important;
+  }
+  .puppet-status-bar > span {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    flex: 1 1 180px !important;
+  }
+
+  /* =================================================================== */
+  /* PAGES 5–6 (unit_1_page_3.html)                                      */
+  /* =================================================================== */
+  #galactic-records-strip .grid-cols-3,
+  #galactic-records-strip .grid-cols-2,
+  .grammar-focus-box .grid-cols-3,
+  .grammar-focus-box .grid-cols-2,
+  #sec-super-builder .grid-cols-2,
+  #sec-super-builder .grid-cols-3,
+  #sec-past-hunt .grid-cols-2,
+  #sec-sector-read .grid-cols-2,
+  #sec-sector-read .grid-cols-3,
+  #sector7-logs .grid-cols-2,
+  #sector7-logs .grid-cols-3 {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  #sec-super-match .grid-cols-2,
+  #sec-super-match .match-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  #sec-super-match .match-btn,
+  #sec-super-match button {
+    white-space: normal !important;
+    word-break: break-word !important;
+    text-align: left !important;
+  }
+  #sec-past-hunt .grid-cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  #sec-sector-read * {
+    max-width: 100% !important;
+    word-break: break-word !important;
+  }
+
+  /* =================================================================== */
+  /* PAGES 7–8 (unit_1_page_4.html)                                      */
+  /* =================================================================== */
+  .left-spread .grid-cols-2,
+  .right-spread .grid-cols-2,
+  .left-spread .grid-cols-3,
+  .right-spread .grid-cols-3,
+  #sec-word-scramble .grid-cols-2,
+  #sec-crystal-ball .grid-cols-2,
+  #sec-crystal-ball .grid-cols-3,
+  #sec-bridge-radar .grid-cols-2,
+  #sec-bridge-radar .grid-cols-3,
+  #sec-bridge-roleplay .grid-cols-2,
+  #sec-bridge-roleplay .grid-cols-3 {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  #sec-word-scramble .flex,
+  #sec-crystal-ball .flex,
+  #sec-bridge-radar .flex,
+  #sec-bridge-roleplay .flex {
+    flex-wrap: wrap !important;
+  }
+  #sec-word-scramble .scramble-row,
+  #sec-bridge-radar .radar-card,
+  #sec-bridge-radar .radar-slot,
+  #sec-bridge-roleplay .rp-line {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    word-break: break-word !important;
+  }
+  #sec-word-scramble button,
+  #sec-bridge-radar button,
+  #sec-crystal-ball button,
+  #sec-bridge-roleplay button {
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+
+  /* =================================================================== */
+  /* PAGES 9–10 (unit_1_page_5.html)                                     */
+  /* =================================================================== */
+  #sec-planet-studio .grid-cols-12,
+  #sec-planet-studio .grid-cols-2,
+  #sec-planet-studio .grid-cols-3,
+  #sec-bug-hunter .grid-cols-2,
+  #sec-cando-diploma .grid-cols-2 {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  #sec-planet-studio .grid-cols-12 > * {
+    grid-column: 1 / -1 !important;
+  }
+  #sec-planet-studio .flex,
+  #sec-bug-hunter .flex,
+  #sec-academy-jeopardy .flex,
+  #sec-cando-diploma .flex {
+    flex-wrap: wrap !important;
+  }
+  #sec-bug-hunter .glitch-line,
+  #sec-bug-hunter .glitch-tokens {
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+  }
+  #sec-academy-jeopardy .grid-cols-3 {
+    gap: 5px !important;
+  }
+  #sec-academy-jeopardy button {
+    font-size: 11px !important;
+    padding: 6px 4px !important;
+    word-break: break-word !important;
+    white-space: normal !important;
+  }
+
+  /* =================================================================== */
+  /* MODALS ON MOBILE                                                    */
+  /* =================================================================== */
+  #teach-vocab-modal,
+  #teach-grammar-modal,
+  #transcript-modal,
+  #diploma-modal,
+  #zoom-modal {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  #teach-vocab-modal > div,
+  #teach-grammar-modal > div,
+  #transcript-modal > div,
+  #diploma-modal > div {
+    max-width: 100% !important;
+    padding: 10px 12px !important;
+  }
+  #teach-vocab-modal .grid-cols-12,
+  #teach-vocab-modal .grid-cols-2,
+  #teach-grammar-modal .grid-cols-12,
+  #teach-grammar-modal .grid-cols-2,
+  #teach-grammar-modal .grid-cols-3 {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  #teach-vocab-modal .grid-cols-12 > *,
+  #teach-grammar-modal .grid-cols-12 > * {
+    grid-column: 1 / -1 !important;
+  }
+  #teach-vocab-modal img,
+  #teach-grammar-modal img {
+    max-height: 220px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+  }
+}

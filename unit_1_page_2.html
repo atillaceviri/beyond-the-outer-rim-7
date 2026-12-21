@@ -959,6 +959,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="mobile-book.css" />
 </head>
 <body class="paper-grain antialiased">
 
@@ -3391,6 +3392,7 @@
     }
 
     function openZoom(secId) {
+      if (window.innerWidth < 768) return;
       const idx = activityOrder.findIndex(a => a.id === secId);
       if (idx >= 0) openZoomByIndex(idx);
     }
@@ -3454,6 +3456,7 @@
 
     document.addEventListener('click', (e) => {
       if (e.target.closest('#zoom-modal, #teach-vocab-modal, #teach-grammar-modal')) return;
+      if (window.innerWidth < 768) return;
       const sec = e.target.closest('#main-spread section[id^="sec-"]');
       if (!sec) return;
       const clickedTextInput = e.target.closest('input[type="text"], input:not([type])');
@@ -3517,6 +3520,7 @@
       }, true);
 
       document.addEventListener('touchstart', (e) => {
+        if (window.innerWidth < 900) return;
         if (!e.touches || e.touches.length !== 1) { touchTap = null; return; }
         if (e.target.closest('.vocab-chip, .sort-chip')) return;
         const tapEl = e.target.closest('button, input, label, [onclick], .ox-badge, h2, #duel-planet-strip, .grammar-focus-box, .vocab-dropzone, .diagram-lens, .sort-box, .tf-btn, .btn-reveal-one, .puppet-card, .puppet-choice-btn, .puppet-adj-chip, .puppet-nav-btn, .puppet-roster-dot, #main-spread section[id^="sec-"]');
@@ -3533,6 +3537,7 @@
       }, { passive: true });
 
       document.addEventListener('touchend', (e) => {
+        if (window.innerWidth < 900) return;
         if (!touchTap) return;
         const tap = touchTap;
         touchTap = null;

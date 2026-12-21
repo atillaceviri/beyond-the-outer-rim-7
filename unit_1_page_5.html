@@ -396,6 +396,7 @@
       @page { size: A4 portrait; margin: 8mm; }
     }
   </style>
+  <link rel="stylesheet" href="mobile-book.css" />
 </head>
 <body class="paper-grain antialiased">
 
@@ -1866,6 +1867,7 @@
     }
 
     function openZoom(secId) {
+      if (window.innerWidth < 768) return;
       const idx = activityOrder.findIndex(a => a.id === secId);
       if (idx >= 0) openZoomByIndex(idx);
     }
@@ -1928,6 +1930,7 @@
 
     document.addEventListener('click', (e) => {
       if (e.target.closest('#zoom-modal, #teach-grammar-modal, #diploma-modal')) return;
+      if (window.innerWidth < 768) return;
       const sec = e.target.closest('#main-spread section[id^="sec-"]');
       if (!sec) return;
       if (e.target.closest('button, input, select, textarea, label, a, .opt-chip, .glitch-token, .arena-tile, .arena-choice-btn, .star-btn, .btn-reveal-one, [onclick]')) return;
@@ -1979,6 +1982,7 @@
       }, true);
 
       document.addEventListener('touchstart', (e) => {
+        if (window.innerWidth < 900) return;
         if (!e.touches || e.touches.length !== 1) { touchTap = null; return; }
         const tapEl = e.target.closest('button, input, label, [onclick], .ox-badge, h2, #academy-scene-strip, .opt-chip, .glitch-token, .arena-tile, .arena-choice-btn, .star-btn, .btn-reveal-one, #main-spread section[id^="sec-"]');
         if (!tapEl) return;
@@ -1994,6 +1998,7 @@
       }, { passive: true });
 
       document.addEventListener('touchend', (e) => {
+        if (window.innerWidth < 900) return;
         if (!touchTap) return;
         const tap = touchTap;
         touchTap = null;
