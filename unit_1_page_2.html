@@ -476,7 +476,7 @@
       border: 1.5px solid #CFD8E0;
       border-radius: 6px;
       background: #FFFFFF;
-      padding: 3px 5px 7px;
+      padding: 3px 5px 5px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -509,13 +509,13 @@
       line-height: 0;
     }
     .puppet-svg-wrap svg {
-      width: 34px;
-      height: 34px;
+      width: 39px;
+      height: 39px;
       display: block;
     }
     .puppet-stick-mini {
-      width: 9px;
-      height: 11px;
+      width: 10px;
+      height: 9px;
       border-radius: 0 0 4px 4px;
       margin-top: -2px;
       border: 1px solid rgba(0, 0, 0, 0.18);
@@ -3410,15 +3410,6 @@
         el.removeAttribute('onclick');
         el.classList.remove('cursor-pointer', 'hover:text-[#C84B24]');
       });
-
-      if (activeZoomSecId === 'sec-duel-quiz') {
-        ['data-mode', 'data-round', 'data-solved', 'data-picked-form', 'data-picked-puppet', 'data-rand-a', 'data-rand-b', 'data-rand-adj', 'data-revealed'].forEach(attr => {
-          if (modalSec.hasAttribute(attr)) origSec.setAttribute(attr, modalSec.getAttribute(attr));
-        });
-        renderPuppetShowdown(origSec);
-        updateSectionKeysBtn(origSec);
-        return;
-      }
 
       const origInputs = origSec.querySelectorAll('input');
       const cloneInputs = clone.querySelectorAll('input');
