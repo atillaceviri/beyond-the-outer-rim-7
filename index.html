@@ -193,7 +193,8 @@
       #view-page-frame-2,
       #view-page-frame-3,
       #view-page-frame-4,
-      #view-page-frame-5 {
+      #view-page-frame-5,
+      #view-page-frame-6 {
         position: relative !important;
         height: 82dvh !important;
         min-height: 580px;
@@ -277,8 +278,8 @@
       }
       .app-shell > footer > div:last-child {
         display: grid !important;
-        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-        gap: 4px !important;
+        grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+        gap: 3px !important;
         width: 100% !important;
       }
       .app-shell > footer button {
@@ -315,7 +316,8 @@
       body.mobile-page-active #view-page-frame-2,
       body.mobile-page-active #view-page-frame-3,
       body.mobile-page-active #view-page-frame-4,
-      body.mobile-page-active #view-page-frame-5 {
+      body.mobile-page-active #view-page-frame-5,
+      body.mobile-page-active #view-page-frame-6 {
         position: absolute !important;
         inset: 0 !important;
         height: 100% !important;
@@ -670,6 +672,9 @@
       <section id="view-page-frame-5" class="hidden absolute inset-0 z-10 w-full h-full rounded-xl overflow-hidden border-2 border-[#E8AE38] bg-[#FDFCF9] shadow-2xl">
         <iframe id="unit-page-iframe-5" class="w-full h-full border-0 block"></iframe>
       </section>
+      <section id="view-page-frame-6" class="hidden absolute inset-0 z-10 w-full h-full rounded-xl overflow-hidden border-2 border-[#E8AE38] bg-[#FDFCF9] shadow-2xl">
+        <iframe id="unit-page-iframe-6" class="w-full h-full border-0 block"></iframe>
+      </section>
 
       <!-- TACTILE DOG-EAR PAGE CURL HANDLES -->
       <div id="curl-prev" class="no-print curl-handle curl-handle-prev hidden" title="Drag corner or click for previous page">
@@ -712,6 +717,9 @@
         <button id="nav-page-5" onclick="openAppPage(5)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
           <span class="hidden md:inline">6. Pages 9–10: Project &amp; Arena ✓</span><span class="md:hidden">P9–10</span>
         </button>
+        <button id="nav-page-6" onclick="openAppPage(6)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
+          <span class="hidden md:inline">7. Pages 11–12: DIY Lab ✓</span><span class="md:hidden">DIY</span>
+        </button>
       </div>
     </footer>
 
@@ -746,6 +754,7 @@
         <button id="qr-pill-3" onclick="setQrTarget(3)" class="px-2.5 py-1 rounded text-xs font-bold cursor-pointer">P5–6</button>
         <button id="qr-pill-4" onclick="setQrTarget(4)" class="px-2.5 py-1 rounded text-xs font-bold cursor-pointer">P7–8</button>
         <button id="qr-pill-5" onclick="setQrTarget(5)" class="px-2.5 py-1 rounded text-xs font-bold cursor-pointer">P9–10</button>
+        <button id="qr-pill-6" onclick="setQrTarget(6)" class="px-2.5 py-1 rounded text-xs font-bold cursor-pointer">DIY Lab</button>
       </div>
 
       <div class="flex flex-col items-center justify-center bg-white border-2 border-[#1D3347] rounded-xl p-4 space-y-2">
@@ -906,7 +915,7 @@
     }
 
     let currentPageIndex = 0;
-    const readyPages = [0, 1, 2, 3, 4, 5];
+    const readyPages = [0, 1, 2, 3, 4, 5, 6];
     let pendingIframeView = 'double';
     const pageSources = {
       1: {
@@ -938,6 +947,12 @@
         iframeId: 'unit-page-iframe-5',
         src: 'unit_1_page_5.html',
         subtitle: 'BEYOND THE OUTER RIM 7 • PAGES 9–10: PROJECT & GRADUATION ARENA • ATİLLA TEACHER'
+      },
+      6: {
+        frameId: 'view-page-frame-6',
+        iframeId: 'unit-page-iframe-6',
+        src: 'unit_1_page_6.html',
+        subtitle: 'BEYOND THE OUTER RIM 7 • PAGES 11–12: HANDS-ON DIY MATERIALS LAB • ATİLLA TEACHER'
       }
     };
 
@@ -1007,6 +1022,7 @@
       const pageFrame3 = document.getElementById('view-page-frame-3');
       const pageFrame4 = document.getElementById('view-page-frame-4');
       const pageFrame5 = document.getElementById('view-page-frame-5');
+      const pageFrame6 = document.getElementById('view-page-frame-6');
       const coverCtrls = document.getElementById('cover-controls');
       const pageCtrls = document.getElementById('page-controls');
       const subtitle = document.getElementById('app-header-subtitle');
@@ -1015,7 +1031,7 @@
       document.body.classList.remove('a4-mode');
       document.body.classList.toggle('mobile-page-active', pageIndex > 0);
       const mobPill = document.getElementById('mobile-page-pill');
-      const mobLabels = { 1: 'P1–2 Briefing', 2: 'P3–4 Duel', 3: 'P5–6 Sector 7', 4: 'P7–8 Bridge', 5: 'P9–10 Finale' };
+      const mobLabels = { 1: 'P1–2 Briefing', 2: 'P3–4 Duel', 3: 'P5–6 Sector 7', 4: 'P7–8 Bridge', 5: 'P9–10 Finale', 6: 'P11–12 DIY Lab' };
       if (mobPill) {
         if (pageIndex > 0 && mobLabels[pageIndex]) {
           mobPill.textContent = mobLabels[pageIndex];
@@ -1031,6 +1047,7 @@
       if (pageFrame3) pageFrame3.style.clipPath = '';
       if (pageFrame4) pageFrame4.style.clipPath = '';
       if (pageFrame5) pageFrame5.style.clipPath = '';
+      if (pageFrame6) pageFrame6.style.clipPath = '';
 
       const inactiveCls = (idx) => idx === 0
         ? 'px-2.5 py-1 rounded bg-[#294863] text-[#F7F3E8] font-bold border border-[#E8AE38]/50 hover:bg-[#365D7D] cursor-pointer'
@@ -1043,6 +1060,7 @@
         if (pageFrame3) { pageFrame3.classList.add('hidden'); pageFrame3.style.zIndex = '10'; }
         if (pageFrame4) { pageFrame4.classList.add('hidden'); pageFrame4.style.zIndex = '10'; }
         if (pageFrame5) { pageFrame5.classList.add('hidden'); pageFrame5.style.zIndex = '10'; }
+        if (pageFrame6) { pageFrame6.classList.add('hidden'); pageFrame6.style.zIndex = '10'; }
         sb.style.zIndex = '10';
         pageCtrls.classList.add('hidden');
         coverCtrls.classList.remove('hidden');
@@ -1077,7 +1095,7 @@
         }
       }
 
-      [0, 1, 2, 3, 4, 5].forEach(idx => {
+      [0, 1, 2, 3, 4, 5, 6].forEach(idx => {
         const btn = document.getElementById('nav-page-' + idx);
         if (btn) btn.className = (idx === pageIndex) ? activeCls : inactiveCls(idx);
       });
