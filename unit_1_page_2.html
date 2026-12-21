@@ -389,9 +389,294 @@
     }
 
     /* Smartboard IR touchscreen reliability */
-    button, [onclick], .ox-badge, h2, .btn-fs-trigger, .btn-reveal-one, .tf-btn, .vocab-chip, .vocab-dropzone, .diagram-callout, .diagram-lens, .sort-chip, .sort-box, .vocab-photo-wrap, label {
+    button, [onclick], .ox-badge, h2, .btn-fs-trigger, .btn-reveal-one, .tf-btn, .vocab-chip, .vocab-dropzone, .diagram-callout, .diagram-lens, .sort-chip, .sort-box, .vocab-photo-wrap, .puppet-card, .puppet-choice-btn, .puppet-adj-chip, .puppet-nav-btn, .puppet-roster-dot, label {
       touch-action: none;
       -webkit-tap-highlight-color: rgba(200, 146, 42, 0.22);
+    }
+
+    /* =================================================================== */
+    /* STICK PUPPET SHOWDOWN (PAGE 4 ACTIVITY 4)                           */
+    /* =================================================================== */
+    .puppet-stage {
+      border: 1px solid #1D3347;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #FDFCF9 0%, #F3F6F9 100%);
+      padding: 5px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .puppet-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: nowrap;
+      border-bottom: 1px solid #DCE4EC;
+      padding-bottom: 3px;
+    }
+    .puppet-nav-btn {
+      width: 20px;
+      height: 19px;
+      border-radius: 4px;
+      border: 1px solid #CFD8E0;
+      background: #FFFFFF;
+      color: #1D3347;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .puppet-nav-btn:hover { background: #E8AE38; border-color: #C8922A; }
+    .puppet-roster {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-wrap: nowrap;
+    }
+    .puppet-roster-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 1px 4px;
+      border-radius: 999px;
+      border: 1px solid #CFD8E0;
+      background: #FFFFFF;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #3E4C59;
+      line-height: 1.1;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .puppet-roster-dot .stick-swatch {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .puppet-roster-dot.active-pair {
+      border-color: #1D3347;
+      background: #1D3347;
+      color: #FDFCF9;
+    }
+    .puppet-arena {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(136px, 1.08fr) minmax(0, 1fr);
+      gap: 7px;
+      align-items: stretch;
+    }
+    .puppet-card {
+      position: relative;
+      border: 1.5px solid #CFD8E0;
+      border-radius: 6px;
+      background: #FFFFFF;
+      padding: 3px 5px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+      user-select: none;
+    }
+    .puppet-card:hover {
+      border-color: #C8922A;
+      background: #FFFCF4;
+    }
+    .puppet-card.is-picked-ok,
+    .puppet-card.is-revealed {
+      border-color: #3B6248 !important;
+      background: rgba(59, 98, 72, 0.10) !important;
+      box-shadow: 0 0 0 2px rgba(59, 98, 72, 0.22);
+    }
+    .puppet-card.is-picked-err {
+      border-color: #C84B24 !important;
+      background: rgba(200, 75, 36, 0.09) !important;
+    }
+    .puppet-svg-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+    }
+    .puppet-svg-wrap svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+    .puppet-stick-mini {
+      width: 9px;
+      height: 11px;
+      border-radius: 0 0 4px 4px;
+      margin-top: -2px;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      border-top: none;
+    }
+    .puppet-name {
+      font-family: Cambria, Georgia, serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1D3347;
+      line-height: 1.05;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .puppet-stick-label {
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      padding: 0 5px;
+      border-radius: 999px;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+    }
+    .puppet-traits {
+      display: none;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 11px;
+      color: #52606D;
+      font-weight: 600;
+    }
+    .puppet-stick-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+    }
+    .puppet-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+      padding: 1px 3px;
+    }
+    .puppet-clue-text {
+      font-family: Cambria, Georgia, serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1D3347;
+      line-height: 1.15;
+    }
+    .puppet-choices {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+    }
+    .puppet-choice-btn {
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1.5px solid #9AA8B6;
+      background: #FFFFFF;
+      color: #1D3347;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .puppet-choice-btn:hover { border-color: #C8922A; background: #FDF6E2; }
+    .puppet-choice-btn.is-ok,
+    .puppet-choice-btn.is-revealed {
+      border-color: #3B6248 !important;
+      background: #3B6248 !important;
+      color: #FFFFFF !important;
+    }
+    .puppet-choice-btn.is-err {
+      border-color: #C84B24 !important;
+      background: #C84B24 !important;
+      color: #FFFFFF !important;
+    }
+    .puppet-adj-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3px;
+    }
+    .puppet-adj-chip {
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+      border: 1px solid #CFD8E0;
+      background: #FFFFFF;
+      color: #294863;
+      cursor: pointer;
+      line-height: 1.25;
+      transition: all 0.12s ease;
+    }
+    .puppet-adj-chip:hover { border-color: #C8922A; background: #FDF6E2; }
+    .puppet-adj-chip.is-active {
+      border-color: #1D3347;
+      background: #1D3347;
+      color: #E8AE38;
+    }
+    .puppet-vs-pill {
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #E8AE38;
+      background: #1D3347;
+      border: 1px solid #C8922A;
+      border-radius: 999px;
+      padding: 0 7px;
+      line-height: 1.45;
+      letter-spacing: 0.06em;
+    }
+    .puppet-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid #DCE4EC;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 10.5px;
+      color: #1D3347;
+      line-height: 1.2;
+      min-height: 22px;
+    }
+    .puppet-status-bar.is-solved {
+      background: rgba(59, 98, 72, 0.11);
+      border-color: #3B6248;
+      color: #22442D;
+    }
+    .puppet-status-bar.is-warn {
+      background: rgba(200, 75, 36, 0.08);
+      border-color: #C84B24;
+      color: #9A3314;
+    }
+    .puppet-mode-btn {
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      border: 1px solid #CFD8E0;
+      background: #EEF2F6;
+      color: #1D3347;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .puppet-mode-btn.is-active {
+      background: #1D3347;
+      color: #E8AE38;
+      border-color: #C8922A;
     }
 
     #main-spread section[id^="sec-"], #duel-planet-strip {
@@ -444,6 +729,28 @@
     #zoom-body .sort-box-title { font-size: 15px !important; }
     #zoom-body .comp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px 24px !important; font-size: 16.5px !important; }
     #zoom-body .duel-quiz-card { font-size: 17px !important; padding: 18px 22px !important; line-height: 1.75 !important; }
+    #zoom-body .puppet-stage { padding: 16px 22px; gap: 14px; border-radius: 10px; border-width: 2px; }
+    #zoom-body .puppet-topbar { padding-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+    #zoom-body .puppet-nav-btn { width: 32px; height: 30px; font-size: 14px; }
+    #zoom-body .puppet-roster { gap: 6px; flex-wrap: wrap; }
+    #zoom-body .puppet-roster-dot { font-size: 12px; padding: 3px 8px; gap: 5px; }
+    #zoom-body .puppet-roster-dot .stick-swatch { width: 10px; height: 10px; }
+    #zoom-body .puppet-arena { grid-template-columns: minmax(0, 1fr) minmax(240px, 1.15fr) minmax(0, 1fr); gap: 18px; }
+    #zoom-body .puppet-card { padding: 14px 16px 18px; gap: 6px; border-radius: 10px; border-width: 2px; }
+    #zoom-body .puppet-svg-wrap svg { width: 78px; height: 78px; }
+    #zoom-body .puppet-stick-mini { width: 18px; height: 24px; border-radius: 0 0 8px 8px; margin-top: -3px; }
+    #zoom-body .puppet-name { font-size: 20px; }
+    #zoom-body .puppet-stick-label { font-size: 13px; padding: 2px 10px; }
+    #zoom-body .puppet-traits { display: block; font-size: 13px; }
+    #zoom-body .puppet-stick-bar { height: 7px; }
+    #zoom-body .puppet-clue-text { font-size: 19px; line-height: 1.3; }
+    #zoom-body .puppet-choices { gap: 10px; }
+    #zoom-body .puppet-choice-btn { font-size: 17px; padding: 7px 18px; border-width: 2px; }
+    #zoom-body .puppet-adj-grid { gap: 6px; }
+    #zoom-body .puppet-adj-chip { font-size: 13.5px; padding: 4px 10px; }
+    #zoom-body .puppet-vs-pill { font-size: 14px; padding: 2px 14px; }
+    #zoom-body .puppet-status-bar { font-size: 17px; padding: 9px 14px; min-height: 44px; border-radius: 8px; }
+    #zoom-body .puppet-mode-btn { font-size: 13px; padding: 4px 10px; }
     #zoom-body .smart-input { font-size: 16.5px; height: 28px; width: 130px; }
     #zoom-body .tf-btn { font-size: 15px; padding: 3px 12px; }
     #zoom-body .btn-reveal-one { height: 26px; padding: 0 8px; font-size: 12.5px; }
@@ -572,6 +879,14 @@
     body.view-single-mode .duel-photo-box { height: 96px !important; }
     body.view-single-mode .comp-grid { font-size: 13.5px !important; gap: 6px 12px !important; }
     body.view-single-mode .duel-quiz-card { font-size: 14px !important; padding: 9px 14px !important; }
+    body.view-single-mode .puppet-stage { padding: 8px 12px; gap: 6px; }
+    body.view-single-mode .puppet-svg-wrap svg { width: 46px; height: 46px; }
+    body.view-single-mode .puppet-stick-mini { width: 11px; height: 14px; }
+    body.view-single-mode .puppet-name { font-size: 13px; }
+    body.view-single-mode .puppet-stick-label { font-size: 10px; padding: 1px 7px; }
+    body.view-single-mode .puppet-clue-text { font-size: 13.5px; }
+    body.view-single-mode .puppet-choice-btn { font-size: 13px; padding: 3px 12px; }
+    body.view-single-mode .puppet-status-bar { font-size: 12.5px; padding: 4px 9px; }
     body.view-single-mode .smart-input { font-size: 14px; height: 24px; }
     body.view-single-mode .btn-reveal-one { height: 21px; padding: 0 6px; font-size: 11px; }
 
@@ -1117,70 +1432,54 @@
           </div>
         </section>
 
-        <!-- 4. PLANETARY DUEL QUIZ: CHOOSE & COMPARE -->
-        <section id="sec-duel-quiz" data-activity-idx="3" class="space-y-1.5 pt-1.5 border-t border-[#CFD8E0] shrink-0">
+        <!-- 4. STICK PUPPET SHOWDOWN: HOLD UP & COMPARE! -->
+        <section id="sec-duel-quiz" data-activity-idx="3"
+          data-mode="challenge" data-round="0" data-solved=""
+          data-picked-form="" data-picked-puppet=""
+          data-rand-a="7" data-rand-b="0" data-rand-adj="braver"
+          data-revealed="0"
+          class="puppet-activity space-y-1 pt-1.5 border-t border-[#CFD8E0] shrink-0">
           <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <div onclick="openZoom('sec-duel-quiz')" class="ox-badge font-oxford-sans cursor-pointer hover:border-[#C8922A]" title="Open activity fullscreen">
+            <div class="flex items-center gap-2 min-w-0">
+              <div onclick="openZoom('sec-duel-quiz')" class="ox-badge font-oxford-sans cursor-pointer hover:border-[#C8922A] shrink-0" title="Open activity fullscreen">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path d="M9 12l2 2 4-4m5 2a8 8 0 11-16 0 8 8 0 0116 0z"/>
+                  <circle cx="9" cy="8" r="3"/>
+                  <path d="M5 17c0-2.5 1.8-4 4-4s4 1.5 4 4M9 17v4"/>
+                  <circle cx="17" cy="9" r="2.5"/>
+                  <path d="M14.5 17c0-1.9 1.1-3 2.5-3s2.5 1.1 2.5 3M17 17v4"/>
                 </svg>
-                <span class="text-[8px] font-bold">Quiz</span>
+                <span class="text-[8px] font-bold">Puppet</span>
               </div>
-              <div>
-                <h2 onclick="openZoom('sec-duel-quiz')" class="text-[14px] xl:text-[15px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition" title="Open activity fullscreen">
-                  4. Planetary Duel Quiz: Choose &amp; Compare
+              <div class="min-w-0">
+                <h2 onclick="openZoom('sec-duel-quiz')" class="text-[13.5px] xl:text-[14.5px] font-bold text-[#1D3347] hover:text-[#C84B24] cursor-pointer m-0 leading-tight transition truncate" title="Open activity fullscreen">
+                  4. Stick Puppet Showdown: Hold Up &amp; Compare!
                 </h2>
-                <p class="sec-instruction font-oxford-sans text-[11px] text-[#52606D] italic m-0">
-                  Tap the correct comparative form in a–c, then complete sentence d) about Earth.
+                <p class="sec-instruction font-oxford-sans text-[10.5px] text-[#52606D] italic m-0 truncate">
+                  Hand out all 8 stick puppets! Pick the right comparative &amp; hold up the matching puppet.
                 </p>
               </div>
             </div>
             <div class="no-print font-oxford-sans flex items-center gap-1 shrink-0">
-              <button onclick="checkDuelQuiz(this)" class="px-2 py-0.5 rounded bg-[#3B6248] text-white text-[10px] font-bold cursor-pointer">✓ Check</button>
-              <button onclick="clearDuelQuiz(this)" class="px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">↺ Clear</button>
-              <button onclick="toggleSectionKeys(this)" class="btn-sec-keys px-2 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[10px] font-bold cursor-pointer">👁 Answers</button>
-              <button onclick="openZoom('sec-duel-quiz')" class="btn-fs-trigger px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10px] font-bold border border-[#C8922A] cursor-pointer hover:opacity-90">⛶ Fullscreen</button>
+              <button onclick="setPuppetMode(this, 'challenge')" class="puppet-mode-btn btn-puppet-mode-challenge is-active" title="6 guided listening &amp; comparison rounds">🎭 6 Rounds</button>
+              <button onclick="setPuppetMode(this, 'random')" class="puppet-mode-btn btn-puppet-mode-random" title="Random speaking duel with all 8 stick puppets">🎲 Random</button>
+              <button onclick="playPuppetClue(this)" class="px-1.5 py-0.5 rounded bg-[#3B6248] text-white text-[9.5px] font-bold cursor-pointer hover:opacity-90" title="Listen to round clue or model sentence">🔊 Clue</button>
+              <button onclick="resetPuppetShowdown(this)" class="px-1.5 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[9.5px] font-bold cursor-pointer" title="Reset rounds">↺ Reset</button>
+              <button onclick="toggleSectionKeys(this)" class="btn-sec-keys px-1.5 py-0.5 rounded bg-[#EEF2F6] text-[#1D3347] border border-[#CFD8E0] text-[9.5px] font-bold cursor-pointer">👁 Answers</button>
+              <button onclick="openZoom('sec-duel-quiz')" class="btn-fs-trigger px-1.5 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[9.5px] font-bold border border-[#C8922A] cursor-pointer hover:opacity-90">⛶ Fullscreen</button>
             </div>
           </div>
 
-          <div class="duel-quiz-card border border-[#1D3347] bg-white p-2.5 text-[12px] space-y-1.5">
-            <div class="qa-item flex items-center justify-between gap-2 pb-1 border-b border-[#CFD8E0]/60" data-tf-answer="louder">
-              <span><strong>a)</strong> A starship engine is
-                <button onclick="pickChoice(this)" class="tf-btn font-oxford-sans text-[11px]">louder</button> /
-                <button onclick="pickChoice(this)" class="tf-btn font-oxford-sans text-[11px]">more loud</button>
-                than a droid.
-              </span>
-              <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
-            </div>
+          <div class="puppet-stage no-print"></div>
 
-            <div class="qa-item flex items-center justify-between gap-2 pb-1 border-b border-[#CFD8E0]/60" data-tf-answer="darker">
-              <span><strong>b)</strong> Deep space is
-                <button onclick="pickChoice(this)" class="tf-btn font-oxford-sans text-[11px]">darker</button> /
-                <button onclick="pickChoice(this)" class="tf-btn font-oxford-sans text-[11px]">more dark</button>
-                than Earth’s sky.
-              </span>
-              <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
-            </div>
-
-            <div class="qa-item flex items-center justify-between gap-2 pb-1 border-b border-[#CFD8E0]/60" data-tf-answer="more exciting">
-              <span><strong>c)</strong> Exploring a crater is
-                <button onclick="pickChoice(this)" class="tf-btn font-oxford-sans text-[11px]">excitinger</button> /
-                <button onclick="pickChoice(this)" class="tf-btn font-oxford-sans text-[11px]">more exciting</button>
-                than waiting in the hangar.
-              </span>
-              <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide answer">👁</button>
-            </div>
-
-            <div class="qa-item flex items-center justify-between gap-2 pt-0.5">
-              <span><strong>d) Your Comparison:</strong> Earth is
-                <input type="text" lang="en" spellcheck="true" data-field="earth-comp" data-fix="safer / cooler" class="smart-input w-28" aria-label="Your Comparison" />
-                than Mustafar-7.
-              </span>
-              <button onclick="toggleOneKey(this)" class="btn-reveal-one no-print shrink-0" title="Show / hide sample answer">👁</button>
-            </div>
-
-            <div class="duel-feedback no-print hidden pt-1.5 border-t border-[#CFD8E0] text-[11px] font-oxford-sans space-y-1"></div>
+          <!-- Printable A4 Worksheet Summary -->
+          <div class="print-only hidden border border-[#1D3347] bg-white p-2.5 text-[11px] space-y-1">
+            <div class="font-bold text-[#1D3347] border-b border-[#CFD8E0] pb-1">Stick Puppet Showdown &mdash; Compare the 8 Characters!</div>
+            <div><strong>1.</strong> Chewbacca (Yellow) vs. Yoda (Green) <em>(tall)</em>: _________________ is _________________ than _________________.</div>
+            <div><strong>2.</strong> Darth Vader (Red) vs. BB-8 (Purple) <em>(dangerous)</em>: _________________ is _________________ than _________________.</div>
+            <div><strong>3.</strong> BB-8 (Purple) vs. R2-D2 (Purple) <em>(fast)</em>: _________________ is _________________ than _________________.</div>
+            <div><strong>4.</strong> Yoda (Green) vs. Luke (Blue) <em>(old)</em>: _________________ is _________________ than _________________.</div>
+            <div><strong>5.</strong> Princess Leia (Yellow) vs. Stormtrooper (Teal) <em>(smart)</em>: _________________ is _________________ than _________________.</div>
+            <div><strong>6.</strong> Chewbacca (Yellow) vs. Darth Vader (Red) <em>(friendly)</em>: _________________ is _________________ than _________________.</div>
           </div>
         </section>
 
@@ -1940,9 +2239,22 @@
 
     function updateSectionKeysBtn(sec) {
       if (!sec) return;
-      const items = sec.querySelectorAll('.qa-item');
       const secBtn = sec.querySelector('.btn-sec-keys');
-      if (!secBtn || items.length === 0) return;
+      if (!secBtn) return;
+      if (sec.classList.contains('puppet-activity')) {
+        const revealed = sec.getAttribute('data-revealed') === '1';
+        sec.classList.toggle('show-sec-keys', revealed);
+        secBtn.textContent = revealed ? '🙈 Hide Answers' : '👁 Answers';
+        secBtn.classList.toggle('bg-[#3B6248]', revealed);
+        secBtn.classList.toggle('text-white', revealed);
+        secBtn.classList.toggle('border-[#3B6248]', revealed);
+        secBtn.classList.toggle('bg-[#EEF2F6]', !revealed);
+        secBtn.classList.toggle('text-[#1D3347]', !revealed);
+        secBtn.classList.toggle('border-[#CFD8E0]', !revealed);
+        return;
+      }
+      const items = sec.querySelectorAll('.qa-item');
+      if (items.length === 0) return;
       const allActive = Array.from(items).every(it => {
         const b = it.querySelector('.btn-reveal-one');
         return b && b.classList.contains('active');
@@ -1968,6 +2280,13 @@
     function toggleSectionKeys(btn) {
       const sec = btn.closest('section');
       if (!sec) return;
+      if (sec.classList.contains('puppet-activity')) {
+        const nextShow = sec.getAttribute('data-revealed') !== '1';
+        sec.setAttribute('data-revealed', nextShow ? '1' : '0');
+        renderPuppetShowdown(sec);
+        updateSectionKeysBtn(sec);
+        return;
+      }
       const nextShow = !sec.classList.contains('show-sec-keys');
       sec.querySelectorAll('.qa-item').forEach(item => setItemKeyState(item, nextShow));
       updateSectionKeysBtn(sec);
@@ -1992,7 +2311,12 @@
       if (zState) zState.textContent = label;
 
       document.querySelectorAll('#main-spread section, #zoom-body > section').forEach(sec => {
-        sec.querySelectorAll('.qa-item').forEach(item => setItemKeyState(item, active));
+        if (sec.classList.contains('puppet-activity')) {
+          sec.setAttribute('data-revealed', active ? '1' : '0');
+          renderPuppetShowdown(sec);
+        } else {
+          sec.querySelectorAll('.qa-item').forEach(item => setItemKeyState(item, active));
+        }
         updateSectionKeysBtn(sec);
       });
     }
@@ -2128,136 +2452,491 @@
       if (fb) fb.innerHTML = `<div class="text-[#3B6248] font-bold">✓ All suggestions applied! Great job.</div>`;
     }
 
-    /* Activity 4 Quiz */
-    function pickChoice(btn) {
-      const item = btn.closest('.qa-item');
-      if (item) {
-        item.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('key-answer', 'quiz-ok', 'quiz-err'));
-        item.removeAttribute('data-prev-tf');
-        clearItemKeyMarker(btn);
+    /* =================================================================== */
+    /* ACTIVITY 4: STICK PUPPET SHOWDOWN (8 HANDMADE CLASSROOM PUPPETS)    */
+    /* =================================================================== */
+    const PUPPET_ORDER = ['yoda', 'chewbacca', 'vader', 'luke', 'leia', 'r2d2', 'bb8', 'trooper'];
+    const PUPPETS = {
+      yoda: {
+        id: 'yoda', name: 'Yoda', shortName: 'Yoda',
+        stickColor: '#2E7D32', stickLabel: 'Green Stick', traits: 'tiny • old • wise',
+        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#EDF4EE" stroke="#2E7D32" stroke-width="2.5"/>
+          <path d="M8 29 L22 25 L22 36 Z" fill="#6F9A58" stroke="#2E4C27" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M56 29 L42 25 L42 36 Z" fill="#6F9A58" stroke="#2E4C27" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M18 57 Q20 42 32 42 Q44 42 46 57 Z" fill="#7A5A3E" stroke="#3F2D1D" stroke-width="1.6"/>
+          <path d="M27 44 L32 57 L37 44" fill="#B5926E" stroke="#3F2D1D" stroke-width="1.2"/>
+          <ellipse cx="32" cy="31" rx="13" ry="12" fill="#7DAA62" stroke="#2E4C27" stroke-width="1.6"/>
+          <circle cx="27" cy="30" r="2.2" fill="#1B281B"/><circle cx="37" cy="30" r="2.2" fill="#1B281B"/>
+          <circle cx="27.8" cy="29.3" r="0.7" fill="#FFF"/><circle cx="37.8" cy="29.3" r="0.7" fill="#FFF"/>
+          <path d="M28 36 Q32 39 36 36" fill="none" stroke="#2E4C27" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      chewbacca: {
+        id: 'chewbacca', name: 'Chewbacca', shortName: 'Chewie',
+        stickColor: '#E0A11B', stickLabel: 'Yellow Stick', traits: 'tall • furry • friendly',
+        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#FDF6E2" stroke="#C8922A" stroke-width="2.5"/>
+          <path d="M17 57 C15 39 17 16 32 16 C47 16 49 39 47 57 Z" fill="#7D4F2D" stroke="#3E2514" stroke-width="1.7"/>
+          <path d="M21 57 L44 37" stroke="#3B3F46" stroke-width="4.5" stroke-linecap="round"/>
+          <rect x="27" y="47" width="4" height="5" rx="1" fill="#C9CFD6" transform="rotate(-38 29 49)"/>
+          <rect x="34" y="41" width="4" height="5" rx="1" fill="#C9CFD6" transform="rotate(-38 36 43)"/>
+          <circle cx="26.5" cy="27" r="2.2" fill="#1E130B"/><circle cx="37.5" cy="27" r="2.2" fill="#1E130B"/>
+          <circle cx="27.3" cy="26.2" r="0.7" fill="#FFF"/><circle cx="38.3" cy="26.2" r="0.7" fill="#FFF"/>
+          <ellipse cx="32" cy="31.5" rx="3" ry="2" fill="#23160E"/>
+          <path d="M26 36 Q32 40 38 36" fill="none" stroke="#2D1A0E" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>`
+      },
+      vader: {
+        id: 'vader', name: 'Darth Vader', shortName: 'Vader',
+        stickColor: '#C83E2B', stickLabel: 'Red Stick', traits: 'dark • scary • dangerous',
+        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#FBEAE7" stroke="#C83E2B" stroke-width="2.5"/>
+          <path d="M16 57 L20 42 L44 42 L48 57 Z" fill="#1D2227" stroke="#0C0E11" stroke-width="1.6"/>
+          <rect x="26" y="46" width="12" height="8" rx="1.5" fill="#2E353C" stroke="#5A646F" stroke-width="1"/>
+          <rect x="28" y="48" width="3" height="2" fill="#C83E2B"/><rect x="33" y="48" width="3" height="2" fill="#3B82F6"/>
+          <path d="M17 34 C17 19 22 14 32 14 C42 14 47 19 47 34 L50 40 L14 40 Z" fill="#24292F" stroke="#0B0D10" stroke-width="1.6"/>
+          <ellipse cx="26" cy="29" rx="4" ry="2.6" fill="#0B0D10" stroke="#56606B" stroke-width="1"/>
+          <ellipse cx="38" cy="29" rx="4" ry="2.6" fill="#0B0D10" stroke="#56606B" stroke-width="1"/>
+          <polygon points="32,32 26,39 38,39" fill="#111417" stroke="#6B747E" stroke-width="1"/>
+          <line x1="49" y1="49" x2="54" y2="20" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+          <line x1="49" y1="49" x2="54" y2="20" stroke="#FCA5A5" stroke-width="1" stroke-linecap="round"/>
+        </svg>`
+      },
+      luke: {
+        id: 'luke', name: 'Luke Skywalker', shortName: 'Luke',
+        stickColor: '#1D74C6', stickLabel: 'Blue Stick', traits: 'young • brave • Jedi',
+        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#EBF4FC" stroke="#1D74C6" stroke-width="2.5"/>
+          <path d="M19 57 L22 42 L42 42 L45 57 Z" fill="#EAE3D5" stroke="#5E5242" stroke-width="1.5"/>
+          <rect x="20" y="48" width="24" height="4" fill="#6F5137"/>
+          <path d="M18 28 C18 16 24 13 32 13 C41 13 46 17 46 29 L43 32 L40 24 L24 24 L20 32 Z" fill="#B68356" stroke="#694528" stroke-width="1.4"/>
+          <circle cx="32" cy="31" r="11" fill="#F6CFB0" stroke="#8C6040" stroke-width="1.4"/>
+          <path d="M19 25 Q26 15 35 17 Q42 18 45 25 L41 24 Q33 20 23 25 Z" fill="#B68356"/>
+          <circle cx="27.5" cy="30.5" r="2" fill="#23180F"/><circle cx="36.5" cy="30.5" r="2" fill="#23180F"/>
+          <path d="M29 36 Q32 38.5 35 36" fill="none" stroke="#8C5A3C" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="12" y1="50" x2="10" y2="21" stroke="#1D74C6" stroke-width="3" stroke-linecap="round"/>
+          <line x1="12" y1="50" x2="10" y2="21" stroke="#BAE6FD" stroke-width="1" stroke-linecap="round"/>
+        </svg>`
+      },
+      leia: {
+        id: 'leia', name: 'Princess Leia', shortName: 'Leia',
+        stickColor: '#E0A11B', stickLabel: 'Yellow Stick', traits: 'smart • brave • leader',
+        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#FDF8EC" stroke="#C8922A" stroke-width="2.5"/>
+          <circle cx="17" cy="29" r="7" fill="#4A2E20" stroke="#2D1B12" stroke-width="1.5"/>
+          <circle cx="47" cy="29" r="7" fill="#4A2E20" stroke="#2D1B12" stroke-width="1.5"/>
+          <path d="M20 57 L23 42 L41 42 L44 57 Z" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+          <rect x="21" y="48" width="22" height="3.5" fill="#DCE4EC"/>
+          <circle cx="32" cy="30" r="11.5" fill="#F8D4B7" stroke="#8C6040" stroke-width="1.4"/>
+          <path d="M20 28 C20 17 26 14 32 14 C38 14 44 17 44 28 Q32 20 20 28 Z" fill="#4A2E20"/>
+          <circle cx="42" cy="21" r="2.6" fill="#FFFFFF" stroke="#D9A826" stroke-width="0.9"/>
+          <circle cx="27.5" cy="30.5" r="2.1" fill="#23180F"/><circle cx="36.5" cy="30.5" r="2.1" fill="#23180F"/>
+          <path d="M29 36 Q32 38.8 35 36" fill="none" stroke="#9B5648" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      r2d2: {
+        id: 'r2d2', name: 'R2-D2', shortName: 'R2-D2',
+        stickColor: '#7442A8', stickLabel: 'Purple Stick', traits: 'clever • loyal • droid',
+        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#F4EFFA" stroke="#7442A8" stroke-width="2.5"/>
+          <rect x="19" y="30" width="26" height="25" rx="3" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
+          <path d="M19 30 C19 18 24 14 32 14 C40 14 45 18 45 30 Z" fill="#CBD5E1" stroke="#334155" stroke-width="1.6"/>
+          <path d="M22 25 L42 25" stroke="#1D4ED8" stroke-width="4"/>
+          <rect x="28" y="19" width="8" height="6" rx="1.5" fill="#1D4ED8"/>
+          <circle cx="32" cy="22" r="2.2" fill="#0F172A"/>
+          <circle cx="38" cy="27.5" r="1.6" fill="#DC2626"/>
+          <rect x="23" y="34" width="18" height="3" fill="#1D4ED8"/>
+          <rect x="23" y="40" width="18" height="3" fill="#1D4ED8"/>
+          <rect x="25" y="46" width="14" height="5" rx="1" fill="#94A3B8"/>
+        </svg>`
+      },
+      bb8: {
+        id: 'bb8', name: 'BB-8', shortName: 'BB-8',
+        stickColor: '#7442A8', stickLabel: 'Purple Stick', traits: 'fast • round • droid',
+        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#F4EFFA" stroke="#7442A8" stroke-width="2.5"/>
+          <line x1="35" y1="16" x2="35" y2="10" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="32" cy="40" r="16" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+          <circle cx="32" cy="40" r="8" fill="none" stroke="#EA580C" stroke-width="4"/>
+          <circle cx="32" cy="40" r="3" fill="#94A3B8"/>
+          <path d="M21 25 C21 17 26 14 32 14 C38 14 43 17 43 25 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.7"/>
+          <path d="M22 22 H42" stroke="#EA580C" stroke-width="2"/>
+          <circle cx="30" cy="19.5" r="2.7" fill="#0F172A"/>
+          <circle cx="36" cy="20.5" r="1.4" fill="#334155"/>
+        </svg>`
+      },
+      trooper: {
+        id: 'trooper', name: 'Stormtrooper', shortName: 'Trooper',
+        stickColor: '#0D8FA8', stickLabel: 'Teal Stick', traits: 'funny • clumsy • armored',
+        svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#EAF7FA" stroke="#0D8FA8" stroke-width="2.5"/>
+          <path d="M18 57 L21 43 L43 43 L46 57 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+          <rect x="21" y="49" width="22" height="4" fill="#1E293B"/>
+          <path d="M17 32 C17 18 22 14 32 14 C42 14 47 18 47 32 L45 41 L37 42 L32 38 L27 42 L19 41 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+          <path d="M19 25 Q32 23 45 25" stroke="#0F172A" stroke-width="2.2" fill="none"/>
+          <ellipse cx="25.5" cy="29.5" rx="4.2" ry="2.6" fill="#0F172A"/>
+          <ellipse cx="38.5" cy="29.5" rx="4.2" ry="2.6" fill="#0F172A"/>
+          <path d="M25 36 Q32 33 39 36" stroke="#0F172A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <circle cx="22.5" cy="37.5" r="1.4" fill="#0F172A"/><circle cx="41.5" cy="37.5" r="1.4" fill="#0F172A"/>
+        </svg>`
       }
-      const wasSelected = btn.classList.contains('selected');
-      btn.parentElement.querySelectorAll('.tf-btn').forEach(s => s.classList.remove('selected'));
-      if (!wasSelected) btn.classList.add('selected');
+    };
+
+    const PUPPET_ROUNDS = [
+      {
+        left: 'chewbacca', right: 'yoda',
+        choices: ['taller', 'more tall'], correctForm: 'taller', winner: 'chewbacca',
+        clue: 'Hold up the _____ puppet!',
+        sentence: 'Chewbacca is taller than Yoda!',
+        audio: 'audio/p4_puppet_1.mp3',
+        tts: 'Round one! Chewbacca versus Yoda! Hold up the puppet who is taller than the other!'
+      },
+      {
+        left: 'vader', right: 'bb8',
+        choices: ['dangerouser', 'more dangerous'], correctForm: 'more dangerous', winner: 'vader',
+        clue: 'Hold up the _____ character!',
+        sentence: 'Darth Vader is more dangerous than BB-8!',
+        audio: 'audio/p4_puppet_2.mp3',
+        tts: 'Round two! Darth Vader versus BB-8! Hold up the character who is more dangerous than the other!'
+      },
+      {
+        left: 'bb8', right: 'r2d2',
+        choices: ['faster', 'more fast'], correctForm: 'faster', winner: 'bb8',
+        clue: 'Hold up the _____ droid!',
+        sentence: 'BB-8 is faster than R2-D2!',
+        audio: 'audio/p4_puppet_3.mp3',
+        tts: 'Round three! BB-8 versus R2-D2! Hold up the droid who is faster than the other!'
+      },
+      {
+        left: 'yoda', right: 'luke',
+        choices: ['more old', 'older'], correctForm: 'older', winner: 'yoda',
+        clue: 'Hold up the _____ Jedi Master!',
+        sentence: 'Yoda is older than Luke Skywalker!',
+        audio: 'audio/p4_puppet_4.mp3',
+        tts: 'Round four! Yoda versus Luke Skywalker! Hold up the Jedi who is older than the other!'
+      },
+      {
+        left: 'leia', right: 'trooper',
+        choices: ['smarter', 'more smart'], correctForm: 'smarter', winner: 'leia',
+        clue: 'Hold up the _____ character!',
+        sentence: 'Princess Leia is smarter than a Stormtrooper!',
+        audio: 'audio/p4_puppet_5.mp3',
+        tts: 'Round five! Princess Leia versus a Stormtrooper! Hold up the character who is smarter than the other!'
+      },
+      {
+        left: 'chewbacca', right: 'vader',
+        choices: ['more friendly', 'friendlier'], correctForm: 'friendlier', winner: 'chewbacca',
+        clue: 'Hold up the _____ character!',
+        sentence: 'Chewbacca is friendlier than Darth Vader!',
+        audio: 'audio/p4_puppet_6.mp3',
+        tts: 'Round six! Chewbacca versus Darth Vader! Hold up the character who is friendlier than the other!'
+      }
+    ];
+
+    const PUPPET_ADJS = ['taller', 'shorter', 'older', 'faster', 'braver', 'smarter', 'friendlier', 'more dangerous'];
+
+    function getSolvedSet(sec) {
+      const raw = (sec.getAttribute('data-solved') || '').trim();
+      return new Set(raw ? raw.split(',').filter(Boolean) : []);
     }
 
-    const duelCompFixes = {
-      'biger': 'bigger', 'hoter': 'hotter', 'colder than': 'colder', 'cooler than': 'cooler',
-      'saferr': 'safer', 'saveer': 'safer', 'more safe': 'safer', 'more cool': 'cooler',
-      'more cold': 'colder', 'more big': 'bigger', 'more warm': 'warmer', 'more green': 'greener',
-      'more nice': 'nicer', 'gooder': 'better', 'more good': 'better', 'best': 'better',
-      'safest': 'safer', 'coolest': 'cooler', 'biggest': 'bigger', 'calmest': 'calmer'
-    };
-    const validEarthComps = new Set([
-      'safer', 'cooler', 'colder', 'better', 'greener', 'calmer', 'quieter', 'smaller',
-      'larger', 'bigger', 'wetter', 'bluer', 'nicer', 'cleaner', 'brighter', 'friendlier',
-      'healthier', 'happier', 'livelier', 'more peaceful', 'more comfortable',
-      'more habitable', 'less dangerous', 'less volcanic', 'less extreme'
-    ]);
+    function saveSolvedSet(sec, set) {
+      sec.setAttribute('data-solved', Array.from(set).sort().join(','));
+    }
 
-    function checkDuelQuiz(btn) {
-      const sec = btn.closest('section');
-      if (!sec) return;
-      const fb = sec.querySelector('.duel-feedback');
-      const choiceItems = sec.querySelectorAll('.qa-item[data-tf-answer]');
-      let score = 0;
-      const issues = [];
-
-      choiceItems.forEach((item, i) => {
-        const expected = item.getAttribute('data-tf-answer');
-        const btns = item.querySelectorAll('.tf-btn');
-        btns.forEach(b => b.classList.remove('key-answer', 'quiz-ok', 'quiz-err'));
-        clearItemKeyMarker(item);
-        const sel = item.querySelector('.tf-btn.selected');
-        if (sel) {
-          if (sel.textContent.trim() === expected) {
-            sel.classList.add('quiz-ok');
-            score++;
-          } else {
-            sel.classList.add('quiz-err');
-            issues.push({ inp: null, label: 'Quiz ' + ['a)', 'b)', 'c)'][i], msg: `Choose <strong>${expected}</strong>.`, fix: null });
-          }
-        } else {
-          issues.push({ inp: null, label: 'Quiz ' + ['a)', 'b)', 'c)'][i], msg: 'Please tap one comparative choice.', fix: null });
-        }
-      });
-
-      // Item d) free comparative
-      const compInp = sec.querySelector('input[data-field="earth-comp"]');
-      if (compInp) {
-        compInp.classList.remove('key-filled');
-        clearItemKeyMarker(compInp);
-        const raw = compInp.value.trim();
-        if (!raw) {
-          setInputState(compInp, 'err');
-          issues.push({ inp: compInp, label: 'Sentence d)', msg: 'Write a comparative adjective comparing Earth with Mustafar-7 (e.g. safer, cooler, greener).', fix: 'safer' });
-        } else {
-          const clean = raw.toLowerCase().replace(/\s+than$/i, '').replace(/^the\s+/i, '').trim();
-          if (/\s+than$/i.test(raw)) {
-            const fixed = duelCompFixes[clean] || clean;
-            setInputState(compInp, 'warn');
-            issues.push({ inp: compInp, label: 'Sentence d)', msg: '"than" is already printed after the blank.', fix: fixed });
-          } else if (duelCompFixes[clean]) {
-            const fixed = duelCompFixes[clean];
-            setInputState(compInp, 'err');
-            issues.push({ inp: compInp, label: 'Sentence d)', msg: `Check comparative form: use <strong>${fixed}</strong>.`, fix: fixed });
-          } else if (validEarthComps.has(clean)) {
-            setInputState(compInp, 'ok');
-            score++;
-          } else {
-            let best = null, bestD = 99;
-            validEarthComps.forEach(v => {
-              const d = editDistance(clean, v);
-              if (d < bestD) { bestD = d; best = v; }
-            });
-            if (bestD <= 2 && best) {
-              setInputState(compInp, 'warn');
-              issues.push({ inp: compInp, label: 'Sentence d)', msg: `Possible typo: "${escapeHtml(raw)}" ➔ <strong>${best}</strong>.`, fix: best });
-            } else if (/^([a-z]+er|more\s+[a-z]+|less\s+[a-z]+)$/i.test(clean)) {
-              setInputState(compInp, 'ok');
-              score++;
-            } else {
-              setInputState(compInp, 'warn');
-              issues.push({ inp: compInp, label: 'Sentence d)', msg: 'Use a comparative adjective (e.g. <strong>safer</strong> or <strong>more peaceful</strong>).', fix: 'safer' });
-            }
-          }
-        }
-      }
-
-      fb.classList.remove('hidden');
-      const fixable = issues.filter(it => it.inp && it.fix);
-      if (issues.length === 0) {
-        fb.innerHTML = `<div class="text-[#3B6248] font-bold">✓ Awesome! 4 / 4 quiz items are accurate!</div>`;
-        return;
-      }
-      sec._pendingFixes = issues;
-      fb.innerHTML = `
-        <div class="font-bold text-[#C84B24] mb-1">Score: ${score} / 4 &bull; Review below:</div>
-        ${issues.map((it, idx) => `
-          <div class="flex items-center justify-between gap-2 bg-[#F3F6F9] px-2 py-1 rounded border border-[#CFD8E0]">
-            <span><strong class="text-[#1D3347]">${it.label}:</strong> ${it.msg}</span>
-            ${it.inp && it.fix ? `<button onclick="applyRowFix(this, ${idx})" class="shrink-0 px-2 py-0.5 rounded bg-[#E8AE38] text-[#14181B] font-bold text-[10px] cursor-pointer">✨ Fix: ${escapeHtml(it.fix)}</button>` : ''}
+    function renderPuppetCardHtml(p, side, stateClass, titleHint) {
+      return `
+        <div class="puppet-card ${stateClass}" onclick="pickPuppetCard(this, '${side}')" title="${escapeHtml(titleHint)}">
+          <div class="puppet-svg-wrap">
+            ${p.svg}
+            <span class="puppet-stick-mini" style="background:${p.stickColor};"></span>
           </div>
-        `).join('')}
+          <div class="puppet-name">${escapeHtml(p.name)}</div>
+          <span class="puppet-stick-label" style="background:${p.stickColor};">${escapeHtml(p.stickLabel)}</span>
+          <div class="puppet-traits">${escapeHtml(p.traits)}</div>
+          <div class="puppet-stick-bar" style="background:${p.stickColor};"></div>
+        </div>
       `;
     }
 
-    function clearDuelQuiz(btn) {
-      const sec = btn.closest('section');
+    function renderPuppetShowdown(sec) {
       if (!sec) return;
-      sec.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('selected', 'key-answer', 'quiz-ok', 'quiz-err'));
-      sec.querySelectorAll('.qa-item').forEach(q => q.removeAttribute('data-prev-tf'));
-      sec.querySelectorAll('input').forEach(inp => {
-        inp.value = '';
-        setInputState(inp, '');
-        inp.removeAttribute('data-prev-val');
-        inp.removeAttribute('data-prev-state');
-      });
-      sec.querySelectorAll('.btn-reveal-one.active').forEach(b => b.classList.remove('active'));
-      const fb = sec.querySelector('.duel-feedback');
-      if (fb) { fb.innerHTML = ''; fb.classList.add('hidden'); }
+      const stage = sec.querySelector('.puppet-stage');
+      if (!stage) return;
+
+      const mode = sec.getAttribute('data-mode') || 'challenge';
+      const revealed = sec.getAttribute('data-revealed') === '1';
+
+      const btnCh = sec.querySelector('.btn-puppet-mode-challenge');
+      const btnRnd = sec.querySelector('.btn-puppet-mode-random');
+      if (btnCh) btnCh.classList.toggle('is-active', mode === 'challenge');
+      if (btnRnd) btnRnd.classList.toggle('is-active', mode === 'random');
+
+      if (mode === 'random') {
+        const idxA = parseInt(sec.getAttribute('data-rand-a') || '7', 10) % PUPPET_ORDER.length;
+        const idxB = parseInt(sec.getAttribute('data-rand-b') || '0', 10) % PUPPET_ORDER.length;
+        const safeB = idxA === idxB ? (idxA + 1) % PUPPET_ORDER.length : idxB;
+        const pA = PUPPETS[PUPPET_ORDER[idxA]];
+        const pB = PUPPETS[PUPPET_ORDER[safeB]];
+        const adj = sec.getAttribute('data-rand-adj') || 'braver';
+
+        const rosterHtml = PUPPET_ORDER.map((id, i) => {
+          const p = PUPPETS[id];
+          const isPair = (i === idxA || i === safeB);
+          return `<span class="puppet-roster-dot ${isPair ? 'active-pair' : ''}" onclick="pickRosterPuppet(this, ${i})" title="${escapeHtml(p.name)} — ${escapeHtml(p.stickLabel)}"><span class="stick-swatch" style="background:${p.stickColor};"></span>${escapeHtml(p.shortName)}</span>`;
+        }).join('');
+
+        const adjHtml = PUPPET_ADJS.map(a =>
+          `<button class="puppet-adj-chip ${a === adj ? 'is-active' : ''}" onclick="pickRandomAdj(this, '${a}')">${escapeHtml(a)}</button>`
+        ).join('');
+
+        stage.innerHTML = `
+          <div class="puppet-topbar">
+            <div class="flex items-center gap-1 shrink-0 font-oxford-sans">
+              <button onclick="rollRandomPuppetDuel(this)" class="px-2 py-0.5 rounded bg-[#E8AE38] text-[#14181B] border border-[#C8922A] text-[9.5px] font-bold cursor-pointer hover:opacity-90">🎲 New Pair</button>
+              <button onclick="swapRandomPuppets(this)" class="px-1.5 py-0.5 rounded bg-white text-[#1D3347] border border-[#CFD8E0] text-[9.5px] font-bold cursor-pointer hover:bg-[#EEF2F6]" title="Swap left &amp; right puppets">⇄ Swap</button>
+            </div>
+            <div class="puppet-roster overflow-x-auto">${rosterHtml}</div>
+          </div>
+          <div class="puppet-arena">
+            ${renderPuppetCardHtml(pA, 'left', '', 'Hold up ' + pA.name + ' (' + pA.stickLabel + ')')}
+            <div class="puppet-center">
+              <span class="puppet-vs-pill">VS &bull; SPEAK!</span>
+              <div class="puppet-adj-grid">${adjHtml}</div>
+            </div>
+            ${renderPuppetCardHtml(pB, 'right', '', 'Hold up ' + pB.name + ' (' + pB.stickLabel + ')')}
+          </div>
+          <div class="puppet-status-bar is-solved">
+            <span><strong>🗣️ Say:</strong> “<strong>${escapeHtml(pA.name)}</strong> is <strong class="underline decoration-[#C8922A]">${escapeHtml(adj)}</strong> than <strong>${escapeHtml(pB.name)}</strong>!”</span>
+            <button onclick="playPuppetClue(this)" class="shrink-0 px-2 py-0.5 rounded bg-[#3B6248] text-white text-[9.5px] font-bold cursor-pointer">🔊 Say</button>
+          </div>
+        `;
+        return;
+      }
+
+      // CHALLENGE MODE (6 guided rounds)
+      const roundIdx = Math.max(0, Math.min(PUPPET_ROUNDS.length - 1, parseInt(sec.getAttribute('data-round') || '0', 10) || 0));
+      const r = PUPPET_ROUNDS[roundIdx];
+      const pL = PUPPETS[r.left];
+      const pR = PUPPETS[r.right];
+      const solvedSet = getSolvedSet(sec);
+      const isSolved = solvedSet.has(String(roundIdx));
+      const pickedForm = sec.getAttribute('data-picked-form') || '';
+      const pickedPuppet = sec.getAttribute('data-picked-puppet') || '';
+
+      const formOk = isSolved || revealed || pickedForm === r.correctForm;
+      const puppetOk = isSolved || revealed || pickedPuppet === r.winner;
+
+      const leftClass = (puppetOk && r.winner === r.left) ? (revealed && !isSolved ? 'is-revealed' : 'is-picked-ok')
+        : (pickedPuppet === r.left && r.winner !== r.left ? 'is-picked-err' : '');
+      const rightClass = (puppetOk && r.winner === r.right) ? (revealed && !isSolved ? 'is-revealed' : 'is-picked-ok')
+        : (pickedPuppet === r.right && r.winner !== r.right ? 'is-picked-err' : '');
+
+      const choicesHtml = r.choices.map(ch => {
+        let cls = '';
+        if ((isSolved || revealed) && ch === r.correctForm) cls = 'is-ok';
+        else if (pickedForm === ch) cls = (ch === r.correctForm ? 'is-ok' : 'is-err');
+        const safeCh = ch.replace(/'/g, "\\'");
+        return `<button class="puppet-choice-btn ${cls}" onclick="pickPuppetForm(this, '${safeCh}')">${escapeHtml(ch)}</button>`;
+      }).join('');
+
+      const rosterHtml = PUPPET_ORDER.map(id => {
+        const p = PUPPETS[id];
+        const active = (id === r.left || id === r.right);
+        return `<span class="puppet-roster-dot ${active ? 'active-pair' : ''}" title="${escapeHtml(p.name)} — ${escapeHtml(p.stickLabel)}"><span class="stick-swatch" style="background:${p.stickColor};"></span>${escapeHtml(p.shortName)}</span>`;
+      }).join('');
+
+      let statusCls = '';
+      let statusText = '';
+      if (isSolved) {
+        statusCls = 'is-solved';
+        statusText = `✓ <strong>Correct! Hold up ${escapeHtml(PUPPETS[r.winner].name)} (${escapeHtml(PUPPETS[r.winner].stickLabel)}):</strong> “${escapeHtml(r.sentence)}”`;
+      } else if (revealed) {
+        statusCls = 'is-solved';
+        statusText = `👁 <strong>Answer (${escapeHtml(PUPPETS[r.winner].stickLabel)}):</strong> “${escapeHtml(r.sentence)}”`;
+      } else if (pickedPuppet && pickedPuppet !== r.winner) {
+        statusCls = 'is-warn';
+        statusText = `✗ Try the other puppet! Listen again &amp; check: <em>${escapeHtml(r.clue.replace('_____', formOk ? r.correctForm : '____'))}</em>`;
+      } else if (pickedForm && pickedForm !== r.correctForm) {
+        statusCls = 'is-warn';
+        statusText = `✗ Grammar tip: Check syllable count for <strong>“${escapeHtml(pickedForm)}”</strong> and try again!`;
+      } else if (formOk && !puppetOk) {
+        statusText = `👍 Great grammar! Now <strong>hold up &amp; tap</strong> the winning puppet (${escapeHtml(pL.name)} or ${escapeHtml(pR.name)})!`;
+      } else if (puppetOk && !formOk) {
+        statusText = `👍 Right puppet (${escapeHtml(PUPPETS[r.winner].stickLabel)})! Now tap the correct comparative form above.`;
+      } else {
+        statusText = `🎭 Students holding <strong>${escapeHtml(pL.shortName)}</strong> (${escapeHtml(pL.stickLabel)}) &amp; <strong>${escapeHtml(pR.shortName)}</strong> (${escapeHtml(pR.stickLabel)}) — ready!`;
+      }
+
+      const clueDisplay = (formOk)
+        ? r.clue.replace('_____', `<span class="text-[#3B6248] underline">${escapeHtml(r.correctForm)}</span>`)
+        : r.clue;
+
+      stage.innerHTML = `
+        <div class="puppet-topbar">
+          <div class="flex items-center gap-1 shrink-0 font-oxford-sans">
+            <button onclick="stepPuppetRound(this, -1)" class="puppet-nav-btn" title="Previous round">◀</button>
+            <span class="px-1.5 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[9.5px] font-bold">Round ${roundIdx + 1} / ${PUPPET_ROUNDS.length}</span>
+            <button onclick="stepPuppetRound(this, 1)" class="puppet-nav-btn" title="Next round">▶</button>
+            <span class="px-1.5 py-0.5 rounded bg-[#EEF2F6] border border-[#CFD8E0] text-[#1D3347] text-[9.5px] font-bold">✓ ${solvedSet.size} / ${PUPPET_ROUNDS.length}</span>
+          </div>
+          <div class="puppet-roster overflow-x-auto">${rosterHtml}</div>
+        </div>
+        <div class="puppet-arena">
+          ${renderPuppetCardHtml(pL, 'left', leftClass, 'Tap if ' + pL.name + ' wins!')}
+          <div class="puppet-center">
+            <div class="puppet-clue-text">${clueDisplay}</div>
+            <div class="puppet-choices">${choicesHtml}</div>
+          </div>
+          ${renderPuppetCardHtml(pR, 'right', rightClass, 'Tap if ' + pR.name + ' wins!')}
+        </div>
+        <div class="puppet-status-bar ${statusCls}">
+          <span class="truncate">${statusText}</span>
+          ${roundIdx < PUPPET_ROUNDS.length - 1 && (isSolved || revealed)
+            ? `<button onclick="stepPuppetRound(this, 1)" class="shrink-0 px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[9.5px] font-bold cursor-pointer">Next ▶</button>`
+            : `<button onclick="playPuppetClue(this)" class="shrink-0 px-2 py-0.5 rounded bg-[#3B6248] text-white text-[9.5px] font-bold cursor-pointer">🔊 Clue</button>`}
+        </div>
+      `;
+    }
+
+    function setPuppetMode(btn, mode) {
+      const sec = btn.closest('.puppet-activity');
+      if (!sec) return;
+      sec.setAttribute('data-mode', mode);
+      sec.setAttribute('data-picked-form', '');
+      sec.setAttribute('data-picked-puppet', '');
+      renderPuppetShowdown(sec);
+    }
+
+    function stepPuppetRound(btn, delta) {
+      const sec = btn.closest('.puppet-activity');
+      if (!sec) return;
+      const curr = parseInt(sec.getAttribute('data-round') || '0', 10) || 0;
+      const next = (curr + delta + PUPPET_ROUNDS.length) % PUPPET_ROUNDS.length;
+      sec.setAttribute('data-round', String(next));
+      sec.setAttribute('data-picked-form', '');
+      sec.setAttribute('data-picked-puppet', '');
+      renderPuppetShowdown(sec);
+    }
+
+    function pickPuppetForm(btn, form) {
+      const sec = btn.closest('.puppet-activity');
+      if (!sec) return;
+      const roundIdx = parseInt(sec.getAttribute('data-round') || '0', 10) || 0;
+      const r = PUPPET_ROUNDS[roundIdx];
+      sec.setAttribute('data-picked-form', form);
+      const pickedPuppet = sec.getAttribute('data-picked-puppet') || '';
+      if (form === r.correctForm && pickedPuppet === r.winner) {
+        const set = getSolvedSet(sec);
+        set.add(String(roundIdx));
+        saveSolvedSet(sec, set);
+        playAudioClip(r.audio, r.sentence);
+      }
+      renderPuppetShowdown(sec);
+    }
+
+    function pickPuppetCard(cardEl, side) {
+      const sec = cardEl.closest('.puppet-activity');
+      if (!sec) return;
+      const mode = sec.getAttribute('data-mode') || 'challenge';
+      if (mode === 'random') {
+        const key = side === 'left' ? 'data-rand-a' : 'data-rand-b';
+        const curr = parseInt(sec.getAttribute(key) || '0', 10) || 0;
+        const other = parseInt(sec.getAttribute(side === 'left' ? 'data-rand-b' : 'data-rand-a') || '1', 10) || 1;
+        let next = (curr + 1) % PUPPET_ORDER.length;
+        if (next === other) next = (next + 1) % PUPPET_ORDER.length;
+        sec.setAttribute(key, String(next));
+        renderPuppetShowdown(sec);
+        return;
+      }
+      const roundIdx = parseInt(sec.getAttribute('data-round') || '0', 10) || 0;
+      const r = PUPPET_ROUNDS[roundIdx];
+      const puppetId = side === 'left' ? r.left : r.right;
+      sec.setAttribute('data-picked-puppet', puppetId);
+      const pickedForm = sec.getAttribute('data-picked-form') || '';
+      if (puppetId === r.winner && pickedForm === r.correctForm) {
+        const set = getSolvedSet(sec);
+        set.add(String(roundIdx));
+        saveSolvedSet(sec, set);
+        playAudioClip(r.audio, r.sentence);
+      }
+      renderPuppetShowdown(sec);
+    }
+
+    function rollRandomPuppetDuel(btn) {
+      const sec = btn.closest('.puppet-activity');
+      if (!sec) return;
+      const prevA = parseInt(sec.getAttribute('data-rand-a') || '7', 10);
+      const prevB = parseInt(sec.getAttribute('data-rand-b') || '0', 10);
+      let a = prevA, b = prevB;
+      for (let tries = 0; tries < 12; tries++) {
+        a = Math.floor(Math.random() * PUPPET_ORDER.length);
+        b = Math.floor(Math.random() * (PUPPET_ORDER.length - 1));
+        if (b >= a) b++;
+        if (a !== prevA || b !== prevB) break;
+      }
+      sec.setAttribute('data-rand-a', String(a));
+      sec.setAttribute('data-rand-b', String(b));
+      renderPuppetShowdown(sec);
+    }
+
+    function swapRandomPuppets(btn) {
+      const sec = btn.closest('.puppet-activity');
+      if (!sec) return;
+      const a = sec.getAttribute('data-rand-a') || '7';
+      const b = sec.getAttribute('data-rand-b') || '0';
+      sec.setAttribute('data-rand-a', b);
+      sec.setAttribute('data-rand-b', a);
+      renderPuppetShowdown(sec);
+    }
+
+    function pickRandomAdj(btn, adj) {
+      const sec = btn.closest('.puppet-activity');
+      if (!sec) return;
+      sec.setAttribute('data-rand-adj', adj);
+      renderPuppetShowdown(sec);
+    }
+
+    function pickRosterPuppet(el, idx) {
+      const sec = el.closest('.puppet-activity');
+      if (!sec || sec.getAttribute('data-mode') !== 'random') return;
+      const currA = parseInt(sec.getAttribute('data-rand-a') || '7', 10);
+      const currB = parseInt(sec.getAttribute('data-rand-b') || '0', 10);
+      if (idx === currA || idx === currB) return;
+      sec.setAttribute('data-rand-b', String(idx));
+      renderPuppetShowdown(sec);
+    }
+
+    function playPuppetClue(btn) {
+      const sec = btn.closest('.puppet-activity');
+      if (!sec) return;
+      updateAudioUi(false);
+      if (sec.getAttribute('data-mode') === 'random') {
+        const pA = PUPPETS[PUPPET_ORDER[parseInt(sec.getAttribute('data-rand-a') || '7', 10) % PUPPET_ORDER.length]];
+        const pB = PUPPETS[PUPPET_ORDER[parseInt(sec.getAttribute('data-rand-b') || '0', 10) % PUPPET_ORDER.length]];
+        const adj = sec.getAttribute('data-rand-adj') || 'braver';
+        speakText(`${pA.name} is ${adj} than ${pB.name}!`);
+        return;
+      }
+      const roundIdx = parseInt(sec.getAttribute('data-round') || '0', 10) || 0;
+      const r = PUPPET_ROUNDS[roundIdx];
+      playAudioClip(r.audio, r.tts);
+    }
+
+    function resetPuppetShowdown(btn) {
+      const sec = btn.closest('.puppet-activity');
+      if (!sec) return;
+      sec.setAttribute('data-round', '0');
+      sec.setAttribute('data-solved', '');
+      sec.setAttribute('data-picked-form', '');
+      sec.setAttribute('data-picked-puppet', '');
+      sec.setAttribute('data-revealed', '0');
+      renderPuppetShowdown(sec);
       updateSectionKeysBtn(sec);
     }
+
+    renderPuppetShowdown(document.getElementById('sec-duel-quiz'));
 
     /* =================================================================== */
     /* CLASSROOM TEACH MODALS (VOCABULARY & GRAMMAR MINI-LESSON)           */
@@ -2589,7 +3268,7 @@
       { id: 'sec-hangar-vocab', title: '1. Visual Diagram: Label the Space Mission' },
       { id: 'sec-classify', title: '2. Word Bank: Space vs. Starship' },
       { id: 'sec-comp-practice', title: '3. Grammar Practice: Planetary Data Report' },
-      { id: 'sec-duel-quiz', title: '4. Planetary Duel Quiz: Choose & Compare' }
+      { id: 'sec-duel-quiz', title: '4. Stick Puppet Showdown: Hold Up & Compare!' }
     ];
 
     function syncZoomStateBack() {
@@ -2659,6 +3338,15 @@
         if (mFb && oFb) { oFb.innerHTML = mFb.innerHTML; oFb.className = mFb.className; }
       }
 
+      if (activeZoomSecId === 'sec-duel-quiz') {
+        ['data-mode', 'data-round', 'data-solved', 'data-picked-form', 'data-picked-puppet', 'data-rand-a', 'data-rand-b', 'data-rand-adj', 'data-revealed'].forEach(attr => {
+          if (modalSec.hasAttribute(attr)) origSec.setAttribute(attr, modalSec.getAttribute(attr));
+        });
+        renderPuppetShowdown(origSec);
+        updateSectionKeysBtn(origSec);
+        return;
+      }
+
       const origInputs = origSec.querySelectorAll('input');
       const modalInputs = modalSec.querySelectorAll('input');
       modalInputs.forEach((mi, idx) => {
@@ -2723,6 +3411,15 @@
         el.classList.remove('cursor-pointer', 'hover:text-[#C84B24]');
       });
 
+      if (activeZoomSecId === 'sec-duel-quiz') {
+        ['data-mode', 'data-round', 'data-solved', 'data-picked-form', 'data-picked-puppet', 'data-rand-a', 'data-rand-b', 'data-rand-adj', 'data-revealed'].forEach(attr => {
+          if (modalSec.hasAttribute(attr)) origSec.setAttribute(attr, modalSec.getAttribute(attr));
+        });
+        renderPuppetShowdown(origSec);
+        updateSectionKeysBtn(origSec);
+        return;
+      }
+
       const origInputs = origSec.querySelectorAll('input');
       const cloneInputs = clone.querySelectorAll('input');
       origInputs.forEach((oi, i) => {
@@ -2780,7 +3477,7 @@
         }
         return;
       }
-      if (e.target.closest('button, input, select, textarea, label, a, .vocab-chip, .vocab-dropzone, .diagram-callout, .diagram-lens, .sort-chip, .sort-box, .tf-btn, .btn-reveal-one, [onclick]')) return;
+      if (e.target.closest('button, input, select, textarea, label, a, .vocab-chip, .vocab-dropzone, .diagram-callout, .diagram-lens, .sort-chip, .sort-box, .tf-btn, .btn-reveal-one, .puppet-card, .puppet-choice-btn, .puppet-adj-chip, .puppet-nav-btn, .puppet-roster-dot, [onclick]')) return;
       const sel = window.getSelection ? window.getSelection().toString().trim() : '';
       if (sel.length > 0) return;
       openZoom(sec.id);
@@ -2831,7 +3528,7 @@
       document.addEventListener('touchstart', (e) => {
         if (!e.touches || e.touches.length !== 1) { touchTap = null; return; }
         if (e.target.closest('.vocab-chip, .sort-chip')) return;
-        const tapEl = e.target.closest('button, input, label, [onclick], .ox-badge, h2, #duel-planet-strip, .grammar-focus-box, .vocab-dropzone, .diagram-lens, .sort-box, .tf-btn, .btn-reveal-one, #main-spread section[id^="sec-"]');
+        const tapEl = e.target.closest('button, input, label, [onclick], .ox-badge, h2, #duel-planet-strip, .grammar-focus-box, .vocab-dropzone, .diagram-lens, .sort-box, .tf-btn, .btn-reveal-one, .puppet-card, .puppet-choice-btn, .puppet-adj-chip, .puppet-nav-btn, .puppet-roster-dot, #main-spread section[id^="sec-"]');
         if (!tapEl) return;
         const t = e.touches[0];
         touchTap = { x: t.clientX, y: t.clientY, maxDist: 0, el: tapEl, time: Date.now() };
@@ -2858,7 +3555,7 @@
       document.addEventListener('pointerdown', (e) => {
         if (e.pointerType !== 'pen') return;
         if (e.target.closest('.vocab-chip, .sort-chip')) return;
-        const tapEl = e.target.closest('button, input, label, [onclick], .ox-badge, h2, #duel-planet-strip, .grammar-focus-box, .vocab-dropzone, .diagram-lens, .sort-box, .tf-btn, .btn-reveal-one, #main-spread section[id^="sec-"]');
+        const tapEl = e.target.closest('button, input, label, [onclick], .ox-badge, h2, #duel-planet-strip, .grammar-focus-box, .vocab-dropzone, .diagram-lens, .sort-box, .tf-btn, .btn-reveal-one, .puppet-card, .puppet-choice-btn, .puppet-adj-chip, .puppet-nav-btn, .puppet-roster-dot, #main-spread section[id^="sec-"]');
         if (!tapEl) return;
         penTap = { x: e.clientX, y: e.clientY, maxDist: 0, el: tapEl, time: Date.now() };
       }, { passive: true });
@@ -2872,7 +3569,7 @@
 
       document.addEventListener('contextmenu', (e) => {
         if (e.target.closest('input, textarea')) return;
-        if (e.target.closest('button, .ox-badge, h2, #duel-planet-strip, .grammar-focus-box, .vocab-card, .vocab-dropzone, .sort-box, #main-spread section[id^="sec-"]')) {
+        if (e.target.closest('button, .ox-badge, h2, #duel-planet-strip, .grammar-focus-box, .vocab-card, .vocab-dropzone, .sort-box, .puppet-card, #main-spread section[id^="sec-"]')) {
           e.preventDefault();
         }
       });
