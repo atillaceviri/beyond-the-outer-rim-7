@@ -374,10 +374,10 @@
     }
 
     /* Fullscreen Modal Explicit Display & Layering Guarantees */
-    #zoom-modal.hidden, #teach-vocab-modal.hidden, #teach-grammar-modal.hidden {
+    #zoom-modal.hidden, #teach-vocab-modal.hidden, #teach-grammar-modal.hidden, #puppet-cast-modal.hidden {
       display: none !important;
     }
-    #zoom-modal:not(.hidden), #teach-vocab-modal:not(.hidden), #teach-grammar-modal:not(.hidden) {
+    #zoom-modal:not(.hidden), #teach-vocab-modal:not(.hidden), #teach-grammar-modal:not(.hidden), #puppet-cast-modal:not(.hidden) {
       display: flex !important;
       position: fixed !important;
       inset: 0 !important;
@@ -539,6 +539,34 @@
       border-radius: 999px;
       line-height: 1.35;
       letter-spacing: 0.01em;
+    }
+    .puppet-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .puppet-stat-pill {
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      color: #1D3347;
+      background: #FDF6E2;
+      border: 1px solid #C8922A;
+      padding: 0 5px;
+      border-radius: 999px;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .puppet-bio {
+      display: none;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 12px;
+      color: #3E4C59;
+      text-align: center;
+      line-height: 1.25;
+      max-width: 240px;
     }
     .puppet-traits {
       display: none;
@@ -741,7 +769,9 @@
     #zoom-body .puppet-stick-mini { width: 18px; height: 24px; border-radius: 0 0 8px 8px; margin-top: -3px; }
     #zoom-body .puppet-name { font-size: 20px; }
     #zoom-body .puppet-stick-label { font-size: 13px; padding: 2px 10px; }
-    #zoom-body .puppet-traits { display: block; font-size: 13px; }
+    #zoom-body .puppet-stat-pill { font-size: 14px; padding: 2px 11px; border-width: 1.5px; }
+    #zoom-body .puppet-bio { display: block; font-size: 13.5px; }
+    #zoom-body .puppet-traits { display: none; }
     #zoom-body .puppet-stick-bar { height: 7px; }
     #zoom-body .puppet-clue-text { font-size: 19px; line-height: 1.3; }
     #zoom-body .puppet-choices { gap: 10px; }
@@ -1461,6 +1491,7 @@
               </div>
             </div>
             <div class="no-print font-oxford-sans flex items-center gap-1 shrink-0">
+              <button onclick="openPuppetCast()" class="px-1.5 py-0.5 rounded bg-[#C84B24] text-white text-[9.5px] font-bold cursor-pointer hover:opacity-90" title="Meet all 8 stick puppets &amp; their stats before playing">📖 Cast</button>
               <button onclick="setPuppetMode(this, 'challenge')" class="puppet-mode-btn btn-puppet-mode-challenge is-active" title="6 guided listening &amp; comparison rounds">🎭 6 Rounds</button>
               <button onclick="setPuppetMode(this, 'random')" class="puppet-mode-btn btn-puppet-mode-random" title="Random speaking duel with all 8 stick puppets">🎲 Random</button>
               <button onclick="playPuppetClue(this)" class="px-1.5 py-0.5 rounded bg-[#3B6248] text-white text-[9.5px] font-bold cursor-pointer hover:opacity-90" title="Listen to round clue or model sentence">🔊 Clue</button>
@@ -1502,6 +1533,27 @@
       </div>
     </footer>
 
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MEET THE 8 STICK PUPPETS! (CHARACTER STATS & BIO GUIDE MODAL)       -->
+  <!-- =================================================================== -->
+  <div id="puppet-cast-modal" class="no-print hidden fixed inset-0 z-50 w-full h-full bg-[#FDFCF9] paper-grain flex flex-col justify-between" style="display: none;">
+    <div class="shrink-0 bg-[#1D3347] text-[#FDFCF9] border-b-2 border-[#C8922A] px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 font-oxford-sans">
+      <div class="flex items-center gap-2.5">
+        <span class="px-2 py-0.5 rounded bg-[#C84B24] text-white text-[11px] font-bold tracking-wider uppercase">📖 Character Guide</span>
+        <span class="font-bold text-[#E8AE38] text-sm md:text-base">Meet the 8 Stick Puppets! — Compare Height, Age, Speed &amp; Ratings</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-cast-tr" onclick="togglePuppetCastTr()" class="px-3 py-1 rounded bg-[#294863] text-[#FDFCF9] border border-[#E8AE38]/60 text-xs font-bold cursor-pointer hover:bg-[#365D7D]">🇹🇷 TR Hints: Off</button>
+        <button onclick="closePuppetCast()" class="px-3 py-1 rounded bg-[#C84B24] text-white text-xs font-bold cursor-pointer hover:opacity-90">✕ Close</button>
+      </div>
+    </div>
+    <div id="puppet-cast-grid" class="flex-1 overflow-y-auto p-4 md:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 max-w-[1460px] w-full mx-auto content-start"></div>
+    <div class="shrink-0 bg-[#F3F6F9] border-t border-[#CFD8E0] px-5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-oxford-sans text-[#52606D]">
+      <span>💡 <strong>Teacher Tip:</strong> Tap any character card to hear their English intro! Students compare the numbers on the cards — no movie knowledge needed.</span>
+      <button onclick="closePuppetCast()" class="px-3.5 py-1 rounded bg-[#1D3347] text-[#E8AE38] font-bold cursor-pointer">▶ Start Showdown!</button>
+    </div>
   </div>
 
   <!-- =================================================================== -->
@@ -2461,6 +2513,9 @@
       yoda: {
         id: 'yoda', name: 'Yoda', shortName: 'Yoda',
         stickColor: '#2E7D32', stickLabel: 'Green Stick', traits: 'tiny • old • wise',
+        stats: { height: '66 cm', age: '900 yrs', speed: '20 km/h', danger: '2/5', smart: '5/5', friendly: '4/5' },
+        bio: 'A tiny, 900-year-old wise Jedi Master.',
+        trBio: '900 yaşında, çok bilge ve ufak tefek Jedi ustası.',
         svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="30" fill="#EDF4EE" stroke="#2E7D32" stroke-width="2.5"/>
           <path d="M8 29 L22 25 L22 36 Z" fill="#6F9A58" stroke="#2E4C27" stroke-width="1.5" stroke-linejoin="round"/>
@@ -2476,6 +2531,9 @@
       chewbacca: {
         id: 'chewbacca', name: 'Chewbacca', shortName: 'Chewie',
         stickColor: '#E0A11B', stickLabel: 'Yellow Stick', traits: 'tall • furry • friendly',
+        stats: { height: '230 cm', age: '200 yrs', speed: '35 km/h', danger: '2/5', smart: '3/5', friendly: '5/5' },
+        bio: 'A giant, tall, super friendly furry co-pilot!',
+        trBio: 'Çok uzun boylu, tüylü ve son derece arkadaş canlısı yardımcı pilot!',
         svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="30" fill="#FDF6E2" stroke="#C8922A" stroke-width="2.5"/>
           <path d="M17 57 C15 39 17 16 32 16 C47 16 49 39 47 57 Z" fill="#7D4F2D" stroke="#3E2514" stroke-width="1.7"/>
@@ -2491,6 +2549,9 @@
       vader: {
         id: 'vader', name: 'Darth Vader', shortName: 'Vader',
         stickColor: '#C83E2B', stickLabel: 'Red Stick', traits: 'dark • scary • dangerous',
+        stats: { height: '202 cm', age: '45 yrs', speed: '25 km/h', danger: '5/5', smart: '4/5', friendly: '1/5' },
+        bio: 'A dark, scary villain with a red lightsaber!',
+        trBio: 'Kırmızı ışın kılıçlı, karanlık ve çok tehlikeli kötü karakter!',
         svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="30" fill="#FBEAE7" stroke="#C83E2B" stroke-width="2.5"/>
           <path d="M16 57 L20 42 L44 42 L48 57 Z" fill="#1D2227" stroke="#0C0E11" stroke-width="1.6"/>
@@ -2507,6 +2568,9 @@
       luke: {
         id: 'luke', name: 'Luke Skywalker', shortName: 'Luke',
         stickColor: '#1D74C6', stickLabel: 'Blue Stick', traits: 'young • brave • Jedi',
+        stats: { height: '172 cm', age: '22 yrs', speed: '40 km/h', danger: '2/5', smart: '4/5', friendly: '4/5' },
+        bio: 'A young, brave Jedi hero learning the Force.',
+        trBio: 'Genç ve cesur bir Jedi kahramanı.',
         svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="30" fill="#EBF4FC" stroke="#1D74C6" stroke-width="2.5"/>
           <path d="M19 57 L22 42 L42 42 L45 57 Z" fill="#EAE3D5" stroke="#5E5242" stroke-width="1.5"/>
@@ -2523,6 +2587,9 @@
       leia: {
         id: 'leia', name: 'Princess Leia', shortName: 'Leia',
         stickColor: '#E0A11B', stickLabel: 'Yellow Stick', traits: 'smart • brave • leader',
+        stats: { height: '155 cm', age: '22 yrs', speed: '32 km/h', danger: '2/5', smart: '5/5', friendly: '4/5' },
+        bio: 'A very smart, brave Rebel leader and strategist.',
+        trBio: 'Çok zeki ve cesur bir lider.',
         svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="30" fill="#FDF8EC" stroke="#C8922A" stroke-width="2.5"/>
           <circle cx="17" cy="29" r="7" fill="#4A2E20" stroke="#2D1B12" stroke-width="1.5"/>
@@ -2539,6 +2606,9 @@
       r2d2: {
         id: 'r2d2', name: 'R2-D2', shortName: 'R2-D2',
         stickColor: '#7442A8', stickLabel: 'Purple Stick', traits: 'clever • loyal • droid',
+        stats: { height: '109 cm', age: '35 yrs', speed: '15 km/h', danger: '1/5', smart: '5/5', friendly: '5/5' },
+        bio: 'A clever, loyal little robot on small wheels.',
+        trBio: 'Küçük tekerlekli, zeki ve sadık robot.',
         svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="30" fill="#F4EFFA" stroke="#7442A8" stroke-width="2.5"/>
           <rect x="19" y="30" width="26" height="25" rx="3" fill="#F8FAFC" stroke="#334155" stroke-width="1.6"/>
@@ -2555,6 +2625,9 @@
       bb8: {
         id: 'bb8', name: 'BB-8', shortName: 'BB-8',
         stickColor: '#7442A8', stickLabel: 'Purple Stick', traits: 'fast • round • droid',
+        stats: { height: '67 cm', age: '5 yrs', speed: '60 km/h', danger: '1/5', smart: '4/5', friendly: '5/5' },
+        bio: 'A round, super-fast rolling ball droid!',
+        trBio: 'Top gibi yuvarlanan, süper hızlı robot!',
         svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="30" fill="#F4EFFA" stroke="#7442A8" stroke-width="2.5"/>
           <line x1="35" y1="16" x2="35" y2="10" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>
@@ -2570,6 +2643,9 @@
       trooper: {
         id: 'trooper', name: 'Stormtrooper', shortName: 'Trooper',
         stickColor: '#0D8FA8', stickLabel: 'Teal Stick', traits: 'funny • clumsy • armored',
+        stats: { height: '183 cm', age: '28 yrs', speed: '22 km/h', danger: '3/5', smart: '2/5', friendly: '2/5' },
+        bio: 'An Imperial soldier who often makes funny mistakes.',
+        trBio: 'Sık sık komik hatalar yapan beyaz zırhlı asker.',
         svg: `<svg viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="30" fill="#EAF7FA" stroke="#0D8FA8" stroke-width="2.5"/>
           <path d="M18 57 L21 43 L43 43 L46 57 Z" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
@@ -2588,6 +2664,7 @@
       {
         left: 'chewbacca', right: 'yoda',
         choices: ['taller', 'more tall'], correctForm: 'taller', winner: 'chewbacca',
+        statKey: 'height', statIcon: '📏', statLabel: '',
         clue: 'Hold up the _____ puppet!',
         sentence: 'Chewbacca is taller than Yoda!',
         audio: 'audio/p4_puppet_1.mp3',
@@ -2596,6 +2673,7 @@
       {
         left: 'vader', right: 'bb8',
         choices: ['dangerouser', 'more dangerous'], correctForm: 'more dangerous', winner: 'vader',
+        statKey: 'danger', statIcon: '⚠', statLabel: 'Danger ',
         clue: 'Hold up the _____ character!',
         sentence: 'Darth Vader is more dangerous than BB-8!',
         audio: 'audio/p4_puppet_2.mp3',
@@ -2604,6 +2682,7 @@
       {
         left: 'bb8', right: 'r2d2',
         choices: ['faster', 'more fast'], correctForm: 'faster', winner: 'bb8',
+        statKey: 'speed', statIcon: '⚡', statLabel: '',
         clue: 'Hold up the _____ droid!',
         sentence: 'BB-8 is faster than R2-D2!',
         audio: 'audio/p4_puppet_3.mp3',
@@ -2612,6 +2691,7 @@
       {
         left: 'yoda', right: 'luke',
         choices: ['more old', 'older'], correctForm: 'older', winner: 'yoda',
+        statKey: 'age', statIcon: '⏳', statLabel: '',
         clue: 'Hold up the _____ Jedi Master!',
         sentence: 'Yoda is older than Luke Skywalker!',
         audio: 'audio/p4_puppet_4.mp3',
@@ -2620,6 +2700,7 @@
       {
         left: 'leia', right: 'trooper',
         choices: ['smarter', 'more smart'], correctForm: 'smarter', winner: 'leia',
+        statKey: 'smart', statIcon: '🧠', statLabel: 'Smart ',
         clue: 'Hold up the _____ character!',
         sentence: 'Princess Leia is smarter than a Stormtrooper!',
         audio: 'audio/p4_puppet_5.mp3',
@@ -2628,6 +2709,7 @@
       {
         left: 'chewbacca', right: 'vader',
         choices: ['more friendly', 'friendlier'], correctForm: 'friendlier', winner: 'chewbacca',
+        statKey: 'friendly', statIcon: '😊', statLabel: 'Friendly ',
         clue: 'Hold up the _____ character!',
         sentence: 'Chewbacca is friendlier than Darth Vader!',
         audio: 'audio/p4_puppet_6.mp3',
@@ -2636,6 +2718,16 @@
     ];
 
     const PUPPET_ADJS = ['taller', 'shorter', 'older', 'faster', 'braver', 'smarter', 'friendlier', 'more dangerous'];
+    const ADJ_STAT_MAP = {
+      taller: { key: 'height', icon: '📏', label: '' },
+      shorter: { key: 'height', icon: '📏', label: '' },
+      older: { key: 'age', icon: '⏳', label: '' },
+      faster: { key: 'speed', icon: '⚡', label: '' },
+      braver: { key: 'smart', icon: '🧠', label: 'Smart ' },
+      smarter: { key: 'smart', icon: '🧠', label: 'Smart ' },
+      friendlier: { key: 'friendly', icon: '😊', label: 'Friendly ' },
+      'more dangerous': { key: 'danger', icon: '⚠', label: 'Danger ' }
+    };
 
     function getSolvedSet(sec) {
       const raw = (sec.getAttribute('data-solved') || '').trim();
@@ -2646,7 +2738,7 @@
       sec.setAttribute('data-solved', Array.from(set).sort().join(','));
     }
 
-    function renderPuppetCardHtml(p, side, stateClass, titleHint) {
+    function renderPuppetCardHtml(p, side, stateClass, titleHint, statBadge) {
       return `
         <div class="puppet-card ${stateClass}" onclick="pickPuppetCard(this, '${side}')" title="${escapeHtml(titleHint)}">
           <div class="puppet-svg-wrap">
@@ -2654,11 +2746,68 @@
             <span class="puppet-stick-mini" style="background:${p.stickColor};"></span>
           </div>
           <div class="puppet-name">${escapeHtml(p.name)}</div>
-          <span class="puppet-stick-label" style="background:${p.stickColor};">${escapeHtml(p.stickLabel)}</span>
-          <div class="puppet-traits">${escapeHtml(p.traits)}</div>
+          <div class="puppet-meta-row">
+            <span class="puppet-stick-label" style="background:${p.stickColor};">${escapeHtml(p.stickLabel)}</span>
+            ${statBadge ? `<span class="puppet-stat-pill">${escapeHtml(statBadge)}</span>` : ''}
+          </div>
+          <div class="puppet-bio">${escapeHtml(p.bio)}</div>
           <div class="puppet-stick-bar" style="background:${p.stickColor};"></div>
         </div>
       `;
+    }
+
+    let puppetCastTrOn = false;
+    function renderPuppetCastModal() {
+      const grid = document.getElementById('puppet-cast-grid');
+      if (!grid) return;
+      grid.innerHTML = PUPPET_ORDER.map(id => {
+        const p = PUPPETS[id];
+        const s = p.stats;
+        return `
+          <div onclick="speakPuppetIntro('${id}')" class="bg-white border-2 border-[#CFD8E0] hover:border-[#C8922A] rounded-xl p-3 flex flex-col items-center gap-2 shadow-sm cursor-pointer transition relative overflow-hidden">
+            <div class="flex flex-col items-center">
+              <div class="w-[62px] h-[62px]">${p.svg}</div>
+              <span class="block w-[14px] h-[16px] rounded-b-md -mt-1 border border-black/20 border-t-0" style="background:${p.stickColor};"></span>
+            </div>
+            <div class="text-center">
+              <div class="font-bold text-[#1D3347] text-[15px] leading-tight">${escapeHtml(p.name)}</div>
+              <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-white font-oxford-sans text-[10px] font-bold" style="background:${p.stickColor};">${escapeHtml(p.stickLabel)}</span>
+            </div>
+            <p class="font-oxford-sans text-[11.5px] text-[#3E4C59] text-center m-0 leading-snug">${escapeHtml(p.bio)}</p>
+            ${puppetCastTrOn ? `<p class="font-oxford-sans text-[11px] text-[#C84B24] font-semibold text-center m-0 leading-snug">🇹🇷 ${escapeHtml(p.trBio)}</p>` : ''}
+            <div class="w-full grid grid-cols-3 gap-1 pt-1.5 border-t border-[#E6ECF2] font-oxford-sans text-[10.5px] text-[#1D3347] font-bold text-center">
+              <div class="bg-[#F3F6F9] rounded px-1 py-0.5">📏 ${escapeHtml(s.height)}</div>
+              <div class="bg-[#F3F6F9] rounded px-1 py-0.5">⏳ ${escapeHtml(s.age)}</div>
+              <div class="bg-[#F3F6F9] rounded px-1 py-0.5">⚡ ${escapeHtml(s.speed)}</div>
+              <div class="bg-[#FBEAE7] rounded px-1 py-0.5 text-[#9A3314]">⚠ ${escapeHtml(s.danger)}</div>
+              <div class="bg-[#FDF6E2] rounded px-1 py-0.5">🧠 ${escapeHtml(s.smart)}</div>
+              <div class="bg-[#EDF4EE] rounded px-1 py-0.5 text-[#22442D]">😊 ${escapeHtml(s.friendly)}</div>
+            </div>
+            <div class="absolute left-0 right-0 bottom-0 h-1.5" style="background:${p.stickColor};"></div>
+          </div>
+        `;
+      }).join('');
+    }
+    function openPuppetCast() {
+      renderPuppetCastModal();
+      const m = document.getElementById('puppet-cast-modal');
+      if (m) { m.classList.remove('hidden'); m.style.display = 'flex'; }
+    }
+    function closePuppetCast() {
+      const m = document.getElementById('puppet-cast-modal');
+      if (m) { m.classList.add('hidden'); m.style.display = 'none'; }
+    }
+    function togglePuppetCastTr() {
+      puppetCastTrOn = !puppetCastTrOn;
+      const btn = document.getElementById('btn-cast-tr');
+      if (btn) btn.textContent = puppetCastTrOn ? '🇹🇷 TR Hints: On' : '🇹🇷 TR Hints: Off';
+      renderPuppetCastModal();
+    }
+    function speakPuppetIntro(id) {
+      const p = PUPPETS[id];
+      if (!p) return;
+      updateAudioUi(false);
+      speakText(`${p.name}. ${p.bio}`);
     }
 
     function renderPuppetShowdown(sec) {
@@ -2701,12 +2850,12 @@
             <div class="puppet-roster overflow-x-auto">${rosterHtml}</div>
           </div>
           <div class="puppet-arena">
-            ${renderPuppetCardHtml(pA, 'left', '', 'Hold up ' + pA.name + ' (' + pA.stickLabel + ')')}
+            ${(() => { const st = ADJ_STAT_MAP[adj] || { key: 'speed', icon: '⚡', label: '' }; return renderPuppetCardHtml(pA, 'left', '', 'Hold up ' + pA.name + ' (' + pA.stickLabel + ')', st.icon + ' ' + st.label + pA.stats[st.key]); })()}
             <div class="puppet-center">
               <span class="puppet-vs-pill">VS &bull; SPEAK!</span>
               <div class="puppet-adj-grid">${adjHtml}</div>
             </div>
-            ${renderPuppetCardHtml(pB, 'right', '', 'Hold up ' + pB.name + ' (' + pB.stickLabel + ')')}
+            ${(() => { const st = ADJ_STAT_MAP[adj] || { key: 'speed', icon: '⚡', label: '' }; return renderPuppetCardHtml(pB, 'right', '', 'Hold up ' + pB.name + ' (' + pB.stickLabel + ')', st.icon + ' ' + st.label + pB.stats[st.key]); })()}
           </div>
           <div class="puppet-status-bar is-solved">
             <span><strong>🗣️ Say:</strong> “<strong>${escapeHtml(pA.name)}</strong> is <strong class="underline decoration-[#C8922A]">${escapeHtml(adj)}</strong> than <strong>${escapeHtml(pB.name)}</strong>!”</span>
@@ -2785,12 +2934,12 @@
           <div class="puppet-roster overflow-x-auto">${rosterHtml}</div>
         </div>
         <div class="puppet-arena">
-          ${renderPuppetCardHtml(pL, 'left', leftClass, 'Tap if ' + pL.name + ' wins!')}
+          ${renderPuppetCardHtml(pL, 'left', leftClass, 'Tap if ' + pL.name + ' wins!', r.statIcon + ' ' + r.statLabel + pL.stats[r.statKey])}
           <div class="puppet-center">
             <div class="puppet-clue-text">${clueDisplay}</div>
             <div class="puppet-choices">${choicesHtml}</div>
           </div>
-          ${renderPuppetCardHtml(pR, 'right', rightClass, 'Tap if ' + pR.name + ' wins!')}
+          ${renderPuppetCardHtml(pR, 'right', rightClass, 'Tap if ' + pR.name + ' wins!', r.statIcon + ' ' + r.statLabel + pR.stats[r.statKey])}
         </div>
         <div class="puppet-status-bar ${statusCls}">
           <span class="truncate">${statusText}</span>
@@ -3641,8 +3790,10 @@
       const zoomOpen = !document.getElementById('zoom-modal').classList.contains('hidden');
       const tvOpen = !document.getElementById('teach-vocab-modal').classList.contains('hidden');
       const tgOpen = !document.getElementById('teach-grammar-modal').classList.contains('hidden');
+      const castOpen = !document.getElementById('puppet-cast-modal').classList.contains('hidden');
       if (e.key === 'Escape') {
-        if (tvOpen) closeTeachVocab();
+        if (castOpen) closePuppetCast();
+        else if (tvOpen) closeTeachVocab();
         else if (tgOpen) closeTeachGrammar();
         else if (zoomOpen) closeZoom();
       } else if (tvOpen) {
