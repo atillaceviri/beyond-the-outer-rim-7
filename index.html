@@ -1015,7 +1015,7 @@
       document.body.classList.remove('a4-mode');
       document.body.classList.toggle('mobile-page-active', pageIndex > 0);
       const mobPill = document.getElementById('mobile-page-pill');
-      const mobLabels = { 1: 'P1–2 • First Contact', 2: 'P3–4 • Planetary Duel', 3: 'P5–6 • Sector 7', 4: 'P7–8 • Future & Bridge', 5: 'P9–10 • Project' };
+      const mobLabels = { 1: 'P1–2 Briefing', 2: 'P3–4 Duel', 3: 'P5–6 Sector 7', 4: 'P7–8 Bridge', 5: 'P9–10 Finale' };
       if (mobPill) {
         if (pageIndex > 0 && mobLabels[pageIndex]) {
           mobPill.textContent = mobLabels[pageIndex];

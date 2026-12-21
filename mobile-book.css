@@ -125,6 +125,11 @@
     gap: 4px 6px !important;
     line-height: 1.25 !important;
   }
+  .zbook-shell > header > div:first-child > span:nth-child(4),
+  .zbook-shell > header > div:first-child > span:nth-child(5),
+  .zbook-shell > header > div:last-child > span {
+    display: none !important;
+  }
   .zbook-shell > header > div:last-child {
     display: flex !important;
     flex-wrap: wrap !important;
@@ -198,7 +203,10 @@
   section > div:first-child > div:first-child {
     width: 100% !important;
     min-width: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
     align-items: flex-start !important;
+    gap: 8px !important;
   }
   section > div:first-child > div:first-child > div:last-child {
     flex: 1 1 auto !important;
@@ -302,11 +310,19 @@
     min-height: 30px !important;
     font-size: 12px !important;
   }
-  #sec-vocab .vocab-photo-wrap,
-  #sec-vocab .vocab-card img {
+  #sec-vocab .vocab-photo-wrap {
     height: auto !important;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 4 / 3 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+  }
+  #sec-vocab .vocab-photo-wrap img,
+  #sec-vocab .vocab-card img {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
     object-fit: cover !important;
+    display: block !important;
   }
   #sec-listening .grid-cols-2,
   #sec-listening .grid-cols-12,
