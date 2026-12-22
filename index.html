@@ -154,10 +154,10 @@
       -webkit-touch-callout: none;
     }
 
-    #qr-modal.hidden {
+    #qr-modal.hidden, #contents-modal.hidden {
       display: none !important;
     }
-    #qr-modal:not(.hidden) {
+    #qr-modal:not(.hidden), #contents-modal:not(.hidden) {
       display: flex !important;
       position: fixed !important;
       inset: 0 !important;
@@ -404,6 +404,10 @@
             <span class="md:hidden">← Cover</span>
           </button>
         </div>
+        <button onclick="openContentsModal()" class="px-2.5 md:px-3 py-1 rounded-lg font-mono font-bold bg-[#E8AE38] text-[#14181B] border border-[#C8922A] hover:opacity-90 cursor-pointer whitespace-nowrap" title="Table of Contents (Scope &amp; Sequence)">
+          <span class="hidden md:inline">📑 Contents</span>
+          <span class="md:hidden">📑</span>
+        </button>
         <button onclick="openQrModal()" class="px-2.5 md:px-3 py-1 rounded-lg font-mono font-bold bg-[#1D3347] text-[#E8AE38] border border-[#E8AE38] hover:bg-[#294863] cursor-pointer whitespace-nowrap">
           <span class="hidden md:inline">📱 QR Share</span>
           <span class="md:hidden">📱 QR</span>
@@ -696,7 +700,7 @@
     <!-- ================================================================= -->
     <footer class="no-print w-full px-3.5 py-2 rounded-xl bg-[#14181B] text-[#F7F3E8] border-2 border-[#365D7D] flex flex-wrap items-center justify-between gap-2 text-xs shrink-0 shadow-md">
       <div class="font-mono font-bold text-[#E8AE38] hidden md:flex items-center gap-1.5">
-        <span>📚 UNIT PAGES (10 PAGES):</span>
+        <span>📚 UNIT PAGES (12 PAGES):</span>
       </div>
       <div class="flex flex-wrap items-center gap-1 font-mono">
         <button id="nav-page-0" onclick="openAppPage(0)" class="px-2.5 py-1 rounded bg-[#D95326] text-white font-black ring-2 ring-[#E8AE38] cursor-pointer">
@@ -723,6 +727,26 @@
       </div>
     </footer>
 
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- INTERACTIVE TABLE OF CONTENTS (OXFORD SCOPE & SEQUENCE MODAL)       -->
+  <!-- =================================================================== -->
+  <div id="contents-modal" onclick="if(event.target===this) closeContentsModal()" class="no-print hidden fixed inset-0 z-50 bg-[#0E1822]/92 flex items-center justify-center p-2.5 sm:p-4" style="display: none;">
+    <div class="max-w-5xl w-full max-h-[92dvh] flex flex-col bg-[#FDFCF9] text-[#1D3347] border-4 border-[#1D3347] outline outline-2 outline-[#E8AE38] rounded-2xl shadow-2xl overflow-hidden">
+      <div class="shrink-0 bg-[#1D3347] text-[#FDFCF9] border-b-2 border-[#E8AE38] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E8AE38]">Oxford Starfleet Student's Book &bull; Scope &amp; Sequence</div>
+          <h3 class="text-lg sm:text-xl font-black text-white m-0 leading-tight">📑 Contents &mdash; Unit 1: Beyond the Outer Rim (Pages 1–12)</h3>
+        </div>
+        <button onclick="closeContentsModal()" class="px-3 py-1.5 rounded-lg bg-[#D95326] text-white font-mono text-xs font-bold cursor-pointer hover:opacity-90">✕ Close</button>
+      </div>
+      <div id="contents-modal-grid" class="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-3" style="font-family: Calibri, 'Segoe UI', Arial, sans-serif;"></div>
+      <div class="shrink-0 bg-[#F3F6F9] border-t border-[#CFD8E0] px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#52606D]">
+        <span>Grade 7 English (CEFR A2) &bull; Atilla &amp; Lidya Teacher</span>
+        <span>Tap any unit spread to jump directly to that page!</span>
+      </div>
+    </div>
   </div>
 
   <!-- =================================================================== -->
@@ -1399,6 +1423,106 @@
 
     document.getElementById('flip-overlay').addEventListener('pointerup', finishCornerDrag);
     document.getElementById('flip-overlay').addEventListener('pointercancel', finishCornerDrag);
+
+    const CONTENTS_ITEMS = [
+      {
+        idx: 0, badge: 'COVER', lesson: 'Welcome & Inquiry Hook', title: 'Beyond the Outer Rim 7 — Interactive Cover',
+        focus: '6 Audio Hotspots • Captain’s Log • The Big Question',
+        activities: ['6 Tatooine / Kepler-16b vocabulary pins with British English audio', 'Captain’s Log voice briefing & A4 printable cover with live QR']
+      },
+      {
+        idx: 1, badge: 'PAGES 1–2', lesson: 'Lessons 1A–1B', title: 'Mission Briefing: First Contact',
+        focus: '4-Skills Lead-in • Space Vocabulary • Guided Writing',
+        activities: ['1. Vocabulary: Galactic Radar (drag & drop)', '2. Listening: Subspace Transmission 1.1', '3. Reading: Captain’s Log (T/F)', '4. Speaking: Bridge Crew Role-Play', '5. Writing: Cadet Mission Profile + smart checker']
+      },
+      {
+        idx: 2, badge: 'PAGES 3–4', lesson: 'Lessons 1C–1D', title: 'Solar System & Comparatives',
+        focus: 'Grammar: Comparatives (-er / more ... than)',
+        activities: ['1. Visual Diagram: Label the Space Mission', '2. Word Bank: Space vs. Starship Sort', '3. Grammar Practice: Planetary Data Report (Track 1.2)', '4. Stick Puppet Showdown (8 Puppets + Stat Cards & 📖 Cast Guide)']
+      },
+      {
+        idx: 3, badge: 'PAGES 5–6', lesson: 'Lessons 1E–1F', title: 'Galactic Records & Sector 7',
+        focus: 'Grammar: Superlatives (the -est / the most) & Past Simple',
+        activities: ['1. Galactic Records: Tap-to-Match', '2. Superlative Sentence Builder', '3. Reading: Sector 7 Mystery Signal (Track 1.3)', '4. Past Tense Verb Hunt & Rescue Log']
+      },
+      {
+        idx: 4, badge: 'PAGES 7–8', lesson: 'Lessons 1G–1H', title: 'Future “Will” & Red Alert Bridge',
+        focus: 'Grammar: Future Simple (will / won’t)',
+        activities: ['1. Time-Warp Scramble: Build the Future', '2. 2250 Prediction Lab & Live Class Vote', '3. Bridge Radar Sequence Ordering (Track 1.4)', '4. 3-Voice Role-Play Karaoke Mask Studio']
+      },
+      {
+        idx: 5, badge: 'PAGES 9–10', lesson: 'Lessons 1I–1J', title: 'Project & Graduation Arena',
+        focus: 'Unit 1 Synthesis • Review Game • CEFR A2 Diploma',
+        activities: ['1. Live Planet & Ship Designer (4-Tense Dossier)', '2. Starship Glitch Hunter (Error Repair)', '3. Starfleet Quiz Arena (Team A vs. Team B)', '4. CEFR A2 Self-Check & Printable Graduation Diploma']
+      },
+      {
+        idx: 6, badge: 'PAGES 11–12', lesson: 'Bonus Craft Lab', title: 'Hands-On DIY Classroom Materials Lab',
+        focus: '4 Real-Life Tactile Activities + Step-by-Step Blueprints',
+        activities: ['1. Foam Story Cube (Past Simple)', '2. Paper-Plate Spin Wheel (Superlatives)', '3. Magnet Planet Scale (Comparatives)', '4. Magic Paper Flashlight Decoder (Future Will/Won’t)']
+      }
+    ];
+
+    function renderContentsModal() {
+      const wrap = document.getElementById('contents-modal-grid');
+      if (!wrap) return;
+      const cover = CONTENTS_ITEMS[0];
+      const spreads = CONTENTS_ITEMS.slice(1);
+      const isCoverActive = currentPageIndex === 0;
+      wrap.innerHTML = `
+        <div onclick="openAppPage(0); closeContentsModal();" class="p-3 rounded-xl border-2 cursor-pointer transition flex flex-wrap items-center justify-between gap-2 ${isCoverActive ? 'border-[#D95326] bg-[#FDF6E2] ring-2 ring-[#E8AE38]' : 'border-[#1D3347] bg-[#F3F6F9] hover:border-[#C8922A]'}">
+          <div class="space-y-0.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] font-mono text-[10px] font-black">${cover.badge}</span>
+              <span class="text-[11px] font-bold text-[#D95326] uppercase">${cover.lesson}</span>
+              ${isCoverActive ? '<span class="px-1.5 py-0.5 rounded bg-[#3F6A4E] text-white font-mono text-[9.5px] font-bold">● OPEN</span>' : ''}
+            </div>
+            <div class="font-bold text-[#1D3347] text-[15px]">${cover.title}</div>
+            <div class="text-[11.5px] text-[#52606D]">${cover.focus}</div>
+          </div>
+          <span class="px-3 py-1 rounded-lg bg-[#1D3347] text-[#E8AE38] font-mono text-xs font-bold shrink-0">Open Cover →</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${spreads.map(it => {
+            const active = currentPageIndex === it.idx;
+            return `
+              <div onclick="openAppPage(${it.idx}); closeContentsModal();" class="p-3 rounded-xl border-2 cursor-pointer transition flex flex-col justify-between gap-2 bg-white ${active ? 'border-[#D95326] bg-[#FFFDF6] ring-2 ring-[#E8AE38]' : 'border-[#CFD8E0] hover:border-[#1D3347] hover:bg-[#F7F3EA]'}">
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] font-mono text-[10px] font-black">${it.badge}</span>
+                      <span class="text-[11px] font-bold text-[#D95326] uppercase">${it.lesson}</span>
+                    </div>
+                    ${active ? '<span class="px-1.5 py-0.5 rounded bg-[#3F6A4E] text-white font-mono text-[9.5px] font-bold">● OPEN</span>' : '<span class="text-[11px] font-bold text-[#294863]">Open →</span>'}
+                  </div>
+                  <div class="font-bold text-[#1D3347] text-[15px] leading-snug">${it.title}</div>
+                  <div class="text-[11px] font-semibold text-[#3F6A4E]">${it.focus}</div>
+                  <ul class="list-disc pl-4 m-0 space-y-0.5 text-[11.5px] text-[#3E4C59]">
+                    ${it.activities.map(a => `<li>${a}</li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function openContentsModal() {
+      renderContentsModal();
+      const m = document.getElementById('contents-modal');
+      if (m) { m.classList.remove('hidden'); m.style.display = 'flex'; }
+    }
+    function closeContentsModal() {
+      const m = document.getElementById('contents-modal');
+      if (m) { m.classList.add('hidden'); m.style.display = 'none'; }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const cm = document.getElementById('contents-modal');
+        if (cm && !cm.classList.contains('hidden')) closeContentsModal();
+      }
+    });
 
     function toggleFullScreen() {
       if (!document.fullscreenElement) {
