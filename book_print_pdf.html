@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Beyond the Outer Rim 8 — Printable A4 Student's Book (Atilla &amp; Lidya Teacher)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #E2E8F0;
+      font-family: Cambria, Georgia, "Times New Roman", serif;
+      color: #1E272E;
+    }
+    .sans { font-family: Calibri, "Segoe UI", Arial, sans-serif; }
+    .mono { font-family: Consolas, "Courier New", monospace; }
+
+    .pdf-page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      background: #FDFCF9;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 11mm 13mm 10mm;
+    }
+    .pdf-page:last-child { page-break-after: auto; break-after: auto; }
+
+    /* Cover Page (Full Bleed) */
+    .pdf-cover {
+      padding: 12mm 14mm;
+      background: linear-gradient(155deg, #1D3347 0%, #142433 65%, #0E1822 100%);
+      color: #F7F3E8;
+      border: 6px solid #14181B;
+      outline: 3px solid #E8AE38;
+      outline-offset: -10px;
+    }
+
+    /* Running Header & Footer */
+    .p-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid #1D3347;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 9.5pt;
+      position: relative;
+    }
+    .p-head::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -1.5px;
+      width: 42mm; height: 2.5px;
+      background: #C8922A;
+    }
+    .p-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #1D3347;
+      padding-top: 4px;
+      margin-top: 6px;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #52606D;
+    }
+    .p-num {
+      display: inline-block;
+      background: #1D3347;
+      color: #FDFCF9;
+      font-weight: 700;
+      padding: 1px 7px;
+      font-size: 9pt;
+    }
+
+    .p-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 0;
+    }
+
+    .lesson-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid #CFD8E0;
+      padding-bottom: 5px;
+      gap: 10px;
+    }
+    .lesson-kicker {
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #C84B24;
+    }
+    .lesson-title {
+      font-size: 17pt;
+      font-weight: 700;
+      color: #1D3347;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .big-q {
+      border-left: 2.5px solid #C8922A;
+      padding-left: 8px;
+      max-width: 78mm;
+      font-size: 9pt;
+      font-style: italic;
+      color: #294863;
+      line-height: 1.25;
+    }
+
+    /* Section Header */
+    .act-sec { display: flex; flex-direction: column; gap: 5px; }
+    .act-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .act-head-left { display: flex; align-items: center; gap: 7px; }
+    .ox-tag {
+      width: 28px; height: 28px;
+      border-radius: 5px;
+      border: 1.5px solid #1D3347;
+      background: #EEF2F6;
+      color: #1D3347;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 7.5pt;
+      font-weight: 800;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      line-height: 1.05;
+      flex-shrink: 0;
+    }
+    .act-title { font-size: 11.5pt; font-weight: 700; color: #1D3347; margin: 0; line-height: 1.15; }
+    .act-sub { font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 8.5pt; font-style: italic; color: #52606D; margin: 0; }
+
+    /* Smartboard / Web Companion Pill (Replaces digital buttons!) */
+    .sb-callout {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #1D3347;
+      color: #E8AE38;
+      border: 1px solid #C8922A;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 7.8pt;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sb-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 9px;
+      border-radius: 5px;
+      background: #FDF6E2;
+      border: 1px dashed #C8922A;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #1D3347;
+    }
+
+    /* Writing Lines & Checkboxes */
+    .wline {
+      display: inline-block;
+      border-bottom: 1.2px dotted #52606D;
+      min-width: 26mm;
+      height: 13px;
+      vertical-align: bottom;
+    }
+    .wline-sm { min-width: 18mm; }
+    .wline-lg { min-width: 48mm; }
+    .wline-full { display: block; width: 100%; border-bottom: 1.2px dotted #52606D; height: 18px; }
+    .chk {
+      display: inline-block;
+      width: 11px; height: 11px;
+      border: 1.3px solid #1D3347;
+      border-radius: 2px;
+      vertical-align: middle;
+      margin-right: 4px;
+      background: #FFFFFF;
+    }
+
+    /* Boxes & Grids */
+    .box-tint { background: #F3F6F9; border-left: 3px solid #1D3347; padding: 7px 10px; font-size: 9.8pt; }
+    .box-cream { background: #F7F3EA; border: 1px solid #C8922A; border-radius: 5px; padding: 7px 10px; font-size: 9.5pt; }
+    .box-white { background: #FFFFFF; border: 1px solid #CFD8E0; border-radius: 5px; padding: 7px 10px; font-size: 9.6pt; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .word-bank {
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+      background: #F3F6F9; border: 1px solid #CFD8E0; border-radius: 5px; padding: 5px 8px;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 9.5pt; font-weight: 700; color: #1D3347;
+    }
+    .wb-chip { background: #FFFFFF; border: 1px solid #9AA8B6; border-radius: 4px; padding: 1px 8px; }
+
+    .photo-card {
+      border: 1px solid #CFD8E0; border-radius: 5px; background: #FFFFFF; padding: 4px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .photo-card img { width: 100%; height: 29mm; object-fit: cover; border-radius: 3px; display: block; }
+    .photo-num {
+      position: absolute; top: 5px; left: 5px;
+      background: #1D3347; color: #E8AE38; font-family: Calibri, Arial, sans-serif;
+      font-size: 8.5pt; font-weight: 800; padding: 0 5px; border-radius: 3px;
+    }
+    .photo-slot {
+      border: 1px dashed #9AA8B6; border-radius: 3px; height: 20px;
+      background: #FDFCF9; font-family: Calibri, Arial, sans-serif; font-size: 8pt;
+      color: #9AA8B6; display: flex; align-items: center; justify-content: center;
+    }
+
+    table.ox-tbl { width: 100%; border-collapse: collapse; font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 8.8pt; }
+    table.ox-tbl th { background: #1D3347; color: #E8AE38; text-align: left; padding: 5px 7px; border: 1px solid #1D3347; }
+    table.ox-tbl td { padding: 5px 7px; border: 1px solid #CFD8E0; vertical-align: top; background: #FFFFFF; }
+    table.ox-tbl tr:nth-child(even) td { background: #F7F9FB; }
+
+    .grammar-box {
+      border: 1.5px solid #1D3347; border-radius: 5px; background: #FDF6E2; padding: 6px 9px;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 8.8pt;
+    }
+    .grammar-box strong { color: #1D3347; }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 1: FULL-BLEED A4 BOOK COVER + LIVE DIGITAL QR                    -->
+  <!-- ===================================================================== -->
+  <section class="pdf-page pdf-cover">
+    <div style="text-align:center; border-bottom:1.5px solid rgba(232,174,56,0.5); padding-bottom:8px;">
+      <div class="mono" style="font-size:9.5pt; font-weight:700; letter-spacing:0.18em; color:#E8AE38; text-transform:uppercase;">
+        ◈ 8TH GRADE ENGLISH &bull; UNIT 01 STUDENT’S BOOK &bull; PRINT &amp; SMARTBOARD EDITION ◈
+      </div>
+      <div style="font-family:Impact,'Arial Black',sans-serif; font-size:32pt; letter-spacing:3px; color:#F7F3E8; line-height:1.05; margin-top:4px;">BEYOND THE</div>
+      <div style="font-family:Impact,'Arial Black',sans-serif; font-size:46pt; letter-spacing:2px; color:#E8AE38; text-shadow:3px 3px 0 #C84B24; line-height:1;">OUTER RIM 8</div>
+      <div class="mono" style="display:inline-block; margin-top:6px; background:#C84B24; color:#F7F3E8; border:1px solid #E8AE38; padding:3px 14px; font-size:9pt; font-weight:800; letter-spacing:0.12em;">
+        SPACE &amp; SCIENCE FICTION &bull; CEFR A2 WORKBOOK
+      </div>
+    </div>
+
+    <div style="flex:1; margin:10px 0; border:2.5px solid #E8AE38; border-radius:10px; overflow:hidden; position:relative; background:#0E1822;">
+      <img src="cover_1_rebel.jpg" alt="Beyond the Outer Rim 8 Cover" style="width:100%; height:100%; object-fit:cover; display:block;" />
+      <div style="position:absolute; left:10px; right:10px; bottom:10px; background:rgba(20,24,27,0.88); border-left:5px solid #E8AE38; padding:7px 10px; border-radius:0 6px 6px 0;">
+        <div class="mono" style="font-size:8pt; color:#E8AE38; font-weight:800;">★ THE BIG QUESTION</div>
+        <div style="font-size:11.5pt; font-weight:700; color:#FFFFFF; font-style:italic;">“Are we only passengers on Earth, or are we meant to explore the stars?”</div>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; border-top:1.5px solid rgba(232,174,56,0.5); padding-top:8px;">
+      <div class="sans" style="flex:1;">
+        <div class="mono" style="font-size:8pt; color:#E8AE38; letter-spacing:0.14em; font-weight:700;">★ STARFLEET COMMAND INSTRUCTORS ★</div>
+        <div style="font-size:17pt; font-weight:900; color:#FFFFFF; letter-spacing:0.04em; margin-top:2px;">ATİLLA &amp; LİDYA TEACHER</div>
+        <div style="font-size:9pt; color:#DCE4EC; margin-top:2px;">English Department &bull; Grade 8 &bull; Printable Student’s Book + Interactive Z-Kitap</div>
+        <div class="mono" style="font-size:8pt; color:#E8AE38; margin-top:4px;">🌐 https://atillaceviri.github.io/beyond-the-outer-rim-7/</div>
+      </div>
+      <div style="background:#FFFFFF; border:2.5px solid #E8AE38; border-radius:8px; padding:6px; text-align:center; width:34mm; flex-shrink:0;">
+        <img src="beyond-the-outer-rim-7-LIVE-QR.png" alt="Digital Book QR" style="width:26mm; height:26mm; display:block; margin:0 auto;" />
+        <div class="mono" style="font-size:6.8pt; font-weight:900; color:#1D3347; margin-top:3px; line-height:1.15;">SCAN FOR AUDIO<br/>&amp; SMARTBOARD</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 2: CONTENTS & SMARTBOARD COMPANION GUIDE                         -->
+  <!-- ===================================================================== -->
+  <section class="pdf-page">
+    <div class="p-head">
+      <div><strong style="color:#1D3347;">Unit 1: Beyond the Outer Rim 8</strong> &nbsp;|&nbsp; <strong style="color:#C84B24;">Contents &amp; Smartboard Companion Guide</strong></div>
+      <div style="color:#52606D;">Atilla &amp; Lidya Teacher &bull; Grade 8</div>
+    </div>
+    <div class="p-body">
+      <div class="lesson-bar">
+        <div>
+          <div class="lesson-kicker">SCOPE &amp; SEQUENCE</div>
+          <h1 class="lesson-title">Contents &amp; How to Use This Book</h1>
+        </div>
+        <div class="big-q">Print-ready workbook paired 1-to-1 with the Interactive Smartboard &amp; Web Edition.</div>
+      </div>
+
+      <table class="ox-tbl">
+        <thead>
+          <tr><th style="width:14%;">Pages</th><th style="width:24%;">Unit Spread &amp; Lesson</th><th style="width:24%;">Grammar &amp; Skills Focus</th><th style="width:38%;">Print + Smartboard Activities</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Pages 1–2</strong><br/><span style="color:#C84B24;">Web ?page=2</span></td><td><strong>Mission Briefing: First Contact</strong><br/>Lessons 1A–1B</td><td>Space Vocabulary &bull; 4-Skills Lead-in &bull; Guided Writing</td><td>1. Galactic Radar Vocab &bull; 2. Listening 1.1 &bull; 3. Captain’s Log &bull; 4. Role-Play &bull; 5. Cadet Profile</td></tr>
+          <tr><td><strong>Pages 3–4</strong><br/><span style="color:#C84B24;">Web ?page=3</span></td><td><strong>Solar System &amp; Comparatives</strong><br/>Lessons 1C–1D</td><td>Comparatives (<em>-er / more … than</em>) &bull; Track 1.2</td><td>1. Space Diagram &bull; 2. Word Sort &bull; 3. Planetary Report &bull; 4. <strong>Stick Puppet Showdown (8 Puppets)</strong></td></tr>
+          <tr><td><strong>Pages 5–6</strong><br/><span style="color:#C84B24;">Web ?page=4</span></td><td><strong>Galactic Records &amp; Sector 7</strong><br/>Lessons 1E–1F</td><td>Superlatives (<em>the -est / most</em>) &bull; Past Simple &bull; Track 1.3</td><td>1. Records Match &bull; 2. Superlative Builder &bull; 3. Sector 7 Mystery &bull; 4. Past Verb Hunt</td></tr>
+          <tr><td><strong>Pages 7–8</strong><br/><span style="color:#C84B24;">Web ?page=5</span></td><td><strong>Future “Will” &amp; Red Alert Bridge</strong><br/>Lessons 1G–1H</td><td>Future Simple (<em>will / won’t + V1</em>) &bull; Track 1.4</td><td>1. Time-Warp Scramble &bull; 2. 2250 Predictions &bull; 3. Bridge Radar Order &bull; 4. 3-Voice Role-Play</td></tr>
+          <tr><td><strong>Pages 9–10</strong><br/><span style="color:#C84B24;">Web ?page=6</span></td><td><strong>Project &amp; Graduation Arena</strong><br/>Lessons 1I–1J</td><td>4-Tense Synthesis &bull; Review &bull; CEFR A2 Diploma</td><td>1. Planet &amp; Ship Designer &bull; 2. Glitch Hunter &bull; 3. Quiz Arena &bull; 4. Self-Check &amp; Diploma</td></tr>
+          <tr><td><strong>Pages 11–12</strong><br/><span style="color:#C84B24;">Web ?page=7</span></td><td><strong>DIY Classroom Materials Lab</strong><br/>Bonus Craft Lab</td><td>4 Real-Life Tactile Materials + EN/TR Blueprints</td><td>1. Foam Story Cube &bull; 2. Spin Wheel &bull; 3. Magnet Planet Scale &bull; 4. Magic Paper Flashlight</td></tr>
+        </tbody>
+      </table>
+
+      <div class="box-cream sans">
+        <strong style="color:#1D3347; font-size:10pt;">🖥️ How Print &amp; Smartboard Work Together (Akıllı Tahta &amp; Web Uyumlu Kullanım):</strong>
+        <div class="g2" style="margin-top:5px; font-size:9pt;">
+          <div><strong>1. Audio Tracks &amp; Pronunciation:</strong> Wherever you see <span class="sb-callout" style="padding:1px 5px; font-size:7.5pt;">🖥️ Track 1.1</span>, play the British English neural audio on the smartboard or scan the QR code on your phone.</div>
+          <div><strong>2. Interactive Games &amp; Voting:</strong> Clickable games (<em>Stick Puppet Showdown, Live Vote, Quiz Arena, Spin Wheel</em>) include pen-and-paper tasks here AND a direct tag to continue live on the smartboard/web!</div>
+        </div>
+      </div>
+
+      <div class="box-tint sans">
+        <strong style="color:#1D3347;">🎯 Unit 1 Learning Outcomes (Kazanımlar):</strong>
+        <div class="g2" style="margin-top:4px; font-size:9pt;">
+          <div>• Name and describe 12 core space &amp; starship terms.</div>
+          <div>• Compare planets &amp; characters using <em>-er than / more … than</em>.</div>
+          <div>• Express galactic records with superlatives (<em>the -est / the most</em>).</div>
+          <div>• Report past space logs &amp; make 2250 predictions with <em>will / won’t</em>.</div>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <div><span class="p-num">i</span> &nbsp;Unit 1: Beyond the Outer Rim 8 &bull; Contents</div>
+      <div>Atilla &amp; Lidya Teacher &mdash; Grade 8 Student’s Book</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 3 (BOOK PAGE 01): MISSION BRIEFING — VOCAB & LISTENING 1.1       -->
+  <!-- ===================================================================== -->
+  <section class="pdf-page">
+    <div class="p-head">
+      <div><strong style="color:#1D3347;">Unit 1: Beyond the Outer Rim 8</strong> &nbsp;|&nbsp; <strong style="color:#C84B24;">Page 1: Mission Briefing: First Contact</strong></div>
+      <div style="color:#52606D;">Lesson 1A &bull; Vocabulary &amp; Listening</div>
+    </div>
+    <div class="p-body">
+      <div class="lesson-bar">
+        <div>
+          <div class="lesson-kicker">LESSON 1A &bull; FOUR-SKILLS LEAD-IN</div>
+          <h1 class="lesson-title">Mission Briefing: First Contact</h1>
+        </div>
+        <div class="big-q">“Are we only passengers on Earth, or are we meant to explore the stars?”</div>
+      </div>
+
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Vocab</div>
+            <div>
+              <h2 class="act-title">1. Vocabulary: Galactic Radar</h2>
+              <p class="act-sub">Write the correct word (a–f) from the Word Bank under photos 1–6.</p>
+            </div>
+          </div>
+          <span class="sb-callout">🖥️ Tap photos to hear • Web ?page=2</span>
+        </div>
+
+        <div class="word-bank">
+          <span class="wb-chip">a) droid</span>
+          <span class="wb-chip">b) galaxy</span>
+          <span class="wb-chip">c) starship</span>
+          <span class="wb-chip">d) orbit</span>
+          <span class="wb-chip">e) planet</span>
+          <span class="wb-chip">f) gravity</span>
+        </div>
+
+        <div class="g3">
+          <div class="photo-card"><div style="position:relative;"><img src="vocab_1_galaxy.jpg" alt="1"/><span class="photo-num">1</span></div><div class="photo-slot">Write word...</div></div>
+          <div class="photo-card"><div style="position:relative;"><img src="vocab_2_orbit.jpg" alt="2"/><span class="photo-num">2</span></div><div class="photo-slot">Write word...</div></div>
+          <div class="photo-card"><div style="position:relative;"><img src="vocab_3_gravity.jpg" alt="3"/><span class="photo-num">3</span></div><div class="photo-slot">Write word...</div></div>
+          <div class="photo-card"><div style="position:relative;"><img src="vocab_4_starship.jpg" alt="4"/><span class="photo-num">4</span></div><div class="photo-slot">Write word...</div></div>
+          <div class="photo-card"><div style="position:relative;"><img src="vocab_5_droid.jpg" alt="5"/><span class="photo-num">5</span></div><div class="photo-slot">Write word...</div></div>
+          <div class="photo-card"><div style="position:relative;"><img src="vocab_6_planet.jpg" alt="6"/><span class="photo-num">6</span></div><div class="photo-slot">Write word...</div></div>
+        </div>
+      </div>
+
+      <div class="act-sec" style="margin-top:4px;">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Audio</div>
+            <div>
+              <h2 class="act-title">2. Listening: Subspace Transmission 1.1</h2>
+              <p class="act-sub">Listen to Commander Vance’s briefing and complete the Mission Data Card.</p>
+            </div>
+          </div>
+          <span class="sb-callout">🔊 Play Track 1.1 on Smartboard / Web</span>
+        </div>
+
+        <div class="box-tint" style="line-height:1.9;">
+          <div class="g2">
+            <div><strong>a) Target Planet:</strong> <span class="wline"></span>-16b</div>
+            <div><strong>b) Suns:</strong> <span class="wline wline-sm"></span> bright suns</div>
+            <div><strong>c) Climate:</strong> <span class="wline"></span> &amp; rockier than Earth</div>
+            <div><strong>d) Spacecraft:</strong> a fast <span class="wline"></span> cruiser</div>
+          </div>
+          <div style="margin-top:5px; padding-top:5px; border-top:1px solid #CFD8E0;">
+            <strong>e) Mission Goal (tick ✓):</strong> &nbsp; <span class="chk"></span> Visit a space museum &nbsp;&nbsp;&nbsp; <span class="chk"></span> Explore an ancient outpost
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-banner">
+        <span><strong>🖥️ Smartboard &amp; Web Companion:</strong> Use <strong>🎓 Teach Words</strong> slides &amp; drag-and-drop check on the smartboard or at <strong>?page=2</strong>.</span>
+        <span class="mono" style="font-weight:800; color:#C84B24;">TRACK 1.1</span>
+      </div>
+    </div>
+    <div class="p-foot">
+      <div><span class="p-num">01</span> &nbsp;Unit 1: Beyond the Outer Rim 8</div>
+      <div>Atilla &amp; Lidya Teacher &mdash; Grade 8 Student’s Book</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 4 (BOOK PAGE 02): READING, SPEAKING & WRITING                    -->
+  <!-- ===================================================================== -->
+  <section class="pdf-page">
+    <div class="p-head">
+      <div><strong style="color:#1D3347;">Unit 1: Beyond the Outer Rim 8</strong> &nbsp;|&nbsp; <strong style="color:#C84B24;">Page 2: Captain’s Log &amp; Cadet Profile</strong></div>
+      <div style="color:#52606D;">Lesson 1B &bull; Reading, Speaking &amp; Writing</div>
+    </div>
+    <div class="p-body">
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Read</div>
+            <div>
+              <h2 class="act-title">3. Reading: Captain’s Log (Stardate 47634.4)</h2>
+              <p class="act-sub">Read the journal entry, circle T (True) or F (False), and answer question d).</p>
+            </div>
+          </div>
+          <span class="sb-callout">🔊 Listen to Log on Smartboard / Web</span>
+        </div>
+
+        <img src="page1_reading_photo.jpg" alt="Kepler-16b Sunrise" style="width:100%; height:36mm; object-fit:cover; border-radius:5px; border:1px solid #1D3347;" />
+        <div class="box-cream" style="font-size:9.6pt; line-height:1.45;">
+          “Today our crew landed safely on <strong>Kepler-16b</strong> at sunrise. This desert world is amazing! It is <strong style="color:#C84B24;">hotter and drier than</strong> Earth, and two bright suns shine over the orange canyons. Right now, our Science Officer is scanning the atmosphere with a subspace scanner, and our friendly astromech droid R2-K7 is checking the starship’s engines. Tomorrow, we <strong style="color:#3B6248;">will cross</strong> the canyon and explore the old domed outpost. I believe we will discover something unforgettable!”
+        </div>
+
+        <div class="box-white" style="line-height:1.85; font-size:9.8pt;">
+          <div style="display:flex; justify-content:space-between;"><span><strong>a)</strong> The crew landed on Kepler-16b at night.</span><strong>T &nbsp;/&nbsp; F</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span><strong>b)</strong> Kepler-16b is hotter and drier than Earth.</span><strong>T &nbsp;/&nbsp; F</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span><strong>c)</strong> R2-K7 is scanning the atmosphere.</span><strong>T &nbsp;/&nbsp; F</strong></div>
+          <div><strong>d)</strong> What will the crew do tomorrow? <span class="wline wline-lg" style="min-width:95mm;"></span></div>
+        </div>
+      </div>
+
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Speak</div>
+            <div>
+              <h2 class="act-title">4. Speaking: Bridge Crew Role-Play (Pair Work)</h2>
+              <p class="act-sub">Choose one crew station and practise the dialogue with your partner.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g4 sans" style="font-size:8.5pt;">
+          <div class="box-white"><strong style="color:#C84B24;">Captain</strong><br/>leads the crew</div>
+          <div class="box-white"><strong style="color:#1D3347;">Science Officer</strong><br/>scans planets</div>
+          <div class="box-white"><strong style="color:#C8922A;">Rebel Pilot</strong><br/>flies starship</div>
+          <div class="box-white"><strong style="color:#3B6248;">Droid Engineer</strong><br/>repairs droids</div>
+        </div>
+        <div class="box-tint sans" style="font-size:9pt; line-height:1.45;">
+          <strong>A:</strong> “Which station do you want?” &nbsp;&nbsp;|&nbsp;&nbsp; <strong>B:</strong> “I want to be the <strong>Science Officer</strong> because I <strong>will scan</strong> mystery planets.”<br/>
+          <strong>A:</strong> “Is Kepler-16b hotter than Earth?” &nbsp;&nbsp;|&nbsp;&nbsp; <strong>B:</strong> “Yes, it has two bright suns!”
+        </div>
+      </div>
+
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Write</div>
+            <div>
+              <h2 class="act-title">5. Writing: Cadet Mission Profile</h2>
+              <p class="act-sub">Complete your profile, sketch your crew emblem, and write 3 mission sentences.</p>
+            </div>
+          </div>
+          <span class="sb-callout">🖥️ Instant Smart Checker • Web ?page=2</span>
+        </div>
+        <div class="box-white" style="border:1.5px solid #1D3347; display:flex; gap:10px; align-items:stretch;">
+          <div style="flex:1; line-height:1.95; font-size:9.6pt;">
+            <div><strong>Cadet Name:</strong> <span class="wline"></span> &nbsp;&nbsp; <strong>Chosen Station:</strong> <span class="wline"></span></div>
+            <div><strong>a)</strong> On my first mission, I will travel to <span class="wline wline-lg"></span>.</div>
+            <div><strong>b)</strong> This planet is <span class="wline"></span> than Earth.</div>
+            <div><strong>c)</strong> I will <span class="wline wline-lg" style="min-width:95mm;"></span>.</div>
+          </div>
+          <div class="sans" style="width:28mm; border:1.5px dashed #9AA8B6; border-radius:4px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:8pt; color:#9AA8B6;">
+            Sketch<br/>Crew<br/>Emblem
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <div><span class="p-num">02</span> &nbsp;Unit 1: Beyond the Outer Rim 8</div>
+      <div>Atilla &amp; Lidya Teacher &mdash; Grade 8 Student’s Book</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 5 (BOOK PAGE 03): SOLAR SYSTEM & HANGAR VOCAB                    -->
+  <!-- ===================================================================== -->
+  <section class="pdf-page">
+    <div class="p-head">
+      <div><strong style="color:#1D3347;">Unit 1: Beyond the Outer Rim 8</strong> &nbsp;|&nbsp; <strong style="color:#C84B24;">Page 3: Solar System &amp; Starships</strong></div>
+      <div style="color:#52606D;">Lesson 1C &bull; Vocabulary &amp; Hangar</div>
+    </div>
+    <div class="p-body">
+      <div class="lesson-bar">
+        <div>
+          <div class="lesson-kicker">LESSON 1C &bull; VOCABULARY &amp; HANGAR</div>
+          <h1 class="lesson-title">Solar System &amp; Starships</h1>
+        </div>
+        <div class="big-q">“A planet orbits a star, while a starship flies between worlds.”</div>
+      </div>
+
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Label</div>
+            <div>
+              <h2 class="act-title">1. Visual Mission Schematic: Label Photos 1–6</h2>
+              <p class="act-sub">Write each word from the Word Bank under the matching space mission photo.</p>
+            </div>
+          </div>
+          <span class="sb-callout">🖥️ Interactive Diagram • Web ?page=3</span>
+        </div>
+
+        <div class="word-bank">
+          <span class="wb-chip">asteroid</span>
+          <span class="wb-chip">atmosphere</span>
+          <span class="wb-chip">cockpit</span>
+          <span class="wb-chip">crater</span>
+          <span class="wb-chip">engine</span>
+          <span class="wb-chip">telescope</span>
+        </div>
+
+        <div class="g3">
+          <div class="photo-card"><div style="position:relative;"><img src="p3_vocab_3_asteroid.jpg" alt="1"/><span class="photo-num">1</span></div><div class="photo-slot">Label...</div></div>
+          <div class="photo-card"><div style="position:relative;"><img src="p3_vocab_2_cockpit.jpg" alt="2"/><span class="photo-num">2</span></div><div class="photo-slot">Label...</div></div>
+          <div class="photo-card"><div style="position:relative;"><img src="p3_vocab_6_telescope.jpg" alt="3"/><span class="photo-num">3</span></div><div class="photo-slot">Label...</div></div>
+          <div class="photo-card"><div style="position:relative;"><img src="p3_vocab_4_engine.jpg" alt="4"/><span class="photo-num">4</span></div><div class="photo-slot">Label...</div></div>
+          <div class="photo-card"><div style="position:relative;"><img src="p3_vocab_1_crater.jpg" alt="5"/><span class="photo-num">5</span></div><div class="photo-slot">Label...</div></div>
+          <div class="photo-card"><div style="position:relative;"><img src="p3_vocab_5_atmosphere.jpg" alt="6"/><span class="photo-num">6</span></div><div class="photo-slot">Label...</div></div>
+        </div>
+      </div>
+
+      <div class="act-sec" style="margin-top:4px;">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Sort</div>
+            <div>
+              <h2 class="act-title">2. Word Bank: Space vs. Starship</h2>
+              <p class="act-sub">Sort the 6 terms above into the correct column (3 words in each box).</p>
+            </div>
+          </div>
+          <span class="sb-callout">🖥️ Drag &amp; Drop Sort • Web ?page=3</span>
+        </div>
+        <div class="g2">
+          <div class="box-white" style="min-height:30mm;">
+            <div class="sans" style="font-size:9pt; font-weight:800; color:#3B6248; border-bottom:1px solid #CFD8E0; padding-bottom:3px;">🪐 NATURAL SPACE FEATURES</div>
+            <div class="wline-full" style="margin-top:6px;"></div>
+            <div class="wline-full"></div>
+            <div class="wline-full"></div>
+          </div>
+          <div class="box-white" style="min-height:30mm;">
+            <div class="sans" style="font-size:9pt; font-weight:800; color:#1D3347; border-bottom:1px solid #CFD8E0; padding-bottom:3px;">🚀 STARSHIP &amp; TECH</div>
+            <div class="wline-full" style="margin-top:6px;"></div>
+            <div class="wline-full"></div>
+            <div class="wline-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="box-cream sans" style="font-size:9pt;">
+        <strong style="color:#C84B24;">PRONUNCIATION &amp; WORD STRESS:</strong> &nbsp;
+        <strong>AS</strong>-ter-oid &bull; <strong>AT</strong>-mos-phere &bull; <strong>TEL</strong>-e-scope &bull; <strong>CRA</strong>-ter &bull; <strong>EN</strong>-gine &bull; <strong>COCK</strong>-pit
+        <div style="font-style:italic; color:#52606D; margin-top:2px;">Say each word aloud with a partner. Notice how the main stress falls on the first syllable of all six words.</div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <div><span class="p-num">03</span> &nbsp;Unit 1: Beyond the Outer Rim 8</div>
+      <div>Atilla &amp; Lidya Teacher &mdash; Grade 8 Student’s Book</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 6 (BOOK PAGE 04): COMPARATIVES & STICK PUPPET SHOWDOWN           -->
+  <!-- ===================================================================== -->
+  <section class="pdf-page">
+    <div class="p-head">
+      <div><strong style="color:#1D3347;">Unit 1: Beyond the Outer Rim 8</strong> &nbsp;|&nbsp; <strong style="color:#C84B24;">Page 4: Comparatives &amp; Stick Puppet Showdown</strong></div>
+      <div style="color:#52606D;">Lesson 1D &bull; Grammar &amp; Classroom Puppets</div>
+    </div>
+    <div class="p-body">
+      <div class="lesson-bar">
+        <div>
+          <div class="lesson-kicker">LESSON 1D &bull; GRAMMAR FOCUS: COMPARATIVES</div>
+          <h1 class="lesson-title">Planetary Duel: Fire vs. Ice</h1>
+        </div>
+        <span class="sb-callout">🎓 Grammar Slides + Track 1.2 • Web ?page=3</span>
+      </div>
+
+      <div class="g2">
+        <div style="position:relative; border-radius:6px; overflow:hidden; border:1.5px solid #C84B24; height:27mm;">
+          <img src="p4_planet_fire.jpg" alt="Mustafar-7" style="width:100%; height:100%; object-fit:cover;"/>
+          <div class="sans" style="position:absolute; inset:0; background:linear-gradient(transparent 35%, rgba(0,0,0,0.82)); padding:5px 8px; display:flex; flex-direction:column; justify-content:flex-end; color:#FFF; font-size:8.5pt;">
+            <strong style="color:#E8AE38;">MUSTAFAR-7 (Volcanic)</strong>
+            <span>+420°C &bull; 6,200 km &bull; 48M km &bull; Danger ★★★★★</span>
+          </div>
+        </div>
+        <div style="position:relative; border-radius:6px; overflow:hidden; border:1.5px solid #1D3347; height:27mm;">
+          <img src="p4_planet_ice.jpg" alt="Hoth-4" style="width:100%; height:100%; object-fit:cover;"/>
+          <div class="sans" style="position:absolute; inset:0; background:linear-gradient(transparent 35%, rgba(0,0,0,0.82)); padding:5px 8px; display:flex; flex-direction:column; justify-content:flex-end; color:#FFF; font-size:8.5pt;">
+            <strong style="color:#93C5FD;">HOTH-4 (Glacial)</strong>
+            <span>-85°C &bull; 14,800 km &bull; 520M km &bull; Danger ★★★☆☆</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grammar-box g3">
+        <div><strong>1. SHORT (+ -er than):</strong><br/>cold ➔ <strong>colder</strong> &bull; hot ➔ <strong>hotter</strong> &bull; close ➔ <strong>closer</strong></div>
+        <div><strong>2. LONG (more + adj):</strong><br/>dangerous ➔ <strong>more dangerous</strong> &bull; exciting ➔ <strong>more exciting</strong></div>
+        <div><strong>3. IRREGULAR FORMS:</strong><br/>far ➔ <strong>farther</strong> &bull; good ➔ <strong>better</strong> &bull; bad ➔ <strong>worse</strong></div>
+      </div>
+
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Gram</div>
+            <div>
+              <h2 class="act-title">3. Grammar Practice: Planetary Data Report</h2>
+              <p class="act-sub">Write the comparative form of each adjective in brackets. Listen to Track 1.2 to check.</p>
+            </div>
+          </div>
+        </div>
+        <div class="box-tint g2" style="line-height:1.75; font-size:9.3pt;">
+          <div><strong>a)</strong> Mustafar-7 is <span class="wline wline-sm"></span> <em>(hot)</em> than Hoth-4.</div>
+          <div><strong>b)</strong> Hoth-4 is <span class="wline wline-sm"></span> <em>(cold)</em> than Mustafar-7.</div>
+          <div><strong>c)</strong> Hoth-4 is <span class="wline wline-sm"></span> <em>(big)</em> than Mustafar-7.</div>
+          <div><strong>d)</strong> Mustafar-7 is <span class="wline wline-sm"></span> <em>(close)</em> to the star.</div>
+          <div><strong>e)</strong> Hoth-4 is <span class="wline wline-sm"></span> <em>(far)</em> from the star.</div>
+          <div><strong>f)</strong> It is <span class="wline"></span> <em>(dangerous)</em> than Hoth-4.</div>
+        </div>
+      </div>
+
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Puppet</div>
+            <div>
+              <h2 class="act-title">4. Stick Puppet Showdown: Hold Up &amp; Compare!</h2>
+              <p class="act-sub">Use the Character Stat Strip below &amp; your 8 classroom stick puppets to write and say comparisons.</p>
+            </div>
+          </div>
+          <span class="sb-callout">🎭 Play Live 6 Rounds &amp; Cast • Web ?page=3</span>
+        </div>
+
+        <table class="ox-tbl" style="font-size:7.6pt;">
+          <thead>
+            <tr><th>Character (Stick)</th><th>Height</th><th>Age</th><th>Speed</th><th>Danger</th><th>Smart</th><th>Friendly</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Yoda</strong> (Green) &nbsp;|&nbsp; <strong>Luke</strong> (Blue)</td><td>66 cm / 172 cm</td><td>900 / 22 yrs</td><td>20 / 40 km/h</td><td>2/5 / 2/5</td><td>5/5 / 4/5</td><td>4/5 / 4/5</td></tr>
+            <tr><td><strong>Chewbacca</strong> (Yellow) &nbsp;|&nbsp; <strong>Vader</strong> (Red)</td><td>230 / 202 cm</td><td>200 / 45 yrs</td><td>35 / 25 km/h</td><td>2/5 / 5/5</td><td>3/5 / 4/5</td><td>5/5 / 1/5</td></tr>
+            <tr><td><strong>BB-8</strong> (Purple) &nbsp;|&nbsp; <strong>R2-D2</strong> (Purple)</td><td>67 / 109 cm</td><td>5 / 35 yrs</td><td>60 / 15 km/h</td><td>1/5 / 1/5</td><td>4/5 / 5/5</td><td>5/5 / 5/5</td></tr>
+            <tr><td><strong>Leia</strong> (Yellow) &nbsp;|&nbsp; <strong>Trooper</strong> (Teal)</td><td>155 / 183 cm</td><td>22 / 28 yrs</td><td>32 / 22 km/h</td><td>2/5 / 3/5</td><td>5/5 / 2/5</td><td>4/5 / 2/5</td></tr>
+          </tbody>
+        </table>
+
+        <div class="box-white" style="line-height:1.7; font-size:9pt;">
+          <div><strong>1.</strong> Chewbacca vs. Yoda <em>(tall)</em>: <span class="wline wline-sm"></span> is <span class="wline wline-sm"></span> than <span class="wline wline-sm"></span>.</div>
+          <div><strong>2.</strong> Darth Vader vs. BB-8 <em>(dangerous)</em>: <span class="wline wline-sm"></span> is <span class="wline"></span> than <span class="wline wline-sm"></span>.</div>
+          <div><strong>3.</strong> BB-8 vs. R2-D2 <em>(fast)</em>: <span class="wline wline-sm"></span> is <span class="wline wline-sm"></span> than <span class="wline wline-sm"></span>.</div>
+          <div><strong>4.</strong> Yoda vs. Luke <em>(old)</em>: <span class="wline wline-sm"></span> is <span class="wline wline-sm"></span> than <span class="wline wline-sm"></span>.</div>
+          <div><strong>5.</strong> Leia vs. Stormtrooper <em>(smart)</em>: <span class="wline wline-sm"></span> is <span class="wline wline-sm"></span> than <span class="wline wline-sm"></span>.</div>
+          <div><strong>6.</strong> Chewbacca vs. Vader <em>(friendly)</em>: <span class="wline wline-sm"></span> is <span class="wline wline-sm"></span> than <span class="wline wline-sm"></span>.</div>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <div><span class="p-num">04</span> &nbsp;Unit 1: Beyond the Outer Rim 8</div>
+      <div>Atilla &amp; Lidya Teacher &mdash; Grade 8 Student’s Book</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 7 (BOOK PAGE 05): SUPERLATIVES — GALACTIC RECORDS                -->
+  <!-- ===================================================================== -->
+  <section class="pdf-page">
+    <div class="p-head">
+      <div><strong style="color:#1D3347;">Unit 1: Beyond the Outer Rim 8</strong> &nbsp;|&nbsp; <strong style="color:#C84B24;">Page 5: Galactic Records (Superlatives)</strong></div>
+      <div style="color:#52606D;">Lesson 1E &bull; Grammar 2: Superlatives</div>
+    </div>
+    <div class="p-body">
+      <div class="lesson-bar">
+        <div>
+          <div class="lesson-kicker">LESSON 1E &bull; GRAMMAR 2: SUPERLATIVES</div>
+          <h1 class="lesson-title">Galactic Records</h1>
+        </div>
+        <div class="big-q">Use <em>-er</em> for 2 things. Use <strong>the + -est / the most</strong> for 3 or more!</div>
+      </div>
+
+      <div class="g3">
+        <div style="position:relative; border-radius:6px; overflow:hidden; border:1.5px solid #1D3347; height:29mm;">
+          <img src="p5_jupiter_giant.jpg" alt="Jupiter" style="width:100%; height:100%; object-fit:cover;"/>
+          <div class="sans" style="position:absolute; inset:0; background:linear-gradient(transparent 35%, rgba(0,0,0,0.82)); padding:5px 7px; display:flex; flex-direction:column; justify-content:flex-end; color:#FFF; font-size:8.2pt;">
+            <strong style="color:#E8AE38;">JUPITER • THE BIGGEST</strong><span>142,984 km wide</span>
+          </div>
+        </div>
+        <div style="position:relative; border-radius:6px; overflow:hidden; border:1.5px solid #1D3347; height:29mm;">
+          <img src="p4_planet_ice.jpg" alt="Neptune" style="width:100%; height:100%; object-fit:cover;"/>
+          <div class="sans" style="position:absolute; inset:0; background:linear-gradient(transparent 35%, rgba(0,0,0,0.82)); padding:5px 7px; display:flex; flex-direction:column; justify-content:flex-end; color:#FFF; font-size:8.2pt;">
+            <strong style="color:#93C5FD;">NEPTUNE • THE COLDEST</strong><span>-200°C • 4.5B km</span>
+          </div>
+        </div>
+        <div style="position:relative; border-radius:6px; overflow:hidden; border:1.5px solid #1D3347; height:29mm;">
+          <img src="vocab_4_starship.jpg" alt="Falcon-9" style="width:100%; height:100%; object-fit:cover;"/>
+          <div class="sans" style="position:absolute; inset:0; background:linear-gradient(transparent 35%, rgba(0,0,0,0.82)); padding:5px 7px; display:flex; flex-direction:column; justify-content:flex-end; color:#FFF; font-size:8.2pt;">
+            <strong style="color:#86EFAC;">FALCON-9 • THE FASTEST</strong><span>Warp 9.8 Cruiser</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grammar-box g3">
+        <div><strong>1. SHORT (the + -est):</strong><br/>cold ➔ <strong>the coldest</strong> &bull; big ➔ <strong>the biggest</strong></div>
+        <div><strong>2. LONG (the most + adj):</strong><br/>dangerous ➔ <strong>the most dangerous</strong></div>
+        <div><strong>3. IRREGULAR:</strong><br/>good ➔ <strong>the best</strong> &bull; far ➔ <strong>the farthest</strong></div>
+      </div>
+
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Match</div>
+            <div>
+              <h2 class="act-title">1. Galactic Records: Match 1–4 with a–d</h2>
+              <p class="act-sub">Write the matching letter (a–d) in each box on the left.</p>
+            </div>
+          </div>
+          <span class="sb-callout">🖥️ Tap-to-Match • Web ?page=4</span>
+        </div>
+        <div class="g2 box-white" style="line-height:1.95; font-size:9.5pt;">
+          <div>
+            <div><strong>1.</strong> 🪐 Jupiter &nbsp; [ &nbsp;&nbsp;&nbsp; ]</div>
+            <div><strong>2.</strong> ❄️ Neptune &nbsp; [ &nbsp;&nbsp;&nbsp; ]</div>
+            <div><strong>3.</strong> 🚀 Falcon-9 &nbsp; [ &nbsp;&nbsp;&nbsp; ]</div>
+            <div><strong>4.</strong> 🌋 Mustafar-7 &nbsp; [ &nbsp;&nbsp;&nbsp; ]</div>
+          </div>
+          <div>
+            <div><strong>a)</strong> is <strong>the fastest</strong> starship in Starfleet.</div>
+            <div><strong>b)</strong> is <strong>the biggest</strong> planet in our Solar System.</div>
+            <div><strong>c)</strong> is <strong>the most dangerous</strong> volcanic world.</div>
+            <div><strong>d)</strong> is <strong>the coldest</strong> and farthest ice giant.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Build</div>
+            <div>
+              <h2 class="act-title">2. Superlative Sentence Builder</h2>
+              <p class="act-sub">Complete each sentence with the superlative form of the adjective in brackets.</p>
+            </div>
+          </div>
+        </div>
+        <div class="box-tint" style="line-height:2.05; font-size:9.6pt;">
+          <div><strong>a)</strong> Mercury is <span class="wline"></span> <em>(close)</em> planet to the Sun.</div>
+          <div><strong>b)</strong> Jupiter is <span class="wline"></span> <em>(heavy)</em> planet in our Solar System.</div>
+          <div><strong>c)</strong> R2-K7 is <span class="wline"></span> <em>(good)</em> astromech droid on our ship.</div>
+          <div><strong>d)</strong> Exploring a black hole is <span class="wline wline-lg"></span> <em>(exciting)</em> mission of all!</div>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <div><span class="p-num">05</span> &nbsp;Unit 1: Beyond the Outer Rim 8</div>
+      <div>Atilla &amp; Lidya Teacher &mdash; Grade 8 Student’s Book</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 8 (BOOK PAGE 06): SECTOR 7 MYSTERY & PAST SIMPLE                 -->
+  <!-- ===================================================================== -->
+  <section class="pdf-page">
+    <div class="p-head">
+      <div><strong style="color:#1D3347;">Unit 1: Beyond the Outer Rim 8</strong> &nbsp;|&nbsp; <strong style="color:#C84B24;">Page 6: Sector 7 Mystery Signal</strong></div>
+      <div style="color:#52606D;">Lesson 1F &bull; Reading &amp; Past Simple</div>
+    </div>
+    <div class="p-body">
+      <div class="lesson-bar">
+        <div>
+          <div class="lesson-kicker">LESSON 1F &bull; READING &amp; PAST SIMPLE</div>
+          <h1 class="lesson-title">Sector 7 Mystery Signal</h1>
+        </div>
+        <span class="sb-callout">🔊 Play Track 1.3 on Smartboard / Web ?page=4</span>
+      </div>
+
+      <img src="p6_sector7_signal.jpg" alt="Sector 7 Signal" style="width:100%; height:37mm; object-fit:cover; border-radius:6px; border:1.5px solid #1D3347;" />
+
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Read</div>
+            <div>
+              <h2 class="act-title">3. Reading: Emergency Log 1.3</h2>
+              <p class="act-sub">Read the rescue report and circle T (True) or F (False).</p>
+            </div>
+          </div>
+        </div>
+        <div class="box-cream" style="font-size:9.6pt; line-height:1.5;">
+          “Last night, our subspace scanner <strong>detected</strong> a weak distress beacon from <strong>Sector 7</strong>. Captain Vega <strong>changed</strong> course immediately and <strong>flew</strong> into the asteroid belt. At 02:00, our sensors <strong>found</strong> a small research pod near an icy crater. We <strong>repaired</strong> its broken antenna and <strong>rescued</strong> two stranded scientists safely!”
+        </div>
+        <div class="box-white" style="line-height:1.85; font-size:9.6pt;">
+          <div style="display:flex; justify-content:space-between;"><span><strong>a)</strong> The distress signal came from Sector 7 last night.</span><strong>T &nbsp;/&nbsp; F</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span><strong>b)</strong> The crew waited until morning before flying to the beacon.</span><strong>T &nbsp;/&nbsp; F</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span><strong>c)</strong> They found a research pod near an icy crater.</span><strong>T &nbsp;/&nbsp; F</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span><strong>d)</strong> The crew repaired the broken antenna and rescued two scientists.</span><strong>T &nbsp;/&nbsp; F</strong></div>
+        </div>
+      </div>
+
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Past</div>
+            <div>
+              <h2 class="act-title">4. Past Tense Verb Hunt &amp; Rescue Report</h2>
+              <p class="act-sub">Write the Past Simple form of each verb from the text, then complete your rescue log.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g3 box-tint sans" style="font-size:9.2pt; line-height:1.7;">
+          <div>1. detect ➔ <span class="wline wline-sm"></span></div>
+          <div>2. change ➔ <span class="wline wline-sm"></span></div>
+          <div>3. fly ➔ <span class="wline wline-sm"></span></div>
+          <div>4. find ➔ <span class="wline wline-sm"></span></div>
+          <div>5. repair ➔ <span class="wline wline-sm"></span></div>
+          <div>6. rescue ➔ <span class="wline wline-sm"></span></div>
+        </div>
+        <div class="box-white" style="line-height:1.9; font-size:9.5pt;">
+          <strong>Your Mission Log:</strong> Last week, I <span class="wline"></span> to a distant moon. I <span class="wline"></span> a strange signal and <span class="wline wline-lg"></span>.
+        </div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <div><span class="p-num">06</span> &nbsp;Unit 1: Beyond the Outer Rim 8</div>
+      <div>Atilla &amp; Lidya Teacher &mdash; Grade 8 Student’s Book</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 9 (BOOK PAGE 07): FUTURE "WILL" — SPACE TIMELINE                 -->
+  <!-- ===================================================================== -->
+  <section class="pdf-page">
+    <div class="p-head">
+      <div><strong style="color:#1D3347;">Unit 1: Beyond the Outer Rim 8</strong> &nbsp;|&nbsp; <strong style="color:#C84B24;">Page 7: Space Timeline (Future “Will”)</strong></div>
+      <div style="color:#52606D;">Lesson 1G &bull; Grammar 3: Future Will / Won’t</div>
+    </div>
+    <div class="p-body">
+      <div class="lesson-bar">
+        <div>
+          <div class="lesson-kicker">LESSON 1G &bull; GRAMMAR 3: FUTURE “WILL / WON’T”</div>
+          <h1 class="lesson-title">Space Timeline: 1969 ➔ 2250</h1>
+        </div>
+        <span class="sb-callout">🎓 Grammar Slides • Web ?page=5</span>
+      </div>
+
+      <div class="g2">
+        <div style="position:relative; border-radius:6px; overflow:hidden; border:1.5px solid #1D3347; height:29mm;">
+          <img src="p7_apollo_1969.jpg" alt="1969 Moon" style="width:100%; height:100%; object-fit:cover;"/>
+          <div class="sans" style="position:absolute; inset:0; background:linear-gradient(transparent 35%, rgba(0,0,0,0.82)); padding:5px 8px; display:flex; flex-direction:column; justify-content:flex-end; color:#FFF; font-size:8.5pt;">
+            <strong style="color:#E8AE38;">1969 • PAST (-ed)</strong><span>Astronauts landed on the Moon.</span>
+          </div>
+        </div>
+        <div style="position:relative; border-radius:6px; overflow:hidden; border:1.5px solid #C84B24; height:29mm;">
+          <img src="p7_future_2250.jpg" alt="2250 Future" style="width:100%; height:100%; object-fit:cover;"/>
+          <div class="sans" style="position:absolute; inset:0; background:linear-gradient(transparent 35%, rgba(0,0,0,0.82)); padding:5px 8px; display:flex; flex-direction:column; justify-content:flex-end; color:#FFF; font-size:8.5pt;">
+            <strong style="color:#86EFAC;">2250 • FUTURE (will)</strong><span>Cadets will explore new galaxies!</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grammar-box g3">
+        <div><strong>+ POSITIVE:</strong><br/>We <strong>will explore</strong> Mars.</div>
+        <div><strong>- NEGATIVE:</strong><br/>Robots <strong>won’t need</strong> air.</div>
+        <div><strong>? QUESTION:</strong><br/><strong>Will</strong> humans <strong>live</strong> there?</div>
+      </div>
+
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Order</div>
+            <div>
+              <h2 class="act-title">1. Time-Warp Scramble: Build the Future</h2>
+              <p class="act-sub">Put the words in the correct order to write Future <em>will / won’t</em> sentences.</p>
+            </div>
+          </div>
+          <span class="sb-callout">🖥️ Tap Word Tiles • Web ?page=5</span>
+        </div>
+        <div class="box-white" style="line-height:1.8; font-size:9.4pt;">
+          <div><strong>a)</strong> <em>will / live / Humans / on Mars / in 2150.</em><div class="wline-full"></div></div>
+          <div><strong>b)</strong> <em>drive / People / won’t / old cars / in space.</em><div class="wline-full"></div></div>
+          <div><strong>c)</strong> <em>robots / Will / starships? / repair / smart</em><div class="wline-full"></div></div>
+          <div><strong>d)</strong> <em>explore / Cadets / new / will / galaxies.</em><div class="wline-full"></div></div>
+        </div>
+      </div>
+
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Vote</div>
+            <div>
+              <h2 class="act-title">2. 2250 Prediction Lab: Will It Happen?</h2>
+              <p class="act-sub">Tick ✓ your personal prediction, then compare with your class on the smartboard!</p>
+            </div>
+          </div>
+          <span class="sb-callout">📊 Live Class Vote • Web ?page=5</span>
+        </div>
+        <div class="box-tint" style="line-height:1.85; font-size:9.4pt;">
+          <div style="display:flex; justify-content:space-between;"><span><strong>1.</strong> Students will take school trips to the Moon.</span><span><span class="chk"></span> Will &nbsp;&nbsp; <span class="chk"></span> Won’t</span></div>
+          <div style="display:flex; justify-content:space-between;"><span><strong>2.</strong> Droid teachers will replace all human teachers.</span><span><span class="chk"></span> Will &nbsp;&nbsp; <span class="chk"></span> Won’t</span></div>
+          <div style="display:flex; justify-content:space-between;"><span><strong>3.</strong> Humans will build green cities inside Mars domes.</span><span><span class="chk"></span> Will &nbsp;&nbsp; <span class="chk"></span> Won’t</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <div><span class="p-num">07</span> &nbsp;Unit 1: Beyond the Outer Rim 8</div>
+      <div>Atilla &amp; Lidya Teacher &mdash; Grade 8 Student’s Book</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 10 (BOOK PAGE 08): RED ALERT BRIDGE — LISTENING & ROLE-PLAY      -->
+  <!-- ===================================================================== -->
+  <section class="pdf-page">
+    <div class="p-head">
+      <div><strong style="color:#1D3347;">Unit 1: Beyond the Outer Rim 8</strong> &nbsp;|&nbsp; <strong style="color:#C84B24;">Page 8: Red Alert Bridge (Track 1.4)</strong></div>
+      <div style="color:#52606D;">Lesson 1H &bull; Listening &amp; 3-Voice Speaking</div>
+    </div>
+    <div class="p-body">
+      <div class="lesson-bar">
+        <div>
+          <div class="lesson-kicker">LESSON 1H &bull; LISTENING &amp; BRIDGE ROLE-PLAY</div>
+          <h1 class="lesson-title">Red Alert on the Bridge!</h1>
+        </div>
+        <span class="sb-callout">🔊 Play Track 1.4 on Smartboard / Web ?page=5</span>
+      </div>
+
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Radar</div>
+            <div>
+              <h2 class="act-title">3. Bridge Radar: Listen &amp; Number the Events (1–4)</h2>
+              <p class="act-sub">Listen to Track 1.4 on the smartboard and write 1, 2, 3, or 4 in the boxes in order.</p>
+            </div>
+          </div>
+        </div>
+        <div class="g2" style="font-size:9.5pt;">
+          <div class="box-white" style="display:flex; align-items:center; gap:8px;">
+            <span style="display:inline-flex; width:24px; height:24px; border:1.5px solid #1D3347; border-radius:4px; flex-shrink:0;"></span>
+            <span><strong>☄️ Asteroid Field:</strong> The pilot steers safely around giant floating rocks.</span>
+          </div>
+          <div class="box-white" style="display:flex; align-items:center; gap:8px;">
+            <span style="display:inline-flex; width:24px; height:24px; border:1.5px solid #1D3347; border-radius:4px; flex-shrink:0;"></span>
+            <span><strong>🚨 Red Alert:</strong> Bridge sensors detect a sudden solar storm ahead!</span>
+          </div>
+          <div class="box-white" style="display:flex; align-items:center; gap:8px;">
+            <span style="display:inline-flex; width:24px; height:24px; border:1.5px solid #1D3347; border-radius:4px; flex-shrink:0;"></span>
+            <span><strong>🛡️ Shield Boost:</strong> The engineer boosts the starship’s shields to 100%.</span>
+          </div>
+          <div class="box-white" style="display:flex; align-items:center; gap:8px;">
+            <span style="display:inline-flex; width:24px; height:24px; border:1.5px solid #1D3347; border-radius:4px; flex-shrink:0;"></span>
+            <span><strong>✨ Safe Arrival:</strong> The crew enters calm orbit around Nova Station.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="act-sec" style="margin-top:4px;">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Act</div>
+            <div>
+              <h2 class="act-title">4. 3-Voice Bridge Role-Play Script</h2>
+              <p class="act-sub">Work in groups of 3 (Commander, Pilot, Engineer). Practise aloud, then mask your lines on the smartboard!</p>
+            </div>
+          </div>
+          <span class="sb-callout">🎙️ Karaoke Mask Studio • Web ?page=5</span>
+        </div>
+
+        <div class="box-white" style="line-height:1.75; font-size:9.8pt;">
+          <div style="border-bottom:1px solid #EEF2F6; padding:4px 0;"><strong style="color:#C84B24;">1. Commander:</strong> “Red alert, crew! A solar storm is coming. What <strong>will</strong> we do?”</div>
+          <div style="border-bottom:1px solid #EEF2F6; padding:4px 0;"><strong style="color:#1D74C6;">2. Pilot:</strong> “Don’t worry, Commander! I <strong>will steer</strong> around the asteroid field.”</div>
+          <div style="border-bottom:1px solid #EEF2F6; padding:4px 0;"><strong style="color:#3B6248;">3. Engineer:</strong> “And I <strong>will boost</strong> our shields to one hundred percent!”</div>
+          <div style="border-bottom:1px solid #EEF2F6; padding:4px 0;"><strong style="color:#C84B24;">4. Commander:</strong> “<strong>Will</strong> the engines overheat?”</div>
+          <div style="border-bottom:1px solid #EEF2F6; padding:4px 0;"><strong style="color:#3B6248;">5. Engineer:</strong> “No, they <strong>won’t</strong>! Our droid is cooling them right now.”</div>
+          <div style="padding:4px 0;"><strong style="color:#1D74C6;">6. Pilot:</strong> “We made it! We <strong>will land</strong> safely at Nova Station in five minutes!”</div>
+        </div>
+      </div>
+
+      <div class="sb-banner">
+        <span><strong>🖥️ Continue on Smartboard / Web (?page=5):</strong> Tap individual lines to hear 3 native British voices (Ryan, Sonia &amp; Thomas) and hide your role for karaoke practice!</span>
+      </div>
+    </div>
+    <div class="p-foot">
+      <div><span class="p-num">08</span> &nbsp;Unit 1: Beyond the Outer Rim 8</div>
+      <div>Atilla &amp; Lidya Teacher &mdash; Grade 8 Student’s Book</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 11 (BOOK PAGE 09): PLANET DESIGNER PROJECT & GLITCH HUNTER       -->
+  <!-- ===================================================================== -->
+  <section class="pdf-page">
+    <div class="p-head">
+      <div><strong style="color:#1D3347;">Unit 1: Beyond the Outer Rim 8</strong> &nbsp;|&nbsp; <strong style="color:#C84B24;">Page 9: Planet Designer &amp; Glitch Hunter</strong></div>
+      <div style="color:#52606D;">Lesson 1I &bull; Project &amp; Error Repair</div>
+    </div>
+    <div class="p-body">
+      <div class="lesson-bar">
+        <div>
+          <div class="lesson-kicker">LESSON 1I &bull; PROJECT &amp; PORTFOLIO</div>
+          <h1 class="lesson-title">Galactic Planet &amp; Ship Designer</h1>
+        </div>
+        <span class="sb-callout">🪐 Live SVG Hologram • Web ?page=6</span>
+      </div>
+
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Proj</div>
+            <div>
+              <h2 class="act-title">1. Design Your Exoplanet &amp; Write Your 4-Tense Dossier</h2>
+              <p class="act-sub">Circle your choices, sketch your world in the hologram box, and complete your mission dossier.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:56mm 1fr; gap:10px; align-items:stretch;">
+          <div class="sans" style="background:#0F1A24; color:#E8AE38; border:2px solid #C8922A; border-radius:8px; padding:8px; display:flex; flex-direction:column; justify-content:space-between; min-height:54mm; text-align:center;">
+            <div class="mono" style="font-size:8pt; letter-spacing:0.12em;">HOLOGRAM SKETCH PAD</div>
+            <div style="border:1px dashed rgba(232,174,56,0.45); border-radius:6px; flex:1; margin:6px 0; display:flex; align-items:center; justify-content:center; font-size:8.5pt; color:#94A3B8;">Draw your planet<br/>&amp; starship here!</div>
+            <div style="font-size:8pt; color:#DCE4EC;">Planet Name: ______________</div>
+          </div>
+          <div class="box-white sans" style="font-size:9.2pt; line-height:1.85;">
+            <div><strong>Cadet Name:</strong> <span class="wline"></span></div>
+            <div><strong>World Type (circle):</strong> Volcanic &nbsp;/&nbsp; Glacial &nbsp;/&nbsp; Twin-Sun &nbsp;/&nbsp; Ringed</div>
+            <div><strong>Size (circle):</strong> smaller than Earth &nbsp;/&nbsp; bigger than Earth &nbsp;/&nbsp; the biggest</div>
+            <div><strong>Craft (circle):</strong> Cruiser &nbsp;/&nbsp; Fast Scout &nbsp;/&nbsp; Droid Probe</div>
+            <div><strong>Future Goal:</strong> scan atmosphere &nbsp;/&nbsp; build outpost &nbsp;/&nbsp; rescue pilots</div>
+          </div>
+        </div>
+
+        <div class="box-cream" style="line-height:1.9; font-size:9.4pt;">
+          <strong>My 4-Tense Explorer Dossier:</strong><br/>
+          Last week, I discovered <span class="wline wline-sm"></span>, a <span class="wline wline-sm"></span> world. It is <span class="wline"></span> than Earth, and it has the <span class="wline wline-sm"></span> craters in the sector. Tomorrow, our <span class="wline wline-sm"></span> will <span class="wline wline-lg"></span>!
+        </div>
+      </div>
+
+      <div class="act-sec" style="margin-top:4px;">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Fix</div>
+            <div>
+              <h2 class="act-title">2. Starship Glitch Hunter: Find &amp; Repair 4 Grammar Errors</h2>
+              <p class="act-sub">Each line has 1 grammar mistake. Circle the wrong word and write the repair on the line.</p>
+            </div>
+          </div>
+          <span class="sb-callout">🖥️ Tap-to-Repair • Web ?page=6</span>
+        </div>
+        <div class="box-white" style="line-height:1.95; font-size:9.6pt;">
+          <div style="display:flex; justify-content:space-between;"><span><strong>a)</strong> Jupiter is more big than Mars.</span><span>Fix: <span class="wline wline-sm"></span></span></div>
+          <div style="display:flex; justify-content:space-between;"><span><strong>b)</strong> Neptune is coldest planet in space.</span><span>Fix: <span class="wline wline-sm"></span></span></div>
+          <div style="display:flex; justify-content:space-between;"><span><strong>c)</strong> Yesterday, our scanner detect a signal.</span><span>Fix: <span class="wline wline-sm"></span></span></div>
+          <div style="display:flex; justify-content:space-between;"><span><strong>d)</strong> In 2250, cadets will explores new galaxies.</span><span>Fix: <span class="wline wline-sm"></span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <div><span class="p-num">09</span> &nbsp;Unit 1: Beyond the Outer Rim 8</div>
+      <div>Atilla &amp; Lidya Teacher &mdash; Grade 8 Student’s Book</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 12 (BOOK PAGE 10): QUIZ ARENA, SELF-CHECK & OFFICIAL DIPLOMA     -->
+  <!-- ===================================================================== -->
+  <section class="pdf-page">
+    <div class="p-head">
+      <div><strong style="color:#1D3347;">Unit 1: Beyond the Outer Rim 8</strong> &nbsp;|&nbsp; <strong style="color:#C84B24;">Page 10: Graduation Arena &amp; Diploma</strong></div>
+      <div style="color:#52606D;">Lesson 1J &bull; Review &amp; CEFR A2 Certification</div>
+    </div>
+    <div class="p-body">
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">Quiz</div>
+            <div>
+              <h2 class="act-title">3. Starfleet Quiz Arena (Quick Review)</h2>
+              <p class="act-sub">Answer all 4 challenge questions, then play Team A vs. Team B live on the smartboard!</p>
+            </div>
+          </div>
+          <span class="sb-callout">🏆 Play Team Game Show • Web ?page=6</span>
+        </div>
+        <div class="box-tint g2" style="font-size:9.2pt; line-height:1.75;">
+          <div><strong>1.</strong> Comparative of <em>hot</em>: <span class="wline wline-sm"></span></div>
+          <div><strong>2.</strong> Superlative of <em>dangerous</em>: <span class="wline"></span></div>
+          <div><strong>3.</strong> Past Simple of <em>find</em>: <span class="wline wline-sm"></span></div>
+          <div><strong>4.</strong> Negative of <em>will</em>: <span class="wline wline-sm"></span></div>
+        </div>
+      </div>
+
+      <div class="act-sec">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">CEFR</div>
+            <div>
+              <h2 class="act-title">4. Unit 1 Self-Check (Tick ✓ what you can do!)</h2>
+            </div>
+          </div>
+          <span class="sb-callout">🔊 Play Track 1.5 Graduation Briefing</span>
+        </div>
+        <div class="box-white g2 sans" style="font-size:9pt; line-height:1.75;">
+          <div><span class="chk"></span> I can name 12 space &amp; starship words.</div>
+          <div><span class="chk"></span> I can compare planets &amp; characters (<em>-er / more</em>).</div>
+          <div><span class="chk"></span> I can use superlatives (<em>the -est / the most</em>).</div>
+          <div><span class="chk"></span> I can write Past logs &amp; Future <em>will / won’t</em> plans.</div>
+        </div>
+      </div>
+
+      <!-- OFFICIAL PRINTABLE DIPLOMA -->
+      <div style="flex:1; border:4px double #1D3347; outline:2px solid #C8922A; outline-offset:-8px; border-radius:10px; background:linear-gradient(180deg, #FDFCF9 0%, #FDF6E2 100%); padding:14px 18px; display:flex; flex-direction:column; justify-content:space-between; text-align:center;">
+        <div>
+          <div class="mono" style="font-size:8.5pt; color:#C84B24; font-weight:800; letter-spacing:0.16em;">★ STARFLEET ACADEMY &bull; GRADE 8 ENGLISH DIVISION ★</div>
+          <div style="font-size:21pt; font-weight:800; color:#1D3347; margin-top:4px; letter-spacing:0.04em;">CERTIFICATE OF GRADUATION</div>
+          <div class="sans" style="font-size:9.5pt; color:#52606D; margin-top:4px;">This certifies that Starfleet Cadet</div>
+          <div style="margin:10px auto 6px; width:72%; border-bottom:2px solid #1D3347; height:22px;"></div>
+          <div class="sans" style="font-size:9.5pt; color:#1E272E; line-height:1.45;">
+            has successfully completed <strong>Unit 1: Beyond the Outer Rim 8</strong> (CEFR A2), mastering Space Vocabulary, Comparatives, Superlatives, Past Simple, and Future <em>Will / Won’t</em>, and is officially promoted to <strong>Starfleet Explorer Captain</strong>!
+          </div>
+        </div>
+        <img src="p10_academy_hall.jpg" alt="Academy Hall" style="width:100%; height:28mm; object-fit:cover; border-radius:6px; border:1.5px solid #C8922A; margin:6px 0;" />
+        <div class="sans" style="display:flex; justify-content:space-between; align-items:flex-end; padding:0 12px; font-size:9pt;">
+          <div style="text-align:center;">
+            <div style="border-bottom:1px solid #1D3347; width:46mm; margin-bottom:2px; font-weight:700; color:#1D3347;">Atilla &amp; Lidya Teacher</div>
+            <div style="font-size:7.8pt; color:#52606D;">Unit 1 Instructors</div>
+          </div>
+          <div style="background:#1D3347; color:#E8AE38; border:1.5px solid #C8922A; border-radius:999px; padding:4px 12px; font-weight:800; font-size:8.5pt;">🏅 CAPTAIN RANK</div>
+          <div style="text-align:center;">
+            <div style="border-bottom:1px solid #1D3347; width:36mm; height:16px; margin-bottom:2px;"></div>
+            <div style="font-size:7.8pt; color:#52606D;">Date / Tarih</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <div><span class="p-num">10</span> &nbsp;Unit 1: Beyond the Outer Rim 8</div>
+      <div>Atilla &amp; Lidya Teacher &mdash; Grade 8 Student’s Book</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 13 (BOOK PAGE 11): DIY CLASSROOM MATERIALS LAB (PART 1)          -->
+  <!-- ===================================================================== -->
+  <section class="pdf-page">
+    <div class="p-head">
+      <div><strong style="color:#1D3347;">Unit 1: Beyond the Outer Rim 8</strong> &nbsp;|&nbsp; <strong style="color:#C84B24;">Page 11: Hands-On DIY Materials Lab (Part 1)</strong></div>
+      <div style="color:#52606D;">Bonus Lab A &bull; Craft &amp; Play</div>
+    </div>
+    <div class="p-body">
+      <div class="lesson-bar">
+        <div>
+          <div class="lesson-kicker">BONUS LAB A &bull; REAL CLASSROOM MATERIALS</div>
+          <h1 class="lesson-title">Make It &amp; Play It! (Cube &amp; Wheel)</h1>
+        </div>
+        <span class="sb-callout">🖥️ Digital Companion • Web ?page=7</span>
+      </div>
+
+      <!-- DIY #1: FOAM STORY CUBE -->
+      <div class="act-sec box-white" style="border:1.5px solid #1D3347; padding:9px 11px;">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">🎲</div>
+            <div>
+              <h2 class="act-title">1. Foam / Cardboard Galactic Story Cube (Past Simple)</h2>
+              <p class="act-sub">Cost: ~₺20 &bull; Prep: 10 min &bull; Materials: 10×10 cm foam/cardboard cube, 6 space icons, glue, clear tape.</p>
+            </div>
+          </div>
+          <span class="sb-callout">🎲 Roll Live • Web ?page=7</span>
+        </div>
+        <div style="display:grid; grid-template-columns:58mm 1fr; gap:10px; align-items:center; margin-top:4px;">
+          <svg viewBox="0 0 240 165" style="width:100%; background:#F3F6F9; border:1px solid #CFD8E0; border-radius:5px;">
+            <rect x="78" y="8" width="38" height="38" rx="3" fill="#FDF6E2" stroke="#1D3347" stroke-width="1.8"/><text x="97" y="32" text-anchor="middle" font-size="16">🚀</text>
+            <rect x="40" y="46" width="38" height="38" rx="3" fill="#EBF4FC" stroke="#1D3347" stroke-width="1.8"/><text x="59" y="70" text-anchor="middle" font-size="16">🪐</text>
+            <rect x="78" y="46" width="38" height="38" rx="3" fill="#EDF4EE" stroke="#1D3347" stroke-width="1.8"/><text x="97" y="70" text-anchor="middle" font-size="16">🤖</text>
+            <rect x="116" y="46" width="38" height="38" rx="3" fill="#FBEAE7" stroke="#1D3347" stroke-width="1.8"/><text x="135" y="70" text-anchor="middle" font-size="16">☄️</text>
+            <rect x="154" y="46" width="38" height="38" rx="3" fill="#F4EFFA" stroke="#1D3347" stroke-width="1.8"/><text x="173" y="70" text-anchor="middle" font-size="16">🔭</text>
+            <rect x="78" y="84" width="38" height="38" rx="3" fill="#FDF6E2" stroke="#1D3347" stroke-width="1.8"/><text x="97" y="108" text-anchor="middle" font-size="16">🛸</text>
+            <text x="120" y="148" text-anchor="middle" font-size="10" font-family="Calibri,Arial" font-weight="700" fill="#1D3347">10×10 cm Cube Net (Cut, Fold &amp; Tape)</text>
+          </svg>
+          <div class="sans" style="font-size:8.7pt; line-height:1.45;">
+            <div><strong>How to Make (Nasıl Yapılır?):</strong></div>
+            <div>1. Cut a 6-square cross net from cardboard (or use a foam cube) &amp; tape into a cube. <em style="color:#9A3314;">(10×10 cm karton küp açılımını katlayıp bantlayın.)</em></div>
+            <div>2. Glue 6 space icons (<em>starship, crater, droid, asteroid, telescope, outpost</em>) and wrap in clear packing tape. <em style="color:#9A3314;">(6 uzay görselini yapıştırıp koli bandıyla kaplayın.)</em></div>
+            <div>3. <strong>In Class:</strong> Toss the cube! Combine the top icon with a verb (<em>discovered, explored, repaired, scanned</em>): <em>“Yesterday, our crew repaired a droid!”</em></div>
+          </div>
+        </div>
+        <div class="box-tint" style="margin-top:4px; font-size:9pt;">
+          <strong>Write 2 sentences from your class rolls:</strong>
+          <div class="wline-full"></div>
+          <div class="wline-full"></div>
+        </div>
+      </div>
+
+      <!-- DIY #2: PAPER-PLATE SPIN WHEEL -->
+      <div class="act-sec box-white" style="border:1.5px solid #1D3347; padding:9px 11px;">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">🎡</div>
+            <div>
+              <h2 class="act-title">2. Paper-Plate Spin Wheel (Superlative Race!)</h2>
+              <p class="act-sub">Cost: ~₺10 &bull; Prep: 5 min &bull; Materials: 1 paper plate, colored markers, cardboard arrow, brass brad (maşa raptiye).</p>
+            </div>
+          </div>
+          <span class="sb-callout">🎡 Spin Live • Web ?page=7</span>
+        </div>
+        <div style="display:grid; grid-template-columns:58mm 1fr; gap:10px; align-items:center; margin-top:4px;">
+          <svg viewBox="0 0 240 165" style="width:100%; background:#F3F6F9; border:1px solid #CFD8E0; border-radius:5px;">
+            <circle cx="120" cy="76" r="56" fill="#FDFCF9" stroke="#1D3347" stroke-width="2.5"/>
+            <line x1="120" y1="20" x2="120" y2="132" stroke="#9AA8B6" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <line x1="72" y1="48" x2="168" y2="104" stroke="#9AA8B6" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <line x1="168" y1="48" x2="72" y2="104" stroke="#9AA8B6" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <polygon points="120,30 113,80 127,80" fill="#C84B24" stroke="#1D3347" stroke-width="1.3"/>
+            <circle cx="120" cy="76" r="7" fill="#E8AE38" stroke="#1D3347" stroke-width="1.8"/>
+            <text x="120" y="152" text-anchor="middle" font-size="10" font-family="Calibri,Arial" font-weight="700" fill="#1D3347">Paper Plate + Arrow + Brass Fastener</text>
+          </svg>
+          <div class="sans" style="font-size:8.7pt; line-height:1.45;">
+            <div><strong>How to Make (Nasıl Yapılır?):</strong></div>
+            <div>1. Divide a white paper plate into 6 colored wedges using a ruler &amp; markers. <em style="color:#9A3314;">(Karton tabağı 6 eşit renkli dilime bölün.)</em></div>
+            <div>2. Label each wedge: <strong>BIGGEST, COLDEST, FASTEST, OLDEST, DANGEROUS, CLOSEST</strong>.</div>
+            <div>3. Attach a cardboard arrow in the center with a loose brass fastener (<em>maşa raptiye</em>) so it spins freely! Teams race to say a Superlative sentence in 5 seconds.</div>
+          </div>
+        </div>
+        <div class="box-tint" style="margin-top:4px; font-size:9pt;">
+          <strong>Write 2 superlative sentences from your spins:</strong>
+          <div class="wline-full"></div>
+          <div class="wline-full"></div>
+        </div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <div><span class="p-num">11</span> &nbsp;Unit 1: Beyond the Outer Rim 8 &bull; DIY Lab</div>
+      <div>Atilla &amp; Lidya Teacher &mdash; Grade 8 Student’s Book</div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 14 (BOOK PAGE 12): DIY CLASSROOM MATERIALS LAB (PART 2) + QR     -->
+  <!-- ===================================================================== -->
+  <section class="pdf-page">
+    <div class="p-head">
+      <div><strong style="color:#1D3347;">Unit 1: Beyond the Outer Rim 8</strong> &nbsp;|&nbsp; <strong style="color:#C84B24;">Page 12: Hands-On DIY Materials Lab (Part 2)</strong></div>
+      <div style="color:#52606D;">Bonus Lab B &bull; Craft &amp; Play</div>
+    </div>
+    <div class="p-body">
+      <div class="lesson-bar">
+        <div>
+          <div class="lesson-kicker">BONUS LAB B &bull; REAL CLASSROOM MATERIALS</div>
+          <h1 class="lesson-title">Make It &amp; Play It! (Scale &amp; Flashlight)</h1>
+        </div>
+        <span class="sb-callout">🖥️ Digital Companion • Web ?page=7</span>
+      </div>
+
+      <!-- DIY #3: MAGNET PLANET SCALE -->
+      <div class="act-sec box-white" style="border:1.5px solid #1D3347; padding:9px 11px;">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">🧲</div>
+            <div>
+              <h2 class="act-title">3. Magnet / Velcro Planet Scale (Comparatives)</h2>
+              <p class="act-sub">Cost: ~₺25 &bull; Prep: 10 min &bull; Materials: 6 laminated planet cards + adhesive magnet strip (mıknatıs şerit).</p>
+            </div>
+          </div>
+          <span class="sb-callout">🧲 Compare Live • Web ?page=7</span>
+        </div>
+        <div class="sans" style="font-size:8.6pt; line-height:1.45; margin-top:3px;">
+          <strong>How to Make:</strong> Print &amp; laminate the 6 planet cards below, stick a 3 cm magnet strip onto the back, and draw a scale line (<em>SMALL ➔ BIG</em> or <em>HOT ➔ COLD</em>) on the whiteboard. Students stick 2 planets and speak the comparison! <em style="color:#9A3314;">(6 kartı PVC’leyip arkasına mıknatıs şerit yapıştırın; öğrenciler tahtadaki ölçeğe yapıştırıp karşılaştırsın.)</em>
+        </div>
+        <table class="ox-tbl" style="font-size:8pt; margin-top:4px;">
+          <thead><tr><th>Planet</th><th>Mercury 🪨</th><th>Earth 🌍</th><th>Mars 🔴</th><th>Jupiter 🟠</th><th>Saturn 🪐</th><th>Neptune 🔵</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Size / Dist / Temp</strong></td><td>4,879 km<br/>58M km • +167°C</td><td>12,742 km<br/>150M km • +15°C</td><td>6,779 km<br/>228M km • -65°C</td><td>139,820 km<br/>778M km • -110°C</td><td>116,460 km<br/>1.4B km • -140°C</td><td>49,244 km<br/>4.5B km • -200°C</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- DIY #4: MAGIC PAPER FLASHLIGHT DECODER -->
+      <div class="act-sec box-white" style="border:1.5px solid #1D3347; padding:9px 11px;">
+        <div class="act-head">
+          <div class="act-head-left">
+            <div class="ox-tag">🔦</div>
+            <div>
+              <h2 class="act-title">4. Magic Paper Flashlight: Secret 2250 Decoder (Future Will)</h2>
+              <p class="act-sub">Cost: ~₺15 &bull; Prep: 5 min &bull; Materials: Clear sheet protector (şeffaf dosya), black A4 cardstock, black marker, white paper beam.</p>
+            </div>
+          </div>
+          <span class="sb-callout">🔦 Shine Beam • Web ?page=7</span>
+        </div>
+        <div style="display:grid; grid-template-columns:56mm 1fr; gap:10px; align-items:center; margin-top:4px;">
+          <svg viewBox="0 0 240 140" style="width:100%; background:#142230; border:1.5px solid #1D3347; border-radius:5px;">
+            <polygon points="78,72 186,24 186,116" fill="#FDF6E2" opacity="0.93"/>
+            <rect x="30" y="61" width="48" height="22" rx="4" fill="#C84B24" stroke="#E8AE38" stroke-width="1.5"/>
+            <text x="144" y="70" text-anchor="middle" font-size="11" font-family="Calibri,Arial" font-weight="800" fill="#1D3347">Robots will...</text>
+            <text x="120" y="130" text-anchor="middle" font-size="9.2" font-family="Calibri,Arial" font-weight="700" fill="#E8AE38">Clear Sleeve + Black Paper + White Beam</text>
+          </svg>
+          <div class="sans" style="font-size:8.6pt; line-height:1.45;">
+            <div><strong>How to Make (Nasıl Yapılır?):</strong></div>
+            <div>1. Write Future predictions on the OUTSIDE of a clear plastic sleeve using a black marker. <em style="color:#9A3314;">(Şeffaf dosyanın dışına siyah asetat kalemiyle cümleleri yazın.)</em></div>
+            <div>2. Slide black cardstock INSIDE — the writing disappears in dark space! <em style="color:#9A3314;">(İçine siyah karton koyunca yazılar görünmez olur.)</em></div>
+            <div>3. Slide a white paper flashlight BETWEEN the plastic and black paper to reveal each secret clue!</div>
+          </div>
+        </div>
+        <div class="box-tint" style="margin-top:4px; font-size:9pt; line-height:1.7;">
+          <div><strong>1.</strong> In 2250, smart robots <span class="wline wline-sm"></span> clean space stations. &nbsp;&nbsp; <strong>2.</strong> People <span class="wline wline-sm"></span> drive petrol cars on Mars.</div>
+          <div><strong>3.</strong> Grade 8 cadets <span class="wline wline-sm"></span> visit orbital labs. &nbsp;&nbsp; <strong>4.</strong> Astronauts <span class="wline wline-sm"></span> need paper maps anymore.</div>
+        </div>
+      </div>
+
+      <!-- BACK COVER DIGITAL COMPANION QR STRIP -->
+      <div style="background:#1D3347; color:#FDFCF9; border:2px solid #C8922A; border-radius:8px; padding:8px 12px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <div class="sans" style="flex:1;">
+          <div class="mono" style="font-size:8pt; color:#E8AE38; font-weight:800;">🖥️ CONTINUE ON SMARTBOARD OR MOBILE WEB</div>
+          <div style="font-size:10.5pt; font-weight:700; margin-top:2px;">Scan the QR Code for All 28 British English Audio Tracks, Interactive Games &amp; Answer Keys!</div>
+          <div class="mono" style="font-size:8pt; color:#E8AE38; margin-top:2px;">https://atillaceviri.github.io/beyond-the-outer-rim-7/</div>
+        </div>
+        <div style="background:#FFFFFF; border:2px solid #E8AE38; border-radius:6px; padding:4px; flex-shrink:0;">
+          <img src="beyond-the-outer-rim-7-LIVE-QR.png" alt="Live Book QR" style="width:20mm; height:20mm; display:block;" />
+        </div>
+      </div>
+    </div>
+    <div class="p-foot">
+      <div><span class="p-num">12</span> &nbsp;Unit 1: Beyond the Outer Rim 8 &bull; DIY Lab</div>
+      <div>Atilla &amp; Lidya Teacher &mdash; Grade 8 Student’s Book</div>
+    </div>
+  </section>
+
+</body>
+</html>
