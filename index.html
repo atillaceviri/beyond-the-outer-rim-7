@@ -189,6 +189,7 @@
         overflow: visible !important;
         padding: 12px !important;
       }
+      #view-page-frame-toc,
       #view-page-frame,
       #view-page-frame-2,
       #view-page-frame-3,
@@ -278,7 +279,7 @@
       }
       .app-shell > footer > div:last-child {
         display: grid !important;
-        grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
         gap: 3px !important;
         width: 100% !important;
       }
@@ -312,6 +313,7 @@
         height: auto !important;
         overflow: hidden !important;
       }
+      body.mobile-page-active #view-page-frame-toc,
       body.mobile-page-active #view-page-frame,
       body.mobile-page-active #view-page-frame-2,
       body.mobile-page-active #view-page-frame-3,
@@ -404,7 +406,7 @@
             <span class="md:hidden">← Cover</span>
           </button>
         </div>
-        <button onclick="openContentsModal()" class="px-2.5 md:px-3 py-1 rounded-lg font-mono font-bold bg-[#E8AE38] text-[#14181B] border border-[#C8922A] hover:opacity-90 cursor-pointer whitespace-nowrap" title="Table of Contents (Scope &amp; Sequence)">
+        <button onclick="openAppPage(1)" class="px-2.5 md:px-3 py-1 rounded-lg font-mono font-bold bg-[#E8AE38] text-[#14181B] border border-[#C8922A] hover:opacity-90 cursor-pointer whitespace-nowrap" title="Go to Contents Page">
           <span class="hidden md:inline">📑 Contents</span>
           <span class="md:hidden">📑</span>
         </button>
@@ -660,7 +662,10 @@
         </div>
       </section>
 
-      <!-- VIEW 3: INTEGRATED UNIT PAGES VIEWER (PAGES 1-2, 3-4, 5-6, 7-8, 9-10 IFRAMES) -->
+      <!-- VIEW 3: INTEGRATED UNIT PAGES VIEWER (CONTENTS + PAGES 1-12 IFRAMES) -->
+      <section id="view-page-frame-toc" class="hidden absolute inset-0 z-10 w-full h-full rounded-xl overflow-hidden border-2 border-[#E8AE38] bg-[#FDFCF9] shadow-2xl">
+        <iframe id="unit-page-iframe-toc" class="w-full h-full border-0 block"></iframe>
+      </section>
       <section id="view-page-frame" class="hidden absolute inset-0 z-10 w-full h-full rounded-xl overflow-hidden border-2 border-[#E8AE38] bg-[#FDFCF9] shadow-2xl">
         <iframe id="unit-page-iframe" class="w-full h-full border-0 block"></iframe>
       </section>
@@ -706,23 +711,26 @@
         <button id="nav-page-0" onclick="openAppPage(0)" class="px-2.5 py-1 rounded bg-[#D95326] text-white font-black ring-2 ring-[#E8AE38] cursor-pointer">
           <span class="hidden md:inline">1. Cover ✓</span><span class="md:hidden">Cover</span>
         </button>
-        <button id="nav-page-1" onclick="openAppPage(1)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
-          <span class="hidden md:inline">2. Pages 1–2: First Contact ✓</span><span class="md:hidden">P1–2</span>
+        <button id="nav-page-1" onclick="openAppPage(1)" class="px-2.5 py-1 rounded bg-[#294863] text-[#E8AE38] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
+          <span class="hidden md:inline">📑 Contents ✓</span><span class="md:hidden">TOC</span>
         </button>
         <button id="nav-page-2" onclick="openAppPage(2)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
-          <span class="hidden md:inline">3. Pages 3–4: Planetary Duel ✓</span><span class="md:hidden">P3–4</span>
+          <span class="hidden md:inline">P1–2: First Contact ✓</span><span class="md:hidden">1–2</span>
         </button>
         <button id="nav-page-3" onclick="openAppPage(3)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
-          <span class="hidden md:inline">4. Pages 5–6: Sector 7 ✓</span><span class="md:hidden">P5–6</span>
+          <span class="hidden md:inline">P3–4: Planetary Duel ✓</span><span class="md:hidden">3–4</span>
         </button>
         <button id="nav-page-4" onclick="openAppPage(4)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
-          <span class="hidden md:inline">5. Pages 7–8: Future &amp; Bridge ✓</span><span class="md:hidden">P7–8</span>
+          <span class="hidden md:inline">P5–6: Sector 7 ✓</span><span class="md:hidden">5–6</span>
         </button>
         <button id="nav-page-5" onclick="openAppPage(5)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
-          <span class="hidden md:inline">6. Pages 9–10: Project &amp; Arena ✓</span><span class="md:hidden">P9–10</span>
+          <span class="hidden md:inline">P7–8: Future &amp; Bridge ✓</span><span class="md:hidden">7–8</span>
         </button>
         <button id="nav-page-6" onclick="openAppPage(6)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
-          <span class="hidden md:inline">7. Pages 11–12: DIY Lab ✓</span><span class="md:hidden">DIY</span>
+          <span class="hidden md:inline">P9–10: Project &amp; Arena ✓</span><span class="md:hidden">9–10</span>
+        </button>
+        <button id="nav-page-7" onclick="openAppPage(7)" class="px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer">
+          <span class="hidden md:inline">P11–12: DIY Lab ✓</span><span class="md:hidden">DIY</span>
         </button>
       </div>
     </footer>
@@ -939,46 +947,58 @@
     }
 
     let currentPageIndex = 0;
-    const readyPages = [0, 1, 2, 3, 4, 5, 6];
+    const readyPages = [0, 1, 2, 3, 4, 5, 6, 7];
     let pendingIframeView = 'double';
     const pageSources = {
       1: {
+        frameId: 'view-page-frame-toc',
+        iframeId: 'unit-page-iframe-toc',
+        src: 'unit_1_contents.html',
+        subtitle: 'BEYOND THE OUTER RIM 7 • CONTENTS & COURSE MAP • ATİLLA & LİDYA TEACHER'
+      },
+      2: {
         frameId: 'view-page-frame',
         iframeId: 'unit-page-iframe',
         src: 'unit_1_page_1.html',
         subtitle: 'BEYOND THE OUTER RIM 7 • PAGES 1–2: FIRST CONTACT • ATİLLA & LİDYA TEACHER'
       },
-      2: {
+      3: {
         frameId: 'view-page-frame-2',
         iframeId: 'unit-page-iframe-2',
         src: 'unit_1_page_2.html',
         subtitle: 'BEYOND THE OUTER RIM 7 • PAGES 3–4: SOLAR SYSTEM & COMPARATIVES • ATİLLA & LİDYA TEACHER'
       },
-      3: {
+      4: {
         frameId: 'view-page-frame-3',
         iframeId: 'unit-page-iframe-3',
         src: 'unit_1_page_3.html',
         subtitle: 'BEYOND THE OUTER RIM 7 • PAGES 5–6: GALACTIC RECORDS & SECTOR 7 • ATİLLA & LİDYA TEACHER'
       },
-      4: {
+      5: {
         frameId: 'view-page-frame-4',
         iframeId: 'unit-page-iframe-4',
         src: 'unit_1_page_4.html',
         subtitle: 'BEYOND THE OUTER RIM 7 • PAGES 7–8: FUTURE WILL & BRIDGE • ATİLLA & LİDYA TEACHER'
       },
-      5: {
+      6: {
         frameId: 'view-page-frame-5',
         iframeId: 'unit-page-iframe-5',
         src: 'unit_1_page_5.html',
         subtitle: 'BEYOND THE OUTER RIM 7 • PAGES 9–10: PROJECT & GRADUATION ARENA • ATİLLA & LİDYA TEACHER'
       },
-      6: {
+      7: {
         frameId: 'view-page-frame-6',
         iframeId: 'unit-page-iframe-6',
         src: 'unit_1_page_6.html',
         subtitle: 'BEYOND THE OUTER RIM 7 • PAGES 11–12: HANDS-ON DIY MATERIALS LAB • ATİLLA & LİDYA TEACHER'
       }
     };
+
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'openBookPage' && typeof e.data.page === 'number') {
+        openAppPage(e.data.page);
+      }
+    });
 
     function getPageElement(idx) {
       if (idx === 0) return document.getElementById('view-smartboard');
@@ -1055,7 +1075,7 @@
       document.body.classList.remove('a4-mode');
       document.body.classList.toggle('mobile-page-active', pageIndex > 0);
       const mobPill = document.getElementById('mobile-page-pill');
-      const mobLabels = { 1: 'P1–2 Briefing', 2: 'P3–4 Duel', 3: 'P5–6 Sector 7', 4: 'P7–8 Bridge', 5: 'P9–10 Finale', 6: 'P11–12 DIY Lab' };
+      const mobLabels = { 1: '📑 Contents', 2: 'P1–2 Briefing', 3: 'P3–4 Duel', 4: 'P5–6 Sector 7', 5: 'P7–8 Bridge', 6: 'P9–10 Finale', 7: 'P11–12 DIY Lab' };
       if (mobPill) {
         if (pageIndex > 0 && mobLabels[pageIndex]) {
           mobPill.textContent = mobLabels[pageIndex];
@@ -1066,25 +1086,23 @@
         }
       }
       sb.style.clipPath = '';
-      if (pageFrame1) pageFrame1.style.clipPath = '';
-      if (pageFrame2) pageFrame2.style.clipPath = '';
-      if (pageFrame3) pageFrame3.style.clipPath = '';
-      if (pageFrame4) pageFrame4.style.clipPath = '';
-      if (pageFrame5) pageFrame5.style.clipPath = '';
-      if (pageFrame6) pageFrame6.style.clipPath = '';
+      Object.values(pageSources).forEach(item => {
+        const fr = document.getElementById(item.frameId);
+        if (fr) fr.style.clipPath = '';
+      });
 
       const inactiveCls = (idx) => idx === 0
         ? 'px-2.5 py-1 rounded bg-[#294863] text-[#F7F3E8] font-bold border border-[#E8AE38]/50 hover:bg-[#365D7D] cursor-pointer'
-        : 'px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer';
+        : (idx === 1
+          ? 'px-2.5 py-1 rounded bg-[#294863] text-[#E8AE38] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer'
+          : 'px-2.5 py-1 rounded bg-[#3F6A4E] text-[#F7F3E8] font-bold border border-[#E8AE38] hover:opacity-90 cursor-pointer');
       const activeCls = 'px-2.5 py-1 rounded bg-[#D95326] text-white font-black ring-2 ring-[#E8AE38] cursor-pointer';
 
       if (pageIndex === 0) {
-        if (pageFrame1) { pageFrame1.classList.add('hidden'); pageFrame1.style.zIndex = '10'; }
-        if (pageFrame2) { pageFrame2.classList.add('hidden'); pageFrame2.style.zIndex = '10'; }
-        if (pageFrame3) { pageFrame3.classList.add('hidden'); pageFrame3.style.zIndex = '10'; }
-        if (pageFrame4) { pageFrame4.classList.add('hidden'); pageFrame4.style.zIndex = '10'; }
-        if (pageFrame5) { pageFrame5.classList.add('hidden'); pageFrame5.style.zIndex = '10'; }
-        if (pageFrame6) { pageFrame6.classList.add('hidden'); pageFrame6.style.zIndex = '10'; }
+        Object.values(pageSources).forEach(item => {
+          const fr = document.getElementById(item.frameId);
+          if (fr) { fr.classList.add('hidden'); fr.style.zIndex = '10'; }
+        });
         sb.style.zIndex = '10';
         pageCtrls.classList.add('hidden');
         coverCtrls.classList.remove('hidden');
@@ -1119,7 +1137,7 @@
         }
       }
 
-      [0, 1, 2, 3, 4, 5, 6].forEach(idx => {
+      [0, 1, 2, 3, 4, 5, 6, 7].forEach(idx => {
         const btn = document.getElementById('nav-page-' + idx);
         if (btn) btn.className = (idx === pageIndex) ? activeCls : inactiveCls(idx);
       });

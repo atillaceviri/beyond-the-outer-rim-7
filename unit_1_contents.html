@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1: Beyond the Outer Rim — Contents (Atilla &amp; Lidya Teacher)</title>
+  <script src="tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --ink-navy: #1D3347;
+      --ink-slate: #294863;
+      --ink-body: #1E272E;
+      --ink-muted: #52606D;
+      --rebel-orange: #C84B24;
+      --command-gold: #C8922A;
+      --endor-olive: #3B6248;
+      --paper-white: #FDFCF9;
+      --paper-tint: #F3F6F9;
+      --paper-cream: #F7F3EA;
+      --rule-line: #CFD8E0;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--paper-white);
+      color: var(--ink-body);
+      font-family: Cambria, Georgia, "Times New Roman", serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (min-width: 1024px) {
+      html, body { height: 100%; overflow: hidden; }
+    }
+
+    .font-oxford-sans { font-family: Calibri, "Segoe UI", Arial, sans-serif; }
+    .paper-grain {
+      background-color: var(--paper-white);
+      background-image: radial-gradient(rgba(29, 51, 71, 0.03) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    .zbook-shell {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 18px 8px;
+      gap: 6px;
+    }
+    @media (min-width: 1024px) {
+      .zbook-shell { height: 100vh; }
+    }
+
+    .toc-row {
+      border: 1.5px solid #CFD8E0;
+      border-radius: 7px;
+      background: #FFFFFF;
+      padding: 6px 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .toc-row:hover {
+      border-color: #C8922A;
+      background: #FFFCF4;
+      transform: translateX(2px);
+      box-shadow: 0 3px 10px rgba(29, 51, 71, 0.08);
+    }
+
+    .toc-page-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 58px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      background: #1D3347;
+      color: #E8AE38;
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-weight: 800;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* Open Printed Oxford Book Spread */
+    @media (min-width: 1024px) {
+      body:not(.view-single-mode) .spread-grid { position: relative; gap: 0 !important; }
+      body:not(.view-single-mode) .spread-grid::after {
+        content: "";
+        position: absolute;
+        top: 6px; bottom: 6px; left: 50%; width: 34px;
+        transform: translateX(-50%);
+        background: linear-gradient(90deg, transparent 0%, rgba(29,51,71,0.055) 38%, rgba(20,24,27,0.14) 50%, rgba(29,51,71,0.055) 62%, transparent 100%);
+        pointer-events: none; z-index: 5;
+      }
+      body:not(.view-single-mode) .left-spread { padding-right: 26px !important; border-right: 1px solid rgba(29,51,71,0.18) !important; }
+      body:not(.view-single-mode) .right-spread { padding-left: 26px !important; }
+    }
+
+    /* Native Lossless Single-Page View */
+    body.view-single-mode .zbook-shell { background-color: #162432; padding: 0 !important; }
+    body.view-single-mode .zbook-shell > header { background-color: var(--paper-white); padding: 8px 22px 6px; border-bottom: 1.5px solid #1D3347; }
+    body.view-single-mode .zbook-shell > footer { background-color: var(--paper-white); padding: 6px 22px 8px; border-top: 1.5px solid #1D3347; }
+    body.view-single-mode .spread-grid { display: flex !important; justify-content: center; align-items: stretch; position: relative; padding: 12px 56px; overflow: hidden; }
+    body.view-single-left .right-spread, body.view-single-right .left-spread { display: none !important; }
+    body.view-single-mode .left-spread, body.view-single-mode .right-spread {
+      width: 100%; max-width: 860px; height: 100%;
+      background-color: var(--paper-white);
+      border: 1px solid #C8D1DA; border-left: 3px solid #D6CBB4;
+      border-radius: 2px 7px 7px 2px;
+      box-shadow: -8px 0 0 #0F1821, -11px 0 0 #D6CBB4, 0 14px 36px rgba(0,0,0,0.42);
+      padding: 14px 26px !important; border-right: 1px solid #C8D1DA !important;
+      overflow-y: auto; justify-content: flex-start !important; gap: 14px !important;
+    }
+    .single-side-btn { display: none; }
+    body.view-single-mode .single-side-btn {
+      display: flex; align-items: center; justify-content: center;
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 42px; height: 42px; border-radius: 999px;
+      background-color: #1D3347; color: #E8AE38; border: 1.5px solid #C8922A;
+      font-size: 24px; font-weight: 700; cursor: pointer; z-index: 20;
+    }
+    body.view-single-mode #btn-single-prev { left: 10px; }
+    body.view-single-mode #btn-single-next { right: 10px; }
+    body.view-single-left #btn-single-prev, body.view-single-right #btn-single-next { opacity: 0.32; pointer-events: none; }
+
+    @media print {
+      .no-print, .single-side-btn { display: none !important; }
+      html, body, .zbook-shell { height: auto !important; overflow: visible !important; background: #FFFFFF !important; display: block !important; padding: 0 !important; }
+      .spread-grid { display: block !important; }
+      .spread-grid::after { display: none !important; }
+      .left-spread, .right-spread { border: none !important; padding: 0 !important; margin-bottom: 12px !important; }
+      @page { size: A4 portrait; margin: 8mm; }
+    }
+  </style>
+  <link rel="stylesheet" href="mobile-book.css" />
+</head>
+<body class="paper-grain antialiased">
+
+  <div class="zbook-shell">
+
+    <!-- 1. RUNNING HEADER -->
+    <header class="shrink-0 pb-1.5 border-b border-[#1D3347] relative flex flex-wrap items-center justify-between gap-2">
+      <div class="font-oxford-sans flex flex-wrap items-center gap-2 text-[12px] xl:text-[13px]">
+        <span class="font-bold text-[#1D3347]">Unit 1: Beyond the Outer Rim</span>
+        <span class="text-[#CFD8E0]">|</span>
+        <span class="font-semibold text-[#C84B24]">Contents &amp; Course Map</span>
+        <span class="text-[#CFD8E0] hidden sm:inline">&bull;</span>
+        <span class="text-[#52606D] font-medium hidden sm:inline">Atilla &amp; Lidya Teacher &bull; Grade 7 (CEFR A2)</span>
+      </div>
+
+      <div class="no-print font-oxford-sans flex flex-wrap items-center gap-1.5 text-[11px]">
+        <div class="inline-flex items-center rounded border border-[#1D3347] overflow-hidden bg-[#EEF2F6]">
+          <button id="btn-view-double" onclick="setPageViewMode('double')" class="px-2 py-1 font-bold cursor-pointer bg-[#1D3347] text-[#E8AE38] transition">📖 Two Pages</button>
+          <button id="btn-view-single" onclick="setPageViewMode('left')" class="px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#DCE4EC] transition">📄 Single Page</button>
+        </div>
+        <div id="single-page-switcher" class="hidden inline-flex items-center rounded border border-[#C8922A] overflow-hidden bg-[#FDF6E2]">
+          <button id="btn-subpage-left" onclick="setPageViewMode('left')" class="px-2 py-1 font-bold cursor-pointer bg-[#C8922A] text-[#14181B]">Overview</button>
+          <button id="btn-subpage-right" onclick="setPageViewMode('right')" class="px-2 py-1 font-bold cursor-pointer text-[#1D3347]">Contents</button>
+        </div>
+        <button onclick="goToBookPage(2)" class="px-2.5 py-1 rounded bg-[#3B6248] text-white font-bold cursor-pointer hover:opacity-90">▶ Start Page 1</button>
+        <button onclick="window.print()" class="px-2.5 py-1 rounded bg-[#C8922A] text-[#14181B] font-bold cursor-pointer hover:opacity-90">🖨️ Print A4</button>
+      </div>
+      <div class="absolute bottom-0 left-0 w-36 h-[2.5px] bg-[#C8922A]"></div>
+    </header>
+
+    <!-- 2. MAIN TWO-PAGE OXFORD CONTENTS SPREAD -->
+    <main id="main-spread" class="spread-grid flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5 overflow-y-auto lg:overflow-hidden">
+
+      <button id="btn-single-prev" onclick="stepSinglePage(-1)" class="no-print single-side-btn" title="Overview">‹</button>
+      <button id="btn-single-next" onclick="stepSinglePage(1)" class="no-print single-side-btn" title="Contents">›</button>
+
+      <!-- =============================================================== -->
+      <!-- LEFT PAGE (i): WELCOME, COURSE OVERVIEW & HOW TO USE THIS BOOK  -->
+      <!-- =============================================================== -->
+      <div class="left-spread lg:col-span-6 flex flex-col justify-between gap-2.5 min-h-0">
+
+        <div class="shrink-0 border-b border-[#CFD8E0] pb-2">
+          <div class="font-oxford-sans text-[10px] font-bold uppercase tracking-[0.16em] text-[#C84B24]">GRADE 7 ENGLISH &bull; CEFR A2 &bull; STUDENT’S BOOK</div>
+          <h1 class="page-title text-[22px] xl:text-[24px] font-bold text-[#1D3347] leading-tight m-0 mt-0.5">Beyond the Outer Rim 7</h1>
+          <p class="font-oxford-sans text-[12px] text-[#52606D] italic m-0 mt-0.5">Interactive Smartboard Z-Kitap, Printable A4 Edition &amp; Real Classroom Materials</p>
+        </div>
+
+        <!-- Hero Book Summary Card -->
+        <div class="bg-[#1D3347] text-[#FDFCF9] rounded-lg border-2 border-[#C8922A] p-3 flex items-center gap-3 shadow-sm shrink-0">
+          <img src="cover_1_rebel.jpg" alt="Beyond the Outer Rim 7" class="w-24 h-20 object-cover rounded border border-[#E8AE38] shrink-0" />
+          <div class="space-y-1 min-w-0 font-oxford-sans">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[#E8AE38]">THE BIG QUESTION</div>
+            <p class="text-[12.5px] font-bold italic text-white leading-snug m-0">“Are we only passengers on Earth, or are we meant to explore the stars?”</p>
+            <div class="text-[10.5px] text-[#DCE4EC]"><strong>Instructors:</strong> Atilla &amp; Lidya Teacher &bull; <strong>12 Interactive Pages</strong> + 28 Neural Audio Clips</div>
+          </div>
+        </div>
+
+        <!-- CEFR A2 Learning Outcomes -->
+        <div class="bg-[#F3F6F9] border-l-[3.5px] border-[#1D3347] rounded-r-md p-2.5 space-y-1.5 shrink-0">
+          <div class="font-oxford-sans text-[11px] font-bold uppercase tracking-wider text-[#1D3347]">🎯 Unit 1 Learning Outcomes (What You Will Master)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 font-oxford-sans text-[11.5px] text-[#1E272E]">
+            <div class="bg-white border border-[#CFD8E0] rounded px-2 py-1.5">
+              <strong class="text-[#C84B24]">1. Space Vocabulary:</strong> galaxy, orbit, gravity, starship, droid, asteroid, crater, atmosphere, cockpit, telescope
+            </div>
+            <div class="bg-white border border-[#CFD8E0] rounded px-2 py-1.5">
+              <strong class="text-[#1D3347]">2. Comparatives:</strong> Compare planets &amp; characters using <em>-er than</em> and <em>more … than</em>
+            </div>
+            <div class="bg-white border border-[#CFD8E0] rounded px-2 py-1.5">
+              <strong class="text-[#3B6248]">3. Superlatives &amp; Past:</strong> Describe records (<em>the -est / the most</em>) and report space missions in Past Simple
+            </div>
+            <div class="bg-white border border-[#CFD8E0] rounded px-2 py-1.5">
+              <strong class="text-[#294863]">4. Future “Will”:</strong> Make 2250 space predictions &amp; bridge decisions with <em>will / won’t + V1</em>
+            </div>
+          </div>
+        </div>
+
+        <!-- How to Use This Digital Book -->
+        <div class="border border-[#CFD8E0] bg-white rounded-lg p-2.5 space-y-1.5 shrink-0">
+          <div class="font-oxford-sans text-[11px] font-bold uppercase tracking-wider text-[#294863]">🧭 How to Use This Book (Smartboard, Phone &amp; Print)</div>
+          <div class="grid grid-cols-2 gap-2 font-oxford-sans text-[11px] text-[#3E4C59]">
+            <div class="flex items-start gap-1.5">
+              <span class="text-[14px] leading-none">🔊</span>
+              <span><strong>Neural British Audio:</strong> Tap <em>Listen / Play / Clue</em> for studio-clear tracks.</span>
+            </div>
+            <div class="flex items-start gap-1.5">
+              <span class="text-[14px] leading-none">🎓</span>
+              <span><strong>Teach Slides:</strong> Present new words &amp; grammar before students practise.</span>
+            </div>
+            <div class="flex items-start gap-1.5">
+              <span class="text-[14px] leading-none">🎭</span>
+              <span><strong>Hands-On Materials:</strong> Use real stick puppets (P4) &amp; 4 DIY crafts (P11–12).</span>
+            </div>
+            <div class="flex items-start gap-1.5">
+              <span class="text-[14px] leading-none">👁</span>
+              <span><strong>Smart Check &amp; Keys:</strong> Instant spelling fixes, single-item &amp; full answer keys.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#FDF6E2] border border-[#C8922A] rounded-md px-3 py-1.5 flex items-center justify-between gap-2 font-oxford-sans text-[11px] text-[#1D3347] shrink-0">
+          <span><strong>💡 Quick Navigation:</strong> Click any lesson row on the right page to jump straight there!</span>
+          <button onclick="goToBookPage(0)" class="no-print shrink-0 px-2.5 py-0.5 rounded bg-[#1D3347] text-[#E8AE38] text-[10.5px] font-bold cursor-pointer">← Cover</button>
+        </div>
+
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- RIGHT PAGE (ii): CONTENTS — SCOPE & SEQUENCE (PAGES 1–12)       -->
+      <!-- =============================================================== -->
+      <div class="right-spread lg:col-span-6 flex flex-col justify-between gap-1.5 min-h-0">
+
+        <div class="shrink-0 flex items-end justify-between border-b border-[#CFD8E0] pb-1.5 gap-2">
+          <div>
+            <div class="font-oxford-sans text-[10px] font-bold uppercase tracking-[0.16em] text-[#C84B24]">SCOPE &amp; SEQUENCE</div>
+            <h2 class="page-title text-[20px] xl:text-[22px] font-bold text-[#1D3347] leading-tight m-0">Contents (Pages 1–12)</h2>
+          </div>
+          <span class="font-oxford-sans text-[10px] font-bold text-[#294863] bg-[#EEF2F6] px-2 py-0.5 rounded border border-[#CFD8E0]">TAP TO OPEN</span>
+        </div>
+
+        <div class="flex-1 flex flex-col justify-between gap-1.5 min-h-0">
+
+          <div onclick="goToBookPage(2)" class="toc-row">
+            <div class="toc-page-pill">
+              <span class="text-[8.5px] opacity-80">PAGES</span>
+              <span class="text-[13px] leading-none">01–02</span>
+            </div>
+            <div class="flex-1 min-w-0 font-oxford-sans">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[13px] font-bold text-[#1D3347]">Mission Briefing: First Contact</span>
+                <span class="text-[10px] font-bold text-[#C84B24] shrink-0">Lessons 1A–1B →</span>
+              </div>
+              <div class="text-[10.5px] font-semibold text-[#3B6248]">4-Skills Lead-in &bull; Space Vocabulary &bull; Guided Writing</div>
+              <div class="text-[10.5px] text-[#52606D]">1. Galactic Radar Vocab &bull; 2. Listening 1.1 &bull; 3. Captain’s Log &bull; 4. Role-Play &bull; 5. Cadet Profile</div>
+            </div>
+          </div>
+
+          <div onclick="goToBookPage(3)" class="toc-row">
+            <div class="toc-page-pill">
+              <span class="text-[8.5px] opacity-80">PAGES</span>
+              <span class="text-[13px] leading-none">03–04</span>
+            </div>
+            <div class="flex-1 min-w-0 font-oxford-sans">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[13px] font-bold text-[#1D3347]">Solar System &amp; Comparatives</span>
+                <span class="text-[10px] font-bold text-[#C84B24] shrink-0">Lessons 1C–1D →</span>
+              </div>
+              <div class="text-[10.5px] font-semibold text-[#3B6248]">Grammar: Comparatives (-er / more … than) &bull; Track 1.2</div>
+              <div class="text-[10.5px] text-[#52606D]">1. Space Diagram &bull; 2. Word Sort &bull; 3. Planetary Report &bull; 4. <strong>Stick Puppet Showdown (8 Puppets + Cast)</strong></div>
+            </div>
+          </div>
+
+          <div onclick="goToBookPage(4)" class="toc-row">
+            <div class="toc-page-pill">
+              <span class="text-[8.5px] opacity-80">PAGES</span>
+              <span class="text-[13px] leading-none">05–06</span>
+            </div>
+            <div class="flex-1 min-w-0 font-oxford-sans">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[13px] font-bold text-[#1D3347]">Galactic Records &amp; Sector 7</span>
+                <span class="text-[10px] font-bold text-[#C84B24] shrink-0">Lessons 1E–1F →</span>
+              </div>
+              <div class="text-[10.5px] font-semibold text-[#3B6248]">Grammar: Superlatives (the -est / the most) &amp; Past Simple &bull; Track 1.3</div>
+              <div class="text-[10.5px] text-[#52606D]">1. Records Match &bull; 2. Superlative Builder &bull; 3. Sector 7 Reading &bull; 4. Past Verb Hunt</div>
+            </div>
+          </div>
+
+          <div onclick="goToBookPage(5)" class="toc-row">
+            <div class="toc-page-pill">
+              <span class="text-[8.5px] opacity-80">PAGES</span>
+              <span class="text-[13px] leading-none">07–08</span>
+            </div>
+            <div class="flex-1 min-w-0 font-oxford-sans">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[13px] font-bold text-[#1D3347]">Future “Will” &amp; Red Alert Bridge</span>
+                <span class="text-[10px] font-bold text-[#C84B24] shrink-0">Lessons 1G–1H →</span>
+              </div>
+              <div class="text-[10.5px] font-semibold text-[#3B6248]">Grammar: Future Simple (will / won’t) &bull; Track 1.4</div>
+              <div class="text-[10.5px] text-[#52606D]">1. Time-Warp Scramble &bull; 2. 2250 Class Vote &bull; 3. Bridge Radar Order &bull; 4. 3-Voice Karaoke Studio</div>
+            </div>
+          </div>
+
+          <div onclick="goToBookPage(6)" class="toc-row">
+            <div class="toc-page-pill">
+              <span class="text-[8.5px] opacity-80">PAGES</span>
+              <span class="text-[13px] leading-none">09–10</span>
+            </div>
+            <div class="flex-1 min-w-0 font-oxford-sans">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[13px] font-bold text-[#1D3347]">Project &amp; Graduation Arena</span>
+                <span class="text-[10px] font-bold text-[#C84B24] shrink-0">Lessons 1I–1J →</span>
+              </div>
+              <div class="text-[10.5px] font-semibold text-[#3B6248]">Unit 1 Synthesis &bull; Review Game &bull; CEFR A2 Diploma</div>
+              <div class="text-[10.5px] text-[#52606D]">1. Live Planet &amp; Ship Designer &bull; 2. Glitch Hunter &bull; 3. Team Quiz Arena &bull; 4. Printable Diploma</div>
+            </div>
+          </div>
+
+          <div onclick="goToBookPage(7)" class="toc-row border-[#C8922A] bg-[#FFFDF6]">
+            <div class="toc-page-pill" style="background:#C84B24; color:#FFFFFF;">
+              <span class="text-[8.5px] opacity-90">BONUS</span>
+              <span class="text-[13px] leading-none">11–12</span>
+            </div>
+            <div class="flex-1 min-w-0 font-oxford-sans">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[13px] font-bold text-[#1D3347]">Hands-On DIY Classroom Materials Lab</span>
+                <span class="text-[10px] font-bold text-[#C84B24] shrink-0">4 Craft Activities →</span>
+              </div>
+              <div class="text-[10.5px] font-semibold text-[#3B6248]">Real-Life Tactile Materials + Step-by-Step Blueprints (EN + TR)</div>
+              <div class="text-[10.5px] text-[#52606D]">1. Foam Story Cube &bull; 2. Paper-Plate Wheel &bull; 3. Magnet Planet Scale &bull; 4. Magic Paper Flashlight</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- 3. BOTTOM FOLIO -->
+    <footer class="font-oxford-sans shrink-0 pt-1.5 pl-10 border-t border-[#1D3347] flex items-center justify-between text-[11px] text-[#52606D]">
+      <div class="flex items-center gap-2">
+        <span id="folio-page-num" class="px-1.5 py-0.5 bg-[#1D3347] text-[#FDFCF9] font-bold tracking-wider">i</span>
+        <span id="folio-page-label" class="font-bold text-[#1D3347]">Unit 1: Beyond the Outer Rim &bull; Contents (Pages 1–12)</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <span>Atilla &amp; Lidya Teacher &mdash; Grade 7 Student’s Book</span>
+        <span id="folio-page-num-right" class="px-1.5 py-0.5 bg-[#1D3347] text-[#FDFCF9] font-bold tracking-wider">ii</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function goToBookPage(pageIdx) {
+      if (window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ type: 'openBookPage', page: pageIdx }, '*');
+          return;
+        } catch (_) {}
+      }
+      const map = { 0: 'index.html', 2: 'unit_1_page_1.html', 3: 'unit_1_page_2.html', 4: 'unit_1_page_3.html', 5: 'unit_1_page_4.html', 6: 'unit_1_page_5.html', 7: 'unit_1_page_6.html' };
+      if (map[pageIdx]) window.location.href = map[pageIdx];
+    }
+
+    let currentPageView = 'double';
+    function setPageViewMode(mode) {
+      currentPageView = mode;
+      const body = document.body;
+      const btnDouble = document.getElementById('btn-view-double');
+      const btnSingle = document.getElementById('btn-view-single');
+      const switcher = document.getElementById('single-page-switcher');
+      const btnLeft = document.getElementById('btn-subpage-left');
+      const btnRight = document.getElementById('btn-subpage-right');
+      const folioNum = document.getElementById('folio-page-num');
+      const folioNumRight = document.getElementById('folio-page-num-right');
+
+      body.classList.remove('view-single-mode', 'view-single-left', 'view-single-right');
+      if (mode === 'double') {
+        if (btnDouble) btnDouble.className = 'px-2 py-1 font-bold cursor-pointer bg-[#1D3347] text-[#E8AE38] transition';
+        if (btnSingle) btnSingle.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#DCE4EC] transition';
+        if (switcher) switcher.classList.add('hidden');
+        if (folioNum) folioNum.textContent = 'i';
+        if (folioNumRight) { folioNumRight.textContent = 'ii'; folioNumRight.classList.remove('hidden'); }
+        return;
+      }
+      body.classList.add('view-single-mode', mode === 'left' ? 'view-single-left' : 'view-single-right');
+      if (btnDouble) btnDouble.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347] hover:bg-[#DCE4EC] transition';
+      if (btnSingle) btnSingle.className = 'px-2 py-1 font-bold cursor-pointer bg-[#1D3347] text-[#E8AE38] transition';
+      if (switcher) switcher.classList.remove('hidden');
+      if (folioNumRight) folioNumRight.classList.add('hidden');
+      if (mode === 'left') {
+        if (btnLeft) btnLeft.className = 'px-2 py-1 font-bold cursor-pointer bg-[#C8922A] text-[#14181B]';
+        if (btnRight) btnRight.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347]';
+        if (folioNum) folioNum.textContent = 'i';
+      } else {
+        if (btnLeft) btnLeft.className = 'px-2 py-1 font-bold cursor-pointer text-[#1D3347]';
+        if (btnRight) btnRight.className = 'px-2 py-1 font-bold cursor-pointer bg-[#C8922A] text-[#14181B]';
+        if (folioNum) folioNum.textContent = 'ii';
+      }
+    }
+
+    function stepSinglePage(delta) {
+      if (currentPageView === 'left' && delta > 0) setPageViewMode('right');
+      else if (currentPageView === 'right' && delta < 0) setPageViewMode('left');
+    }
+
+    window.addEventListener('message', (e) => {
+      if (!e.data) return;
+      if (e.data.type === 'setPageView') setPageViewMode(e.data.mode);
+    });
+  </script>
+</body>
+</html>
