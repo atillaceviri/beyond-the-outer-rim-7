@@ -1,10 +1,10 @@
-# Beyond the Outer Rim 10 — Digital Interactive Student's Book (QR Web Edition)
+# Beyond the Outer Rim 8 — Digital Interactive Student's Book (QR Web Edition)
 
 > 🌐 **LIVE INTERACTIVE WEBSITE:** **https://atillaceviri.github.io/beyond-the-outer-rim-7/**  
 > 🖨️ **PRINTABLE QR POSTER & STICKERS:** **https://atillaceviri.github.io/beyond-the-outer-rim-7/qr-poster.html**
 
 **Author:** Atilla & Lidya Teacher  
-**Level:** Grade 10 English (CEFR A2)  
+**Level:** Grade 8 English (CEFR A2)  
 **Contents:** All 10 Interactive Pages + 45 Neural British English Audio Tracks + Classroom QR Studio
 
 ## Included Modules
